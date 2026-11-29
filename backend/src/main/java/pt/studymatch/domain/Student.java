@@ -15,7 +15,7 @@ import pt.studymatch.enums.StudentStatus;
 @Table(name = "students")
 public class Student extends UserAccount {
 
-    public static final int MIN_ENTRY_GRADE = 0;
+    public static final int MIN_ENTRY_GRADE = 100;
     public static final int MAX_ENTRY_GRADE = 200;
     private static final int FIRST_VALID_YEAR = 2000;
     private static final int ECTS_PER_CURRICULAR_YEAR = 60;
@@ -24,6 +24,7 @@ public class Student extends UserAccount {
     @Column(nullable = false)
     private int firstEnrolmentYear;
 
+    @Column(nullable = false)
     private Integer entryGrade;
 
     @Enumerated(EnumType.STRING)
@@ -54,11 +55,15 @@ public class Student extends UserAccount {
     }
 
     /**
-     * The entry grade is optional and uses the 0–200 scale.
+     * The entry grade is mandatory and goes from 100 to 200 (10.0 to 20.0 in the profile).
+     * It is the last step of the cold start, so every student always has a score.
      */
     public void changeEntryGrade(Integer newEntryGrade) {
-        if (newEntryGrade != null && (newEntryGrade < MIN_ENTRY_GRADE || newEntryGrade > MAX_ENTRY_GRADE)) {
-            throw new IllegalArgumentException("A nota de ingresso tem de estar entre 0 e 200.");
+        if (newEntryGrade == null) {
+            throw new IllegalArgumentException("A nota de ingresso é obrigatória.");
+        }
+        if (newEntryGrade < MIN_ENTRY_GRADE || newEntryGrade > MAX_ENTRY_GRADE) {
+            throw new IllegalArgumentException("A nota de ingresso tem de estar entre 100 e 200.");
         }
         this.entryGrade = newEntryGrade;
     }
