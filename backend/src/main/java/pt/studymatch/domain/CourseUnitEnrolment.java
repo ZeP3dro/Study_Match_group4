@@ -5,6 +5,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
@@ -29,21 +30,25 @@ public class CourseUnitEnrolment {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id", nullable = false)
     private Long id;
 
     @ManyToOne(optional = false)
+    @JoinColumn(name = "student_id", nullable = false)
     private Student student;
 
     @ManyToOne(optional = false)
+    @JoinColumn(name = "course_unit_id", nullable = false)
     private CourseUnit courseUnit;
 
     @ManyToOne(optional = false)
+    @JoinColumn(name = "academic_year_id", nullable = false)
     private AcademicYear academicYear;
 
-    @Column(nullable = false)
+    @Column(name = "enrolment_date", nullable = false)
     private LocalDate enrolmentDate;
 
-    @Column(precision = 3, scale = 1)
+    @Column(name = "grade", nullable = true, precision = 3, scale = 1)
     private BigDecimal grade;
 
     protected CourseUnitEnrolment() {

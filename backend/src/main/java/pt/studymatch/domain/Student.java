@@ -4,6 +4,7 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.PrimaryKeyJoinColumn;
 import jakarta.persistence.Table;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -13,6 +14,7 @@ import pt.studymatch.enums.StudentStatus;
 
 @Entity
 @Table(name = "students")
+@PrimaryKeyJoinColumn(name = "id")
 public class Student extends UserAccount {
 
     public static final int MIN_ENTRY_GRADE = 0;
@@ -21,13 +23,14 @@ public class Student extends UserAccount {
     private static final int ECTS_PER_CURRICULAR_YEAR = 60;
     private static final int LAST_CURRICULAR_YEAR = 3;
 
-    @Column(nullable = false)
+    @Column(name = "first_enrolment_year", nullable = false)
     private int firstEnrolmentYear;
 
+    @Column(name = "entry_grade", nullable = true)
     private Integer entryGrade;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 20)
+    @Column(name = "status", nullable = false, length = 20)
     private StudentStatus status = StudentStatus.ACTIVE;
 
     protected Student() {

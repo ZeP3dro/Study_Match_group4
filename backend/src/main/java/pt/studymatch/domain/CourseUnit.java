@@ -7,47 +7,52 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
 import pt.studymatch.enums.CourseUnitType;
 
 /**
  * A course unit of the study plan. It belongs to at most one knowledge area (UC06, UC13).
  */
 @Entity
-@Table(name = "course_units")
+@Table(name = "course_units", uniqueConstraints = @UniqueConstraint(columnNames = "code"))
 public class CourseUnit {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id", nullable = false)
     private Long id;
 
     @ManyToOne(optional = false)
+    @JoinColumn(name = "study_plan_id", nullable = false)
     private StudyPlan studyPlan;
 
-    @Column(nullable = false, unique = true, length = 20)
+    @Column(name = "code", nullable = false, length = 20)
     private String code;
 
-    @Column(nullable = false)
+    @Column(name = "name", nullable = false, length = 255)
     private String name;
 
-    @Column(nullable = false)
+    @Column(name = "ects", nullable = false)
     private int ects;
 
-    @Column(nullable = false)
+    @Column(name = "curricular_year", nullable = false)
     private int curricularYear;
 
-    @Column(nullable = false)
+    @Column(name = "semester", nullable = false)
     private int semester;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 20)
+    @Column(name = "type", nullable = false, length = 20)
     private CourseUnitType type;
 
-    @Column(length = 50)
+    @Column(name = "option_group", nullable = true, length = 50)
     private String optionGroup;
 
     @ManyToOne
+    @JoinColumn(name = "knowledge_area_id", nullable = true)
     private KnowledgeArea knowledgeArea;
 
     protected CourseUnit() {

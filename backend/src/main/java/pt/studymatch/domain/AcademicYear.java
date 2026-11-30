@@ -6,6 +6,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
 import java.time.LocalDate;
 import java.time.Month;
 
@@ -13,17 +14,18 @@ import java.time.Month;
  * An academic year runs from 1 September to 31 July of the next year.
  */
 @Entity
-@Table(name = "academic_years")
+@Table(name = "academic_years", uniqueConstraints = @UniqueConstraint(columnNames = "start_date"))
 public class AcademicYear {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id", nullable = false)
     private Long id;
 
-    @Column(nullable = false, unique = true)
+    @Column(name = "start_date", nullable = false)
     private LocalDate startDate;
 
-    @Column(nullable = false)
+    @Column(name = "end_date", nullable = false)
     private LocalDate endDate;
 
     protected AcademicYear() {
