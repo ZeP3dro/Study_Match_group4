@@ -57,5 +57,5 @@ export function useAuth() {
 export function homePathFor(user) {
   if (user.role === 'STUDENT') return '/profile';
   if (user.role === 'ACADEMIC_ADMINISTRATOR') return '/admin/students';
-  return '/account';
+  return '/teacher/course-units';
 }

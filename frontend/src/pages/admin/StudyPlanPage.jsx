@@ -4,16 +4,25 @@ import Card from '../../components/Card';
 import Loading from '../../components/Loading';
 import PageHeader from '../../components/PageHeader';
 import CourseUnitForm from './CourseUnitForm';
+import TeacherSelect from './TeacherSelect';
 import useLoader from '../../hooks/useLoader';
 import { getKnowledgeAreas } from '../../services/knowledgeAreaService';
 import { deleteCourseUnit, getCourseUnits, getStudyPlan } from '../../services/studyPlanService';
+import { searchTeachers } from '../../services/teacherService';
+import { getTeachingAssignments } from '../../services/teachingService';
 
 /**
- * UC06 manage course units of the study plan.
+ * UC06 manage course units of the study plan and UC07 assign a teacher to each course unit.
  */
 export default function StudyPlanPage() {
   const { data, error, reload } = useLoader(() =>
-    Promise.all([getStudyPlan(), getCourseUnits(), getKnowledgeAreas()])
+    Promise.all([
+      getStudyPlan(),
+      getCourseUnits(),
+      getKnowledgeAreas(),
+      searchTeachers(''),
+      getTeachingAssignments()
+    ])
   );
   const [curricularYear, setCurricularYear] = useState(1);
   const [selectedCourseUnit, setSelectedCourseUnit] = useState(null);
@@ -23,7 +32,7 @@ export default function StudyPlanPage() {
   if (error && !data) return <Alert type="danger">{error}</Alert>;
   if (!data) return <Loading />;
 
-  const [studyPlan, courseUnits, areas] = data;
+  const [studyPlan, courseUnits, areas, teachers, assignments] = data;
   const yearUnits = courseUnits.filter(
     (courseUnit) => courseUnit.curricularYear === curricularYear
   );
@@ -89,6 +98,7 @@ export default function StudyPlanPage() {
                         <th>Unidade curricular</th>
                         <th className="number">ECTS</th>
                         <th>Área</th>
+                        <th>Docente</th>
                         <th>Ações</th>
                       </tr>
                     </thead>
@@ -116,6 +126,17 @@ export default function StudyPlanPage() {
                             {courseUnit.knowledgeAreaName || (
                               <span className="muted">Sem área</span>
                             )}
+                          </td>
+                          <td onClick={(event) => event.stopPropagation()}>
+                            <TeacherSelect
+                              courseUnit={courseUnit}
+                              teachers={teachers}
+                              assignment={assignments.find(
+                                (item) => item.courseUnitId === courseUnit.id
+                              )}
+                              onChanged={reload}
+                              onError={setActionError}
+                            />
                           </td>
                           <td>
                             <button

@@ -6,6 +6,7 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
+import pt.studymatch.domain.Teacher;
 import pt.studymatch.domain.UserAccount;
 import pt.studymatch.enums.Role;
 import pt.studymatch.repository.UserAccountRepository;
@@ -27,6 +28,14 @@ public class CurrentUserService {
         }
         return userAccountRepository.findByEmailIgnoreCase(authentication.getName())
                 .orElseThrow(() -> new AccessDeniedException("Account not found"));
+    }
+
+    // Devolve o docente autenticado; outras contas não têm acesso.
+    public Teacher currentTeacher() {
+        if (currentAccount() instanceof Teacher teacher) {
+            return teacher;
+        }
+        throw new AccessDeniedException("Only teachers can do this");
     }
 
         // O aluno só consulta os seus dados; a administração pode consultar todos.

@@ -6,6 +6,7 @@ package pt.studymatch.controller;
 final class AccessRules {
 
     static final String ADMINISTRATOR_ONLY = "hasRole('ACADEMIC_ADMINISTRATOR')";
+    static final String TEACHER_ONLY = "hasRole('TEACHER')";
 
     private AccessRules() {
     }
