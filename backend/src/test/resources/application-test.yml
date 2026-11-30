@@ -8,3 +8,7 @@ spring:
   jpa:
     hibernate:
       ddl-auto: create-drop
+
+# The tests create their own data; only the demo dataset test turns this on.
+studymatch:
+  demo-data: false
