@@ -27,7 +27,7 @@ jobs:
           cache-dependency-path: backend/pom.xml
       - name: Run Maven verify
         working-directory: backend
-        run: ./mvnw -B clean verify
+        run: mvn -B clean verify
       - name: Upload JUnit reports
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
@@ -54,7 +54,7 @@ jobs:
             echo "::warning::SonarQube analysis skipped. Configure SONAR_TOKEN, SONAR_ORGANIZATION and SONAR_PROJECT_KEY."
             exit 0
           fi
-          ./mvnw -B org.sonarsource.scanner.maven:sonar-maven-plugin:5.5.0.6356:sonar \
+          mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:5.5.0.6356:sonar \
             "-Dsonar.organization=$SONAR_ORGANIZATION" \
             "-Dsonar.projectKey=$SONAR_PROJECT_KEY"
 
