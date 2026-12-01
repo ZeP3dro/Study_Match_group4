@@ -9,18 +9,23 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import pt.studymatch.domain.GroupingContext;
+import pt.studymatch.domain.StudentGroup;
 import pt.studymatch.domain.Teacher;
+import pt.studymatch.dto.GeneratedGroupsDTO;
 import pt.studymatch.dto.GroupingContextDTO;
 import pt.studymatch.dto.GroupingContextRequestDTO;
 import pt.studymatch.mapper.GroupingMapper;
 import pt.studymatch.service.CurrentUserService;
+import pt.studymatch.service.GroupService;
 import pt.studymatch.service.GroupingContextService;
 
 /**
  * UC17: a teacher creates grouping contexts for their course units and sees the eligible students.
+ * UC18: the teacher generates the groups of a context and consults them later.
  */
 @RestController
 @RequestMapping("/grouping-contexts")
@@ -28,12 +33,14 @@ import pt.studymatch.service.GroupingContextService;
 public class GroupingContextController {
 
     private final GroupingContextService contexts;
+    private final GroupService groups;
     private final CurrentUserService currentUser;
     private final GroupingMapper mapper;
 
-    public GroupingContextController(GroupingContextService contexts, CurrentUserService currentUser,
-            GroupingMapper mapper) {
+    public GroupingContextController(GroupingContextService contexts, GroupService groups,
+            CurrentUserService currentUser, GroupingMapper mapper) {
         this.contexts = contexts;
+        this.groups = groups;
         this.currentUser = currentUser;
         this.mapper = mapper;
     }
@@ -53,6 +60,24 @@ public class GroupingContextController {
     @GetMapping("/{contextId}")
     public GroupingContextDTO find(@PathVariable Long contextId) {
         return toDTO(contexts.findOwned(currentUser.currentTeacher(), contextId));
+    }
+
+    /**
+     * Generates the groups. When groups already exist, replaceExisting=true is needed to replace them.
+     */
+    @PostMapping("/{contextId}/groups")
+    @ResponseStatus(HttpStatus.CREATED)
+    public GeneratedGroupsDTO generate(@PathVariable Long contextId,
+            @RequestParam(defaultValue = "false") boolean replaceExisting) {
+        Teacher teacher = currentUser.currentTeacher();
+        List<StudentGroup> generated = groups.generate(teacher, contextId, replaceExisting);
+        return mapper.toGroupsDTO(contexts.findOwned(teacher, contextId), generated);
+    }
+
+    @GetMapping("/{contextId}/groups")
+    public GeneratedGroupsDTO groups(@PathVariable Long contextId) {
+        GroupingContext context = contexts.findOwned(currentUser.currentTeacher(), contextId);
+        return mapper.toGroupsDTO(context, groups.groupsOf(context));
     }
 
     private GroupingContextDTO toDTO(GroupingContext context) {

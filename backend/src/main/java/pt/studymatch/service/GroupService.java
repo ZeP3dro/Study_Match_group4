@@ -1,0 +1,83 @@
+package pt.studymatch.service;
+
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import pt.studymatch.domain.AcademicYear;
+import pt.studymatch.domain.GroupGenerator;
+import pt.studymatch.domain.GroupingContext;
+import pt.studymatch.domain.ProposedGroup;
+import pt.studymatch.domain.ScoredStudent;
+import pt.studymatch.domain.Student;
+import pt.studymatch.domain.StudentGroup;
+import pt.studymatch.domain.Teacher;
+import pt.studymatch.repository.CourseUnitEnrolmentRepository;
+import pt.studymatch.repository.StudentGroupRepository;
+
+/**
+ * UC18: generates the groups of a context, stores them and returns them when asked again.
+ */
+@Service
+@Transactional
+public class GroupService {
+
+    private final StudentGroupRepository groups;
+    private final CourseUnitEnrolmentRepository enrolments;
+    private final GroupingContextService contexts;
+    private final AcademicYearService years;
+
+    public GroupService(StudentGroupRepository groups, CourseUnitEnrolmentRepository enrolments,
+            GroupingContextService contexts, AcademicYearService years) {
+        this.groups = groups;
+        this.enrolments = enrolments;
+        this.contexts = contexts;
+        this.years = years;
+    }
+
+    @Transactional(readOnly = true)
+    public List<StudentGroup> groupsOf(GroupingContext context) {
+        return groups.findByContextOrderByNumberAsc(context);
+    }
+
+    /**
+     * Generates and stores the groups. When the context already has groups, they are only
+     * replaced if the teacher confirmed it.
+     */
+    public List<StudentGroup> generate(Teacher teacher, Long contextId, boolean replaceExisting) {
+        GroupingContext context = contexts.findOwned(teacher, contextId);
+        context.checkCanGenerate(replaceExisting);
+
+        List<Student> eligible = contexts.eligibleStudents(context);
+        GroupingContext.checkEnoughStudents(eligible.size());
+        List<ProposedGroup> proposal = GroupGenerator.generate(scoresOf(eligible, context));
+
+        deleteGroupsOf(context);
+        List<StudentGroup> saved = new ArrayList<>();
+        for (ProposedGroup proposed : proposal) {
+            StudentGroup group = new StudentGroup(context, proposed.getNumber());
+            for (ScoredStudent member : proposed.getMembers()) {
+                group.addMember(member.getStudent(), member.getScore(), member.getSource());
+            }
+            saved.add(groups.save(group));
+        }
+        context.markGenerated(LocalDateTime.now());
+        return saved;
+    }
+
+    private List<ScoredStudent> scoresOf(List<Student> students, GroupingContext context) {
+        AcademicYear currentYear = years.current();
+        int currentSemester = years.currentSemester();
+        return students.stream()
+                .map(student -> ScoredStudent.calculate(student, context.getKnowledgeArea(),
+                        enrolments.findAllOf(student), currentYear, currentSemester))
+                .toList();
+    }
+
+    private void deleteGroupsOf(GroupingContext context) {
+        groups.deleteAll(groups.findByContextOrderByNumberAsc(context));
+        // The old groups must leave the database before the new ones use the same numbers.
+        groups.flush();
+    }
+}
