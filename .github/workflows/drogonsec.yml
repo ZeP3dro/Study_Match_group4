@@ -1,0 +1,47 @@
+name: DrogonSec
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  scan:
+    name: Scan source and dependencies
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Scan with DrogonSec
+        run: |
+          mkdir -p "$RUNNER_TEMP/drogonsec"
+          docker run --rm --user "$(id -u):$(id -g)" --env HOME=/tmp \
+            --volume "$GITHUB_WORKSPACE:/scan:ro" \
+            --volume "$RUNNER_TEMP/drogonsec:/reports" \
+            ghcr.io/filipi86/drogonsec@sha256:df5fa56147d08837994e7a11adb0396b0b887e74cbb3583ced3e76863fd9049d \
+            scan . --enable-ai=false --format sarif --output /reports/results.sarif || {
+              status=$?
+              if [[ "$status" -ne 1 || ! -s "$RUNNER_TEMP/drogonsec/results.sarif" ]]; then
+                exit "$status"
+              fi
+              echo "::warning::DrogonSec reported high or critical findings. Review the SARIF report."
+            }
+      - name: Upload SARIF report
+        uses: actions/upload-artifact@v7
+        with:
+          name: drogonsec-sarif
+          path: ${{ runner.temp }}/drogonsec/results.sarif
+          if-no-files-found: error
+      - name: Publish report to GitHub Code Scanning
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: ${{ runner.temp }}/drogonsec/results.sarif
+          category: drogonsec
