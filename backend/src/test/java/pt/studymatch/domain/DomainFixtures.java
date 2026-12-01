@@ -29,6 +29,25 @@ final class DomainFixtures {
         return courseUnit;
     }
 
+    static CourseUnit courseUnit(StudyPlan plan, String code, int ects, KnowledgeArea area, int semester) {
+        CourseUnit courseUnit = withId(new CourseUnit(plan, code, "UC " + code, ects, 1, semester,
+                CourseUnitType.MANDATORY));
+        courseUnit.setKnowledgeArea(area);
+        return courseUnit;
+    }
+
+    /** A graded result of the given student in the academic year that starts in startYear. */
+    static CourseUnitEnrolment result(Student student, CourseUnit unit, int startYear, double grade) {
+        CourseUnitEnrolment result = new CourseUnitEnrolment(student, unit, AcademicYear.startingIn(startYear),
+                java.time.LocalDate.of(startYear, 9, 1));
+        result.recordGrade(BigDecimal.valueOf(grade));
+        return result;
+    }
+
+    static Student student(String number, Integer entryGrade) {
+        return withId(new Student(number, "Estudante " + number, "encoded-password", 2024, entryGrade));
+    }
+
     static Student student(Integer entryGrade) {
         return withId(new Student("20240001", "Joana Silva", "encoded-password", 2024, entryGrade));
     }

@@ -31,6 +31,10 @@ public class AcademicYearService {
         return LocalDate.now();
     }
 
+    public int currentSemester() {
+        return AcademicYear.semesterOf(today());
+    }
+
     /**
      * The current academic year, created on demand so the system keeps working in new years.
      */
