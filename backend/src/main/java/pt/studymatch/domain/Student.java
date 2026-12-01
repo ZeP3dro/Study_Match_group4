@@ -91,6 +91,13 @@ public class Student extends UserAccount {
         return status;
     }
 
+    /**
+     * UC17: only students with an active account and the Active status take part in group formation.
+     */
+    public boolean isEligibleForGroups() {
+        return isActive() && status == StudentStatus.ACTIVE;
+    }
+
     public boolean canEnrol() {
         return isActive() && status == StudentStatus.ACTIVE;
     }

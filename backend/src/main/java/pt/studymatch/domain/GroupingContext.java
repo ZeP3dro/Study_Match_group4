@@ -1,0 +1,128 @@
+package pt.studymatch.domain;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import java.time.LocalDateTime;
+import pt.studymatch.enums.GroupingStatus;
+
+/**
+ * The activity of a course unit for which groups are formed, e.g. "Trabalho Prático 1" (UC17).
+ * The knowledge area used to balance the groups is the area of the course unit.
+ */
+@Entity
+@Table(name = "grouping_contexts")
+public class GroupingContext {
+
+    public static final int MIN_ELIGIBLE_STUDENTS = 2;
+    private static final int MAX_ACTIVITY_NAME_LENGTH = 120;
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id", nullable = false)
+    private Long id;
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "course_unit_id", nullable = false)
+    private CourseUnit courseUnit;
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "academic_year_id", nullable = false)
+    private AcademicYear academicYear;
+
+    @Column(name = "activity_name", nullable = false, length = MAX_ACTIVITY_NAME_LENGTH)
+    private String activityName;
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "created_by_id", nullable = false)
+    private Teacher createdBy;
+
+    @Column(name = "created_at", nullable = false)
+    private LocalDateTime createdAt;
+
+    @Column(name = "generated_at", nullable = true)
+    private LocalDateTime generatedAt;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "status", nullable = false, length = 20)
+    private GroupingStatus status = GroupingStatus.NOT_GENERATED;
+
+    protected GroupingContext() {
+    }
+
+    public GroupingContext(CourseUnit courseUnit, AcademicYear academicYear, String activityName,
+            Teacher createdBy, LocalDateTime createdAt) {
+        if (activityName == null || activityName.isBlank()) {
+            throw new IllegalArgumentException("O nome da atividade é obrigatório.");
+        }
+        if (activityName.strip().length() > MAX_ACTIVITY_NAME_LENGTH) {
+            throw new IllegalArgumentException("O nome da atividade pode ter no máximo 120 caracteres.");
+        }
+        if (!courseUnit.hasKnowledgeArea()) {
+            throw new IllegalArgumentException("A unidade curricular não tem área de conhecimento. "
+                    + "Pede à administração académica para a definir.");
+        }
+        this.courseUnit = courseUnit;
+        this.academicYear = academicYear;
+        this.activityName = activityName.strip();
+        this.createdBy = createdBy;
+        this.createdAt = createdAt;
+    }
+
+    /**
+     * UC17: groups need at least 2 eligible students.
+     */
+    public static void checkEnoughStudents(int eligibleStudents) {
+        if (eligibleStudents < MIN_ELIGIBLE_STUDENTS) {
+            throw new IllegalArgumentException("São precisos pelo menos 2 estudantes elegíveis para formar grupos. "
+                    + "Esta unidade curricular tem " + eligibleStudents + ".");
+        }
+    }
+
+    public boolean isOwnedBy(Teacher teacher) {
+        return createdBy.getId().equals(teacher.getId());
+    }
+
+    public KnowledgeArea getKnowledgeArea() {
+        return courseUnit.getKnowledgeArea();
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public CourseUnit getCourseUnit() {
+        return courseUnit;
+    }
+
+    public AcademicYear getAcademicYear() {
+        return academicYear;
+    }
+
+    public String getActivityName() {
+        return activityName;
+    }
+
+    public Teacher getCreatedBy() {
+        return createdBy;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public LocalDateTime getGeneratedAt() {
+        return generatedAt;
+    }
+
+    public GroupingStatus getStatus() {
+        return status;
+    }
+}

@@ -1,0 +1,29 @@
+package pt.studymatch.mapper;
+
+import java.util.List;
+import org.springframework.stereotype.Component;
+import pt.studymatch.domain.CourseUnit;
+import pt.studymatch.domain.GroupingContext;
+import pt.studymatch.domain.Student;
+import pt.studymatch.dto.EligibleStudentDTO;
+import pt.studymatch.dto.GroupingContextDTO;
+
+/**
+ * Converts grouping contexts and groups to the DTOs sent to the teacher and to the student.
+ */
+@Component
+public class GroupingMapper {
+
+    public GroupingContextDTO toDTO(GroupingContext context, List<Student> eligibleStudents) {
+        CourseUnit unit = context.getCourseUnit();
+        return new GroupingContextDTO(context.getId(), unit.getId(), unit.getCode(), unit.getName(),
+                context.getKnowledgeArea().getName(), context.getAcademicYear().label(),
+                context.getActivityName(), context.getCreatedBy().getName(), context.getCreatedAt(),
+                context.getGeneratedAt(), context.getStatus(),
+                eligibleStudents.stream().map(this::toDTO).toList());
+    }
+
+    private EligibleStudentDTO toDTO(Student student) {
+        return new EligibleStudentDTO(student.getId(), student.getNumber(), student.getName());
+    }
+}
