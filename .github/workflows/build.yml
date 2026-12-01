@@ -73,5 +73,5 @@ jobs:
       - name: Install dependencies and build
         working-directory: frontend
         run: |
-          npm ci
+          npm ci --ignore-scripts
           npm run build
