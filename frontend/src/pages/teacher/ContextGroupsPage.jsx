@@ -12,11 +12,13 @@ import {
   getGroups,
   publishGroups
 } from '../../services/groupingService';
+import GroupExplanation from './GroupExplanation';
 import { formatDateTime, formatGrade, GROUPING_STATUS_LABELS } from '../../utils/format';
 
 /**
  * UC18: the teacher generates the groups of a context, sees them and can generate them again.
  * UC19: the teacher reviews the averages and publishes the groups.
+ * UC21: the teacher sees why the students were grouped this way.
  */
 export default function ContextGroupsPage() {
   const { contextId } = useParams();
@@ -125,6 +127,8 @@ export default function ContextGroupsPage() {
           </button>
         </div>
       </Card>
+
+      {hasGroups && <GroupExplanation explanation={generated.explanation} />}
 
       {hasGroups ? (
         <div className="area-cards">

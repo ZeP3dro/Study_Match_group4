@@ -14,11 +14,13 @@ public class GeneratedGroupsDTO {
     private final GroupingStatus status;
     private final LocalDateTime generatedAt;
     private final BigDecimal classAverage;
+    private final GroupExplanationDTO explanation;
     private final List<StudentGroupDTO> groups;
 
     public GeneratedGroupsDTO(Long contextId, GroupingStatus status, LocalDateTime generatedAt,
-            BigDecimal classAverage, List<StudentGroupDTO> groups) {
+            BigDecimal classAverage, GroupExplanationDTO explanation, List<StudentGroupDTO> groups) {
         this.classAverage = classAverage;
+        this.explanation = explanation;
         this.contextId = contextId;
         this.status = status;
         this.generatedAt = generatedAt;
@@ -39,6 +41,10 @@ public class GeneratedGroupsDTO {
 
     public BigDecimal getClassAverage() {
         return classAverage;
+    }
+
+    public GroupExplanationDTO getExplanation() {
+        return explanation;
     }
 
     public List<StudentGroupDTO> getGroups() {
