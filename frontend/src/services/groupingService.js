@@ -9,3 +9,6 @@ export const createContext = (form) => api.post('/grouping-contexts', form);
 export const getGroups = (contextId) => api.get(`/grouping-contexts/${contextId}/groups`);
 export const generateGroups = (contextId, replaceExisting = false) =>
   api.post(`/grouping-contexts/${contextId}/groups?replaceExisting=${replaceExisting}`);
+
+// UC19: publicar os grupos propostos.
+export const publishGroups = (contextId) => api.post(`/grouping-contexts/${contextId}/publish`);

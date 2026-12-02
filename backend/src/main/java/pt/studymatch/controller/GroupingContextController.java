@@ -26,6 +26,7 @@ import pt.studymatch.service.GroupingContextService;
 /**
  * UC17: a teacher creates grouping contexts for their course units and sees the eligible students.
  * UC18: the teacher generates the groups of a context and consults them later.
+ * UC19: the teacher reviews the groups and publishes them.
  */
 @RestController
 @RequestMapping("/grouping-contexts")
@@ -77,6 +78,15 @@ public class GroupingContextController {
     @GetMapping("/{contextId}/groups")
     public GeneratedGroupsDTO groups(@PathVariable Long contextId) {
         GroupingContext context = contexts.findOwned(currentUser.currentTeacher(), contextId);
+        return mapper.toGroupsDTO(context, groups.groupsOf(context));
+    }
+
+    /**
+     * UC19: publishes the proposed groups.
+     */
+    @PostMapping("/{contextId}/publish")
+    public GeneratedGroupsDTO publish(@PathVariable Long contextId) {
+        GroupingContext context = groups.publish(currentUser.currentTeacher(), contextId);
         return mapper.toGroupsDTO(context, groups.groupsOf(context));
     }
 
