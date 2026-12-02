@@ -6,6 +6,7 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
+import pt.studymatch.domain.Student;
 import pt.studymatch.domain.Teacher;
 import pt.studymatch.domain.UserAccount;
 import pt.studymatch.enums.Role;
@@ -36,6 +37,14 @@ public class CurrentUserService {
             return teacher;
         }
         throw new AccessDeniedException("Only teachers can do this");
+    }
+
+    // Devolve o estudante autenticado; outras contas não têm acesso.
+    public Student currentStudent() {
+        if (currentAccount() instanceof Student student) {
+            return student;
+        }
+        throw new AccessDeniedException("Only students can do this");
     }
 
         // O aluno só consulta os seus dados; a administração pode consultar todos.

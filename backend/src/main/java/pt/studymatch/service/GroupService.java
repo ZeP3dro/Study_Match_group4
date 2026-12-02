@@ -3,6 +3,7 @@ package pt.studymatch.service;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.NoSuchElementException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import pt.studymatch.domain.AcademicYear;
@@ -19,6 +20,7 @@ import pt.studymatch.repository.StudentGroupRepository;
 /**
  * UC18: generates the groups of a context, stores them and returns them when asked again.
  * UC19: publishes the groups.
+ * UC20: gives a student their published groups.
  */
 @Service
 @Transactional
@@ -74,6 +76,28 @@ public class GroupService {
         GroupingContext context = contexts.findOwned(teacher, contextId);
         context.publish();
         return context;
+    }
+
+    /**
+     * UC20: the groups of the student that are already published. Proposed groups stay hidden.
+     */
+    @Transactional(readOnly = true)
+    public List<StudentGroup> publishedGroupsOf(Student student) {
+        return groups.findByMembersStudent(student).stream()
+                .filter(group -> group.getContext().isPublished())
+                .toList();
+    }
+
+    /**
+     * The published group of the student in one context. The answer is the same when the context
+     * does not exist, is not published or does not include the student, so nothing is revealed.
+     */
+    @Transactional(readOnly = true)
+    public StudentGroup publishedGroupOf(Student student, Long contextId) {
+        return publishedGroupsOf(student).stream()
+                .filter(group -> group.getContext().getId().equals(contextId))
+                .findFirst()
+                .orElseThrow(() -> new NoSuchElementException("Ainda não tens um grupo publicado nesta atividade."));
     }
 
     private List<ScoredStudent> scoresOf(List<Student> students, GroupingContext context) {

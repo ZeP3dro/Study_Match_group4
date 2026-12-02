@@ -11,6 +11,7 @@ import LoginPage from './pages/LoginPage';
 import AccountPage from './pages/AccountPage';
 import ProfilePage from './pages/student/ProfilePage';
 import AcademicPathPage from './pages/student/AcademicPathPage';
+import MyGroupsPage from './pages/student/MyGroupsPage';
 import StudentsPage from './pages/admin/StudentsPage';
 import RegisterStudentPage from './pages/admin/RegisterStudentPage';
 import StudentRecordPage from './pages/admin/StudentRecordPage';
@@ -34,6 +35,7 @@ export default function App() {
         <Route path="/profile/areas/:areaId" element={<AreaDetailPage />} />
         <Route path="/knowledge-areas" element={<KnowledgeAreasPage />} />
         <Route path="/academic-path" element={<AcademicPathPage />} />
+        <Route path="/my-groups" element={<MyGroupsPage />} />
         <Route path="/student/account" element={<AccountPage />} />
       </Route>
       <Route

@@ -12,6 +12,7 @@ const NAVIGATION = {
     { label: 'O meu perfil', to: '/profile' },
     { label: 'Áreas de conhecimento', to: '/knowledge-areas' },
     { label: 'Percurso académico', to: '/academic-path' },
+    { label: 'Os meus grupos', to: '/my-groups' },
     { label: 'A minha conta', to: '/student/account' }
   ],
   ACADEMIC_ADMINISTRATOR: [
