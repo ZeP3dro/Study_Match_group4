@@ -1,0 +1,66 @@
+{
+  "version": "0.0.0-20260928163919-ed36fe6e19e8",
+  "scan_time": "2026-12-01T15:56:04Z",
+  "duration": "3.518965714s",
+  "target": "/scan",
+  "stats": {
+    "total_findings": 2,
+    "critical": 0,
+    "high": 2,
+    "medium": 0,
+    "low": 0,
+    "info": 0,
+    "sast_count": 2,
+    "sca_count": 0,
+    "leaks_count": 0
+  },
+  "sast_findings": [
+    {
+      "id": "JAVA-009-AccountService.java-40",
+      "type": "SAST",
+      "language": "Java",
+      "severity": "HIGH",
+      "title": "Insecure password storage (not using BCrypt/Argon2)",
+      "description": "Storing passwords without a proper password hashing algorithm (bcrypt, argon2, scrypt) makes them vulnerable to offline cracking attacks.",
+      "file": "/scan/src/main/java/pt/studymatch/service/AccountService.java",
+      "line": 40,
+      "column": 23,
+      "code": "            throw new IllegalArgumentException(\"A palavra-passe atual não está correta.\");\r\n        }\r\n        if (newPassword == null || newPassword.length() \u003c MIN_PASSWORD_LENGTH\r\n                || newPassword.getBytes(StandardCharsets.UTF_8).length \u003e MAX_PASSWORD_BYTES) {\r\n            throw new IllegalArgumentException(\"A nova palavra-passe deve ter pelo menos 8 caracteres e no máximo 72 bytes.\");\r\n        }\r\n        if (!newPassword.equals(confirmation)) {\r",
+      "rule_id": "JAVA-009",
+      "owasp": "A07:2025 - Authentication Failures",
+      "cwe": "CWE-916",
+      "cvss": 8.1,
+      "references": [
+        "https://owasp.org/Top10/2025/A07_2025-Authentication_Failures/",
+        "https://cwe.mitre.org/data/definitions/916.html"
+      ],
+      "remediation": "Use Spring Security BCryptPasswordEncoder or Argon2PasswordEncoder for password hashing.",
+      "false_positive": false,
+      "fingerprint": "37f8bf7bc7746679"
+    },
+    {
+      "id": "JAVA-003-DemoDataInitializer.java-44",
+      "type": "SAST",
+      "language": "Java",
+      "severity": "HIGH",
+      "title": "Hardcoded password or secret",
+      "description": "Credentials hardcoded in Java source code are easily discovered and cannot be rotated without a code deployment.",
+      "file": "/scan/src/main/java/pt/studymatch/config/DemoDataInitializer.java",
+      "line": 44,
+      "column": 38,
+      "code": "    public static final int DEMO_STUDENTS = 23;\r\n    private static final String SECOND_DEMO_COURSE_UNIT_CODE = \"EI204\";\r\n    private static final int FIRST_STUDENT_NUMBER = 40001;\r\n    private static final String DEMO_PASSWORD = \"students\";\r\n    private static final String DEFAULT_TEACHER_NUMBER = \"23456\";\r\n    private static final int STUDENTS_WITH_AREA_AVERAGE = 12;\r\n    private static final int STUDENTS_WITH_UNIVERSITY_AVERAGE = 6;\r",
+      "rule_id": "JAVA-003",
+      "owasp": "A04:2025 - Cryptographic Failures",
+      "cwe": "CWE-259",
+      "cvss": 8,
+      "references": [
+        "https://cwe.mitre.org/data/definitions/259.html"
+      ],
+      "remediation": "Use environment variables or a secrets manager. Spring Boot: @Value(\"${app.secret}\") or Spring Cloud Vault.",
+      "false_positive": false,
+      "fingerprint": "c51bce1671d81f21"
+    }
+  ],
+  "sca_findings": null,
+  "leak_findings": null
+}
