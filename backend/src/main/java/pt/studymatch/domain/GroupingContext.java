@@ -86,6 +86,29 @@ public class GroupingContext {
         }
     }
 
+    /**
+     * Existing groups are only replaced when the teacher confirmed it. Published groups are
+     * already visible to the students, so the message is different.
+     */
+    public void checkCanGenerate(boolean replaceExisting) {
+        if (replaceExisting || status == GroupingStatus.NOT_GENERATED) {
+            return;
+        }
+        if (status == GroupingStatus.PUBLISHED) {
+            throw new IllegalArgumentException("Os grupos já foram publicados. "
+                    + "Confirma que os queres substituir por uma nova proposta.");
+        }
+        throw new IllegalArgumentException("Já existe uma proposta de grupos. Confirma que a queres substituir.");
+    }
+
+    /**
+     * New groups are always a proposal: the teacher has to review and publish them.
+     */
+    public void markGenerated(LocalDateTime moment) {
+        generatedAt = moment;
+        status = GroupingStatus.PROPOSED;
+    }
+
     public boolean isOwnedBy(Teacher teacher) {
         return createdBy.getId().equals(teacher.getId());
     }
