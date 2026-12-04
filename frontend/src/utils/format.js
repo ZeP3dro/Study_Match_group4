@@ -50,6 +50,20 @@ export function currentAcademicYearLabel(date = new Date()) {
   return `${startYear} / ${startYear + 1}`;
 }
 
+export const GROUPING_STATUS_LABELS = {
+  NOT_GENERATED: 'Sem grupos',
+  PROPOSED: 'Propostos',
+  PUBLISHED: 'Publicados'
+};
+
+/** Shows a date and time sent by the API, e.g. 02/12/2026, 15:40. */
+export function formatDateTime(value) {
+  if (!value) {
+    return '—';
+  }
+  return new Date(value).toLocaleString('pt-PT', { dateStyle: 'short', timeStyle: 'short' });
+}
+
 export const STATUS_LABELS = {
   ACTIVE: 'Ativo',
   SUSPENDED: 'Suspenso',

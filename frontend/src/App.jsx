@@ -16,6 +16,8 @@ import RegisterStudentPage from './pages/admin/RegisterStudentPage';
 import StudentRecordPage from './pages/admin/StudentRecordPage';
 import TeachersPage from './pages/admin/TeachersPage';
 import MyCourseUnitsPage from './pages/teacher/MyCourseUnitsPage';
+import ContextsPage from './pages/teacher/ContextsPage';
+import ContextGroupsPage from './pages/teacher/ContextGroupsPage';
 // Cada Route associa um endereço à página que deve aparecer.
 export default function App() {
   return (
@@ -62,6 +64,8 @@ export default function App() {
         }
       >
         <Route path="/teacher/course-units" element={<MyCourseUnitsPage />} />
+        <Route path="/teacher/contexts" element={<ContextsPage />} />
+        <Route path="/teacher/contexts/:contextId" element={<ContextGroupsPage />} />
         <Route path="/account" element={<AccountPage />} />
       </Route>
       <Route path="*" element={<HomeRedirect />} />

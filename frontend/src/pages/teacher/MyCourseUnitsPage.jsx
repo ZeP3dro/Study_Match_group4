@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import Alert from '../../components/Alert';
 import Card from '../../components/Card';
 import Loading from '../../components/Loading';
@@ -28,6 +29,7 @@ export default function MyCourseUnitsPage() {
               {courseUnit.semester}.º semestre · {courseUnit.academicYear}
             </span>
             <span className="pill">{courseUnit.knowledgeAreaName || 'Sem área de conhecimento'}</span>
+            <Link to="/teacher/contexts">Formar grupos →</Link>
           </Card>
         ))}
       </div>
