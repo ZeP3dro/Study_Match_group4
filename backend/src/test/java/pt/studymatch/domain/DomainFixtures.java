@@ -34,7 +34,7 @@ final class DomainFixtures {
     }
 
     static CourseUnitEnrolment result(CourseUnit unit, double grade) {
-        CourseUnitEnrolment result = new CourseUnitEnrolment(student(null), unit, AcademicYear.startingIn(2024), java.time.LocalDate.of(2024, 9, 1));
+        CourseUnitEnrolment result = new CourseUnitEnrolment(student(150), unit, AcademicYear.startingIn(2024), java.time.LocalDate.of(2024, 9, 1));
         result.recordGrade(BigDecimal.valueOf(grade));
         return result;
     }

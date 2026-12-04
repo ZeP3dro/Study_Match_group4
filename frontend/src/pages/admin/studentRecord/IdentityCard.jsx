@@ -58,11 +58,12 @@ export default function IdentityCard({ student, onChange }) {
               onChange={(e) => change('firstEnrolmentYear', e.target.value)}
             />
           </Field>
-          <Field label="Nota de ingresso · opcional">
+          <Field label="Nota de ingresso · obrigatória">
             <input
               className="input"
               type="number"
-              min="0"
+              required
+              min="100"
               max="200"
               value={form.entryGrade}
               onChange={(e) => change('entryGrade', e.target.value)}

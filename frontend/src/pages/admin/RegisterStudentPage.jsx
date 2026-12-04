@@ -118,11 +118,11 @@ export default function RegisterStudentPage() {
             <input className="input" value="numero@studymatch.com" disabled />
           </Field>
           <div className="form-row">
-            <Field label="Nota de ingresso · opcional" error={fieldErrors.entryGrade}>
+            <Field label="Nota de ingresso · obrigatória" error={fieldErrors.entryGrade}>
               <input
                 className={`input ${fieldErrors.entryGrade ? 'input--invalid' : ''}`}
                 type="number"
-                placeholder="0 a 200"
+                placeholder="100 a 200"
                 value={form.entryGrade}
                 onChange={(event) => updateField('entryGrade', event.target.value)}
               />
