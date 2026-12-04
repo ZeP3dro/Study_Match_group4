@@ -2,14 +2,16 @@ package pt.studymatch.domain;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.PrimaryKeyJoinColumn;
 import jakarta.persistence.Table;
 import pt.studymatch.enums.Role;
 
 @Entity
 @Table(name = "teachers")
+@PrimaryKeyJoinColumn(name = "id")
 public class Teacher extends UserAccount {
 
-    @Column(nullable = false)
+    @Column(name = "department", nullable = false, length = 255)
     private String department;
 
     protected Teacher() {

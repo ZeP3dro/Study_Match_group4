@@ -26,15 +26,16 @@ public class StudyPlan {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id", nullable = false)
     private Long id;
 
-    @Column(nullable = false)
+    @Column(name = "programme_name", nullable = false, length = 255)
     private String programmeName;
 
-    @Column(nullable = false)
+    @Column(name = "duration_years", nullable = false)
     private int durationYears;
 
-    @Column(nullable = false)
+    @Column(name = "total_ects", nullable = false)
     private int totalEcts;
 
     @OneToMany(mappedBy = "studyPlan")

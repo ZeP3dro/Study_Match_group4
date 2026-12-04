@@ -9,12 +9,15 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Inheritance;
 import jakarta.persistence.InheritanceType;
 import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
 import java.util.Objects;
 import java.util.regex.Pattern;
 import pt.studymatch.enums.Role;
 
 @Entity
-@Table(name = "user_accounts")
+@Table(name = "user_accounts", uniqueConstraints = {
+        @UniqueConstraint(columnNames = "number"),
+        @UniqueConstraint(columnNames = "email")})
 // Alunos, docentes e administradores partilham os dados da conta.
 @Inheritance(strategy = InheritanceType.JOINED)
 public abstract class UserAccount {
@@ -24,23 +27,25 @@ public abstract class UserAccount {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id", nullable = false)
     private Long id;
 
-    @Column(nullable = false, unique = true, length = 8)
+    @Column(name = "number", nullable = false, length = 8)
     private String number;
 
-    @Column(nullable = false)
+    @Column(name = "name", nullable = false, length = 255)
     private String name;
 
-    @Column(nullable = false, unique = true)
+    @Column(name = "email", nullable = false, length = 255)
     private String email;
 
-    @Column(nullable = false)
+    @Column(name = "password", nullable = false, length = 255)
     private String password;
 
-    @Column(nullable = false)
+    @Column(name = "active", nullable = false)
     private boolean active;
 
+    @Column(name = "password_version", nullable = false)
     private int passwordVersion;
 
     protected UserAccount() {

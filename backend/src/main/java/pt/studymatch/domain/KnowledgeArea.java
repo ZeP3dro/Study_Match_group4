@@ -6,22 +6,24 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
 
 /**
  * A knowledge area groups course units and represents a competency of the student (UC12).
  */
 @Entity
-@Table(name = "knowledge_areas")
+@Table(name = "knowledge_areas", uniqueConstraints = @UniqueConstraint(columnNames = "name"))
 public class KnowledgeArea {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id", nullable = false)
     private Long id;
 
-    @Column(nullable = false, unique = true)
+    @Column(name = "name", nullable = false, length = 255)
     private String name;
 
-    @Column(columnDefinition = "TEXT")
+    @Column(name = "description", nullable = true, columnDefinition = "TEXT")
     private String description;
 
     protected KnowledgeArea() {

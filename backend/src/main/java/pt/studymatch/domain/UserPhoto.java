@@ -27,13 +27,14 @@ public class UserPhoto {
             "image/png", "png");
 
     @Id
+    @Column(name = "account_id", nullable = false)
     private Long accountId;
 
     @Lob
-    @Column(nullable = false, length = MAX_SIZE_IN_BYTES)
+    @Column(name = "content", nullable = false, length = MAX_SIZE_IN_BYTES)
     private byte[] content;
 
-    @Column(nullable = false)
+    @Column(name = "content_type", nullable = false, length = 255)
     private String contentType;
 
     protected UserPhoto() {
