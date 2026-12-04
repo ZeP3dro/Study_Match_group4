@@ -48,6 +48,15 @@ public class AcademicYear {
     }
 
     /**
+     * The 1st semester runs from September to January; the 2nd from February to July.
+     */
+    public static int semesterOf(LocalDate date) {
+        Month month = date.getMonth();
+        boolean firstSemester = month.getValue() >= Month.SEPTEMBER.getValue() || month == Month.JANUARY;
+        return firstSemester ? 1 : 2;
+    }
+
+    /**
      * Label used in the interface, e.g. "2026/27".
      */
     public String label() {

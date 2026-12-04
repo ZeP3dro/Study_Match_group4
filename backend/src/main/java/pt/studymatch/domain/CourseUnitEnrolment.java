@@ -115,6 +115,18 @@ public class CourseUnitEnrolment {
         grade = validateGrade(newGrade);
     }
 
+    /**
+     * True when this course unit was taken before the given semester: in an earlier academic year,
+     * or in the 1st semester when the given semester is the 2nd of the same year.
+     */
+    public boolean isBeforeSemester(AcademicYear year, int semester) {
+        int enrolmentYear = academicYear.getStartYear();
+        if (enrolmentYear != year.getStartYear()) {
+            return enrolmentYear < year.getStartYear();
+        }
+        return courseUnit.getSemester() < semester;
+    }
+
     public boolean hasGrade() {
         return grade != null;
     }
