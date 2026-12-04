@@ -15,6 +15,7 @@ import StudentsPage from './pages/admin/StudentsPage';
 import RegisterStudentPage from './pages/admin/RegisterStudentPage';
 import StudentRecordPage from './pages/admin/StudentRecordPage';
 import TeachersPage from './pages/admin/TeachersPage';
+import MyCourseUnitsPage from './pages/teacher/MyCourseUnitsPage';
 // Cada Route associa um endereço à página que deve aparecer.
 export default function App() {
   return (
@@ -60,6 +61,7 @@ export default function App() {
           </RequireRole>
         }
       >
+        <Route path="/teacher/course-units" element={<MyCourseUnitsPage />} />
         <Route path="/account" element={<AccountPage />} />
       </Route>
       <Route path="*" element={<HomeRedirect />} />

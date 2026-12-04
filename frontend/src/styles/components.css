@@ -182,6 +182,11 @@
   border-bottom: none;
 }
 
+/* Form controls inside a table cell keep a readable width. */
+.table .input {
+  min-width: 170px;
+}
+
 .table__row--clickable {
   cursor: pointer;
 }
