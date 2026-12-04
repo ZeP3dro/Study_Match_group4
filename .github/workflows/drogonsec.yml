@@ -1,3 +1,5 @@
+# Scans the source code, the dependencies and the files for secrets with DrogonSec,
+# on every Pull Request and on every push to main. The AI feature is switched off.
 name: DrogonSec
 
 on:
@@ -11,38 +13,56 @@ permissions:
   contents: read
   security-events: write
 
+# A new push to the same Pull Request cancels the run that is still in progress.
+concurrency:
+  group: drogonsec-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   scan:
     name: Scan source and dependencies
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # The image is fixed by its digest, so every run uses exactly the same scanner.
+      IMAGE: ghcr.io/filipi86/drogonsec@sha256:df5fa56147d08837994e7a11adb0396b0b887e74cbb3583ced3e76863fd9049d
     steps:
-      - uses: actions/checkout@v7
+      - name: Check out the code
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
+
+      # DrogonSec ends with code 1 when it finds high or critical problems. That is a result,
+      # not an error of the scan, so the job continues and the report is published.
       - name: Scan with DrogonSec
         run: |
-          mkdir -p "$RUNNER_TEMP/drogonsec"
+          REPORTS="$RUNNER_TEMP/drogonsec"
+          mkdir -p "$REPORTS"
+          status=0
           docker run --rm --user "$(id -u):$(id -g)" --env HOME=/tmp \
             --volume "$GITHUB_WORKSPACE:/scan:ro" \
-            --volume "$RUNNER_TEMP/drogonsec:/reports" \
-            ghcr.io/filipi86/drogonsec@sha256:df5fa56147d08837994e7a11adb0396b0b887e74cbb3583ced3e76863fd9049d \
-            scan . --enable-ai=false --format sarif --output /reports/results.sarif || {
-              status=$?
-              if [[ "$status" -ne 1 || ! -s "$RUNNER_TEMP/drogonsec/results.sarif" ]]; then
-                exit "$status"
-              fi
-              echo "DrogonSec found security alerts. Publishing the findings below."
-            }
+            --volume "$REPORTS:/reports" \
+            "$IMAGE" scan . --enable-ai=false --format sarif --output /reports/results.sarif || status=$?
+
+          if [[ "$status" -eq 1 && -s "$REPORTS/results.sarif" ]]; then
+            echo "DrogonSec found security alerts. Publishing the findings below."
+          elif [[ "$status" -ne 0 ]]; then
+            exit "$status"
+          fi
+
       - name: Show security alerts and summary
         env:
           SARIF_REPORT: ${{ runner.temp }}/drogonsec/results.sarif
         run: python3 .github/scripts/drogonsec_summary.py
+
       - name: Upload SARIF report
         uses: actions/upload-artifact@v7
         with:
           name: drogonsec-sarif
           path: ${{ runner.temp }}/drogonsec/results.sarif
           if-no-files-found: error
+
+      # Pull Requests from forks are not allowed to publish to Code Scanning.
       - name: Publish report to GitHub Code Scanning
         if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
         uses: github/codeql-action/upload-sarif@v4
