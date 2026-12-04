@@ -20,12 +20,12 @@ class StudentTest {
     @ParameterizedTest
     @ValueSource(strings = {"0", "202412345", "abcdefgh", "12 345", "1234a"})
     void shouldRejectInvalidAccountNumbers(String number) {
-        assertThatThrownBy(() -> new Student(number, "Joana Silva", "encoded", 2024, null))
+        assertThatThrownBy(() -> new Student(number, "Joana Silva", "encoded", 2024, 150))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
     @ParameterizedTest
-    @ValueSource(ints = {0, 200})
+    @ValueSource(ints = {100, 200})
     void shouldAcceptEntryGradeOnTheLimits(int entryGrade) {
         Student student = new Student("20241234", "Joana Silva", "encoded", 2024, entryGrade);
 
@@ -33,11 +33,18 @@ class StudentTest {
     }
 
     @ParameterizedTest
-    @ValueSource(ints = {-1, 201})
-    void shouldRejectEntryGradeOutsideZeroToTwoHundred(int entryGrade) {
+    @ValueSource(ints = {99, 201})
+    void shouldRejectEntryGradeOutsideOneHundredToTwoHundred(int entryGrade) {
         assertThatThrownBy(() -> new Student("20241234", "Joana Silva", "encoded", 2024, entryGrade))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("entre 0 e 200");
+                .hasMessageContaining("entre 100 e 200");
+    }
+
+    @Test
+    void shouldRejectMissingEntryGrade() {
+        assertThatThrownBy(() -> new Student("20241234", "Joana Silva", "encoded", 2024, null))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("obrigatória");
     }
 
     @Test

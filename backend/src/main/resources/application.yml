@@ -28,3 +28,5 @@ server:
 
 studymatch:
   frontend-origin: ${FRONTEND_ORIGIN:http://localhost:5173}
+  # Demo students, enrolments and grades for the Sprint 3 demonstration (see DemoDataInitializer).
+  demo-data: ${DEMO_DATA:true}

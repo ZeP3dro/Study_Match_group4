@@ -21,7 +21,10 @@ const NAVIGATION = {
     { label: 'Áreas de conhecimento', to: '/admin/knowledge-areas' },
     { label: 'A minha conta', to: '/admin/account' }
   ],
-  TEACHER: [{ label: 'A minha conta', to: '/account' }]
+  TEACHER: [
+    { label: 'As minhas UC', to: '/teacher/course-units' },
+    { label: 'A minha conta', to: '/account' }
+  ]
 };
 
 export default function AppLayout() {

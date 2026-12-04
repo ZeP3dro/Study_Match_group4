@@ -45,10 +45,15 @@ jobs:
             "$IMAGE" scan . --enable-ai=false --format sarif --output /reports/results.sarif || status=$?
 
           if [[ "$status" -eq 1 && -s "$REPORTS/results.sarif" ]]; then
-            echo "::warning::DrogonSec reported high or critical findings. Review the SARIF report."
+            echo "DrogonSec found security alerts. Publishing the findings below."
           elif [[ "$status" -ne 0 ]]; then
             exit "$status"
           fi
+
+      - name: Show security alerts and summary
+        env:
+          SARIF_REPORT: ${{ runner.temp }}/drogonsec/results.sarif
+        run: python3 .github/scripts/drogonsec_summary.py
 
       - name: Upload SARIF report
         uses: actions/upload-artifact@v7

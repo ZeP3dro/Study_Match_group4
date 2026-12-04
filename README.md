@@ -67,13 +67,15 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-Open http://localhost:5173. The backend is available at http://localhost:8080/api. The study plan and three default accounts are initialized; sample academic histories are not automatically created. Existing account passwords are not reset on startup.
+Open http://localhost:5173. The backend is available at http://localhost:8080/api. The study plan, three default accounts and a demo dataset are initialized. Existing account passwords are not reset on startup.
 
 | Role | Number | Initial local password |
 |---|---|---|
 | Academic administrator | 12345 | admin |
 | Teacher | 23456 | teacher |
 | Student | 34567 | students |
+
+The demo dataset (`DemoDataInitializer`) adds 23 second-year students, numbers 40001 to 40023, all with the password `students`. They are enrolled this year in the 2nd-year, 1st-semester course units, including "Engenharia de Software" (EI202), which is assigned to the default teacher together with "Bases de Dados" (EI204). The students mix the three score sources used by the group formation: 12 have grades in the whole 1st year (area average), 6 have 1st-year grades but none in the area of EI202 (university average) and 5 have no grades yet (entry grade). Set `DEMO_DATA=false` before starting the backend to skip it.
 
 Sign in with the number or number@studymatch.com. Newly registered students and teachers share a persistent sequence starting at 1; their generated initial password is returned only at registration. Treat these default credentials as development data, not deployment credentials.
 
@@ -114,6 +116,7 @@ To enable the backend analysis in SonarQube Cloud, import the repository, select
 | SERVER_PORT | 8080 |
 | FRONTEND_ORIGIN | http://localhost:5173; must match the browser origin |
 | SESSION_COOKIE_SECURE | false for local HTTP; session cookie secure attribute |
+| DEMO_DATA | true; creates the demo dataset when it does not exist yet |
 | VITE_API_URL | http://localhost:8080/api; frontend build/dev setting |
 
 Set backend variables in its terminal before starting Maven. Frontend variables may be set in frontend/.env.local; restart Vite after a change. Do not commit private environment files.

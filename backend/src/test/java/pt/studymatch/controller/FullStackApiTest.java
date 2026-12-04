@@ -150,7 +150,7 @@ class FullStackApiTest {
 
         mvc.perform(get("/students/" + studentId + "/profile").session(admin))
                 .andExpect(jsonPath("$.universityAverage").value(10));
-        long otherStudentId = students.register("Outra Pessoa", 2026, null).getStudent().getId();
+        long otherStudentId = students.register("Outra Pessoa", 2026, 150).getStudent().getId();
         mvc.perform(put("/students/" + otherStudentId + "/enrolments/" + enrolmentId + "/grade")
                         .session(admin).with(csrf()).contentType(MediaType.APPLICATION_JSON).content("{\"grade\":20}"))
                 .andExpect(status().isNotFound());

@@ -27,17 +27,19 @@ class StudentProfileTest {
         });
         assertThat(profile.getUniversityAverage()).isNull();
     }
+    // Sprint 3 (#69): the entry grade became mandatory, so a profile always has data.
+    // This test replaces the Sprint 2 test of the "No data" step.
     @Test
-    void missingDataIsExplicitlyAbsentInsteadOfZero() {
-        StudentProfile profile = profile(null);
-        assertThat(profile.hasAcademicData()).isFalse();
+    void profileAlwaysHasDataBecauseTheEntryGradeIsMandatory() {
+        StudentProfile profile = profile(100);
+        assertThat(profile.hasAcademicData()).isTrue();
         assertThat(profile.getAreaScores()).allSatisfy(area -> {
-            assertThat(area.getValue()).isNull();
-            assertThat(area.getSource()).isNull();
+            assertThat(area.getValue()).isEqualByComparingTo("10");
+            assertThat(area.getSource()).isEqualTo(ScoreSource.ENTRY_GRADE);
         });
     }
     @ParameterizedTest
-    @ValueSource(ints = {0, 200})
+    @ValueSource(ints = {100, 200})
     void coldStartAcceptsBothEntryGradeBoundaries(int grade) {
         assertThat(profile(grade).getAreaScores().getFirst().getValue()).isEqualByComparingTo(BigDecimal.valueOf(grade).divide(BigDecimal.TEN));
     }
@@ -51,7 +53,7 @@ class StudentProfileTest {
     }
     @Test
     void eachAreaUsesItsOwnGradesWeightedByEcts() {
-        StudentProfile profile = profile(null,
+        StudentProfile profile = profile(150,
                 DomainFixtures.result(unit("P1", 6, programming), 10),
                 DomainFixtures.result(unit("P2", 12, programming), 16),
                 DomainFixtures.result(unit("M1", 6, maths), 20));
@@ -61,14 +63,14 @@ class StudentProfileTest {
     }
     @Test
     void ungradedEnrolmentDoesNotReplaceColdStart() {
-        CourseUnitEnrolment empty = new CourseUnitEnrolment(DomainFixtures.student(null), unit("P1",6,programming), AcademicYear.startingIn(2024), java.time.LocalDate.of(2024,9,1));
+        CourseUnitEnrolment empty = new CourseUnitEnrolment(DomainFixtures.student(150), unit("P1",6,programming), AcademicYear.startingIn(2024), java.time.LocalDate.of(2024,9,1));
         StudentProfile profile = profile(150, empty);
         assertThat(profile.courseUnitsCount()).isZero();
         assertThat(profile.getAreaScores().getFirst().getSource()).isEqualTo(ScoreSource.ENTRY_GRADE);
     }
     @Test
     void gradesWithoutAreaContributeToGlobalAverage() {
-        StudentProfile profile = profile(null, DomainFixtures.result(unit("N1",6,null), 18));
+        StudentProfile profile = profile(150, DomainFixtures.result(unit("N1",6,null), 18));
         assertThat(profile.getUniversityAverage()).isEqualByComparingTo("18");
         assertThat(profile.getAreaScores()).allSatisfy(area -> assertThat(area.getSource()).isEqualTo(ScoreSource.UNIVERSITY_AVERAGE));
     }
@@ -83,9 +85,9 @@ class StudentProfileTest {
     @Test
     void correctingAGradeRecalculatesProfile() {
         CourseUnitEnrolment result = DomainFixtures.result(unit("P1",6,programming), 18);
-        assertThat(profile(null,result).getUniversityAverage()).isEqualByComparingTo("18");
+        assertThat(profile(150,result).getUniversityAverage()).isEqualByComparingTo("18");
         result.recordGrade(BigDecimal.TEN);
-        assertThat(profile(null,result).getUniversityAverage()).isEqualByComparingTo("10");
+        assertThat(profile(150,result).getUniversityAverage()).isEqualByComparingTo("10");
     }
     @ParameterizedTest
     @ValueSource(strings = {"-0.1", "20.1", "10.11"})

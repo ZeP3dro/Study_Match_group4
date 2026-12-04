@@ -29,13 +29,15 @@ public class DataInitializer implements CommandLineRunner {
     private final AcademicYearService academicYearService;
     private final DefaultAccountService defaultAccountService;
     private final AccountSequenceRepository sequences;
+    private final DemoDataInitializer demoData;
     private final Map<String, KnowledgeArea> areas = new HashMap<>();
 
     public DataInitializer(StudyPlanRepository studyPlanRepository, KnowledgeAreaRepository knowledgeAreaRepository,
             CourseUnitRepository courseUnitRepository, AcademicYearRepository academicYearRepository,
             AcademicYearService academicYearService, DefaultAccountService defaultAccountService,
-            AccountSequenceRepository sequences) {
+            AccountSequenceRepository sequences, DemoDataInitializer demoData) {
         this.sequences = sequences;
+        this.demoData = demoData;
         this.studyPlanRepository = studyPlanRepository;
         this.knowledgeAreaRepository = knowledgeAreaRepository;
         this.courseUnitRepository = courseUnitRepository;
@@ -57,6 +59,7 @@ public class DataInitializer implements CommandLineRunner {
         if (!sequences.existsById(1L)) {
             sequences.save(new AccountSequence());
         }
+        demoData.createDemoData();
     }
 
     private void createKnowledgeAreas() {

@@ -76,7 +76,7 @@ class AuthControllerTest {
     void studentSeesOwnProfileButNotTheProfileOfOthers() throws Exception {
         MockHttpSession session = signIn("34567", "students");
         Long studentId = idOf("34567");
-        Long otherStudentId = studentService.register("Outro estudante de teste", 2026, null).getStudent().getId();
+        Long otherStudentId = studentService.register("Outro estudante de teste", 2026, 150).getStudent().getId();
 
         mockMvc.perform(get("/students/" + studentId + "/profile").session(session))
                 .andExpect(status().isOk())
