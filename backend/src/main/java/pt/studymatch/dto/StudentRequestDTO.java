@@ -17,8 +17,9 @@ public class StudentRequestDTO {
     @Max(value = 2100, message = "O ano da primeira inscrição não é válido.")
     private Integer firstEnrolmentYear;
 
-    @Min(value = 0, message = "A nota de ingresso tem de estar entre 0 e 200.")
-    @Max(value = 200, message = "A nota de ingresso tem de estar entre 0 e 200.")
+    @NotNull(message = "A nota de ingresso é obrigatória.")
+    @Min(value = 100, message = "A nota de ingresso tem de estar entre 100 e 200.")
+    @Max(value = 200, message = "A nota de ingresso tem de estar entre 100 e 200.")
     private Integer entryGrade;
 
     public StudentRequestDTO() {

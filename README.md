@@ -102,6 +102,8 @@ The outputs are backend/target/ and frontend/dist/. On Linux/macOS use ./mvnw an
 
 Pull requests into `main` and pushes to `main` run the Maven tests, generate JaCoCo coverage, build the frontend and scan the repository with DrogonSec. Download the JUnit, build, coverage and SARIF artifacts from the workflow run. For pull requests from forks, the scan report is available as an artifact.
 
+The page of each "Build and tests" run shows a summary with the number of JUnit tests and the line and branch coverage. The built frontend (`frontend/dist`) is kept as an artifact.
+
 To enable the backend analysis in SonarQube Cloud, import the repository, select CI-based analysis, and add `SONAR_TOKEN` as a repository Actions secret. Add `SONAR_ORGANIZATION` and `SONAR_PROJECT_KEY` as repository Actions variables using the keys shown in SonarQube Cloud. The analysis uses the JaCoCo report from Maven and runs for same-repository pull requests, pushes to `main` and manual runs.
 
 ## Configuration
