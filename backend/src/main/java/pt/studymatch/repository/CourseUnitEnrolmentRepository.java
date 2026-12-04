@@ -15,6 +15,8 @@ public interface CourseUnitEnrolmentRepository extends JpaRepository<CourseUnitE
     List<CourseUnitEnrolment> findAllOf(Student student);
     List<CourseUnitEnrolment> findByStudentAndAcademicYear(Student student, AcademicYear year);
     List<CourseUnitEnrolment> findByCourseUnit(CourseUnit unit);
+
+    List<CourseUnitEnrolment> findByCourseUnitAndAcademicYear(CourseUnit unit, AcademicYear year);
     boolean existsByCourseUnit(CourseUnit unit);
     boolean existsByStudentAndCourseUnitAndAcademicYear(Student student, CourseUnit unit, AcademicYear year);
     boolean existsByStudentAndCourseUnitAndGradeGreaterThanEqual(Student student, CourseUnit unit, BigDecimal grade);
