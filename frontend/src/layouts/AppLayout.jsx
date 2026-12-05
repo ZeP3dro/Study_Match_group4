@@ -23,6 +23,7 @@ const NAVIGATION = {
   ],
   TEACHER: [
     { label: 'As minhas UC', to: '/teacher/course-units' },
+    { label: 'Formar grupos', to: '/teacher/contexts' },
     { label: 'A minha conta', to: '/account' }
   ]
 };
