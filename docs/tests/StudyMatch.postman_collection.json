@@ -1,0 +1,1377 @@
+{
+  "info": {
+    "name": "StudyMatch API - Sprint 3",
+    "description": "Integration tests of the StudyMatch API (Sprint 3, section 7 of the brief). Run the whole collection in order, against a backend started with the demo dataset. See docs/tests/README.md.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Requests that change data need the CSRF token of the session.",
+          "// This script runs before every request and adds the token when it is needed.",
+          "const method = pm.request.method;",
+          "if (!['GET', 'HEAD', 'OPTIONS'].includes(method)) {",
+          "    pm.sendRequest(pm.collectionVariables.get('baseUrl') + '/auth/csrf', (error, response) => {",
+          "        const csrf = response.json();",
+          "        pm.request.headers.upsert({ key: csrf.headerName, value: csrf.token });",
+          "    });",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api"
+    },
+    {
+      "key": "adminNumber",
+      "value": "12345"
+    },
+    {
+      "key": "adminPassword",
+      "value": "admin"
+    },
+    {
+      "key": "teacherNumber",
+      "value": "23456"
+    },
+    {
+      "key": "teacherPassword",
+      "value": "teacher"
+    },
+    {
+      "key": "studentName",
+      "value": "Estudante Postman"
+    }
+  ],
+  "item": [
+    {
+      "name": "0 - Setup",
+      "description": "Signs in as academic administrator and reads the identifiers used by the other requests.",
+      "item": [
+        {
+          "name": "Sign in as administrator",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Sign in succeeds', () => pm.response.to.have.status(200));",
+                  "pm.test('The account is the academic administrator', () => {",
+                  "    pm.expect(pm.response.json().role).to.eql('ACADEMIC_ADMINISTRATOR');",
+                  "});",
+                  "pm.test('The password is never returned', () => {",
+                  "    pm.expect(pm.response.json()).to.not.have.property('password');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{adminNumber}}\",\n  \"password\": \"{{adminPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Read academic years",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Academic years are returned', () => pm.response.to.have.status(200));",
+                  "const years = pm.response.json();",
+                  "const current = years.find((year) => year.current);",
+                  "const currentStartYear = parseInt(current.label.substring(0, 4), 10);",
+                  "const previous = years.find((year) => year.label.startsWith(String(currentStartYear - 1)));",
+                  "pm.test('There is a current and a previous academic year', () => {",
+                  "    pm.expect(current).to.be.an('object');",
+                  "    pm.expect(previous).to.be.an('object');",
+                  "});",
+                  "pm.collectionVariables.set('currentYearId', current.id);",
+                  "pm.collectionVariables.set('previousYearId', previous.id);",
+                  "pm.collectionVariables.set('previousStartYear', currentStartYear - 1);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/academic-years",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "academic-years"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Read course units",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Course units are returned', () => pm.response.to.have.status(200));",
+                  "const units = pm.response.json();",
+                  "const groupUnit = units.find((unit) => unit.code === 'EI205');",
+                  "const previousUnit = units.find((unit) => unit.code === 'EI109');",
+                  "pm.test('The course units of the workflow exist and share the knowledge area', () => {",
+                  "    pm.expect(groupUnit.knowledgeAreaId).to.be.a('number');",
+                  "    pm.expect(previousUnit.knowledgeAreaId).to.eql(groupUnit.knowledgeAreaId);",
+                  "});",
+                  "pm.collectionVariables.set('groupUnitId', groupUnit.id);",
+                  "pm.collectionVariables.set('previousUnitId', previousUnit.id);",
+                  "pm.collectionVariables.set('areaId', groupUnit.knowledgeAreaId);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/course-units",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "course-units"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Find the default teacher",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('The default teacher exists', () => {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.expect(pm.response.json()).to.have.lengthOf(1);",
+                  "});",
+                  "pm.collectionVariables.set('teacherId', pm.response.json()[0].id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/teachers?number={{teacherNumber}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "teachers"
+              ],
+              "query": [
+                {
+                  "key": "number",
+                  "value": "{{teacherNumber}}"
+                }
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "1 - Successful operation",
+      "description": "Test 1 of the brief: a valid operation, checking the status and the data.",
+      "item": [
+        {
+          "name": "Get the study plan",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "const plan = pm.response.json();",
+                  "pm.test('The study plan is Computer Engineering with 3 years and 180 ECTS', () => {",
+                  "    pm.expect(plan.programmeName).to.eql('Engenharia Informática');",
+                  "    pm.expect(plan.durationYears).to.eql(3);",
+                  "    pm.expect(plan.totalEcts).to.eql(180);",
+                  "});",
+                  "pm.test('No curricular year has more than 60 ECTS', () => {",
+                  "    plan.ectsByYear.forEach((ects) => pm.expect(ects).to.be.at.most(60));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/study-plan",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "study-plan"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Get the profile of a demo student",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "const student = pm.response.json()[0];",
+                  "pm.test('The demo student 40001 exists and is active', () => {",
+                  "    pm.expect(student.number).to.eql('40001');",
+                  "    pm.expect(student.status).to.eql('ACTIVE');",
+                  "    pm.expect(student.entryGrade).to.be.within(100, 200);",
+                  "});",
+                  "pm.collectionVariables.set('demoStudentId', student.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/students?number=40001",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students"
+              ],
+              "query": [
+                {
+                  "key": "number",
+                  "value": "40001"
+                }
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "2 - Invalid operation",
+      "description": "Test 2 of the brief: invalid data is rejected with the expected response.",
+      "item": [
+        {
+          "name": "Create student with entry grade below 100",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('The error says which field is wrong and why', () => {",
+                  "    const error = pm.response.json();",
+                  "    pm.expect(error.fieldErrors.entryGrade).to.eql('A nota de ingresso tem de estar entre 100 e 200.');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/students",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Estudante Inválido\",\n  \"firstEnrolmentYear\": {{previousStartYear}},\n  \"entryGrade\": 99\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Create student without name and entry grade",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Both missing fields are reported', () => {",
+                  "    const error = pm.response.json();",
+                  "    pm.expect(error.fieldErrors).to.have.property('name');",
+                  "    pm.expect(error.fieldErrors.entryGrade).to.eql('A nota de ingresso é obrigatória.');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/students",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstEnrolmentYear\": {{previousStartYear}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get a student that does not exist",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 404', () => pm.response.to.have.status(404));",
+                  "pm.test('The error has a message', () => {",
+                  "    pm.expect(pm.response.json().message).to.eql('Estudante não encontrado.');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/students/999999999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students",
+                "999999999"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Send malformed JSON",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('The server answers with a clear message instead of a stack trace', () => {",
+                  "    pm.expect(pm.response.json().message).to.eql('Os dados enviados não são válidos.');",
+                  "    pm.expect(pm.response.text()).to.not.include('Exception');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/students",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"name\": \"Sem fechar a chaveta\"",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3 - Persistence",
+      "description": "Test 3 of the brief: what is sent to the API is stored and can be read again.",
+      "item": [
+        {
+          "name": "Create a student",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "const student = pm.response.json();",
+                  "pm.test('The system generates the number, the email and the initial password', () => {",
+                  "    pm.expect(student.number).to.match(/^[1-9][0-9]*$/);",
+                  "    pm.expect(student.email).to.eql(student.number + '@studymatch.com');",
+                  "    pm.expect(student.initialPassword).to.be.a('string');",
+                  "});",
+                  "pm.collectionVariables.set('studentId', student.id);",
+                  "pm.collectionVariables.set('studentNumber', student.number);",
+                  "pm.collectionVariables.set('studentPassword', student.initialPassword);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/students",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{studentName}}\",\n  \"firstEnrolmentYear\": {{previousStartYear}},\n  \"entryGrade\": 164\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Read the student again",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "const student = pm.response.json();",
+                  "pm.test('The stored data is the data that was sent', () => {",
+                  "    pm.expect(student.name).to.eql(pm.collectionVariables.get('studentName'));",
+                  "    pm.expect(student.firstEnrolmentYear).to.eql(Number(pm.collectionVariables.get('previousStartYear')));",
+                  "    pm.expect(student.entryGrade).to.eql(164);",
+                  "    pm.expect(student.entryGradeOn20).to.eql(16.4);",
+                  "    pm.expect(student.status).to.eql('ACTIVE');",
+                  "});",
+                  "pm.test('The initial password is only shown at registration', () => {",
+                  "    pm.expect(student).to.not.have.property('initialPassword');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/students/{{studentId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students",
+                "{{studentId}}"
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "4 - Complete workflow",
+      "description": "Test 4 of the brief: student, enrolment, grade, profile, context, generation and groups, passing identifiers between requests with variables.",
+      "item": [
+        {
+          "name": "Cold start: profile uses the entry grade",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "const area = pm.response.json().areas.find((item) => item.areaId === Number(pm.collectionVariables.get('areaId')));",
+                  "pm.test('Without grades the area uses the entry grade divided by 10', () => {",
+                  "    pm.expect(area.source).to.eql('ENTRY_GRADE');",
+                  "    pm.expect(area.value).to.eql(16.4);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/students/{{studentId}}/profile",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students",
+                "{{studentId}}",
+                "profile"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Enrol in a course unit of the area last year",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('enrolmentId', pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/students/{{studentId}}/enrolments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students",
+                "{{studentId}}",
+                "enrolments"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courseUnitId\": {{previousUnitId}},\n  \"academicYearId\": {{previousYearId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Record the grade",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('The grade is stored', () => pm.expect(pm.response.json().grade).to.eql(17));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/students/{{studentId}}/enrolments/{{enrolmentId}}/grade",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students",
+                "{{studentId}}",
+                "enrolments",
+                "{{enrolmentId}}",
+                "grade"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"grade\": 17\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Profile now uses the area average",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "const area = pm.response.json().areas.find((item) => item.areaId === Number(pm.collectionVariables.get('areaId')));",
+                  "pm.test('The first grade replaces the cold-start value', () => {",
+                  "    pm.expect(area.source).to.eql('AREA_AVERAGE');",
+                  "    pm.expect(area.value).to.eql(17);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/students/{{studentId}}/profile",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students",
+                "{{studentId}}",
+                "profile"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Enrol in the course unit of the groups this year",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/students/{{studentId}}/enrolments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students",
+                "{{studentId}}",
+                "enrolments"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courseUnitId\": {{groupUnitId}},\n  \"academicYearId\": {{currentYearId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Assign the teacher to the course unit",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// 409 means the teacher was already assigned in a previous run, which is also fine.",
+                  "pm.test('The teacher is assigned to the course unit', () => {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 409]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/teaching-assignments/course-units/{{groupUnitId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "teaching-assignments",
+                "course-units",
+                "{{groupUnitId}}"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"teacherId\": {{teacherId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Sign in as teacher",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Sign in succeeds', () => pm.response.to.have.status(200));",
+                  "pm.test('The account is a teacher', () => pm.expect(pm.response.json().role).to.eql('TEACHER'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{teacherNumber}}\",\n  \"password\": \"{{teacherPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Teacher sees the course unit",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('The assigned course unit is in the list', () => {",
+                  "    const ids = pm.response.json().map((item) => item.courseUnitId);",
+                  "    pm.expect(ids).to.include(Number(pm.collectionVariables.get('groupUnitId')));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/teaching-assignments/mine",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "teaching-assignments",
+                "mine"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Create the grouping context",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "const context = pm.response.json();",
+                  "pm.test('The context starts without groups', () => {",
+                  "    pm.expect(context.status).to.eql('NOT_GENERATED');",
+                  "    pm.expect(context.generatedAt).to.eql(null);",
+                  "});",
+                  "pm.test('The new student is eligible', () => {",
+                  "    const ids = context.eligibleStudents.map((student) => student.id);",
+                  "    pm.expect(ids).to.include(Number(pm.collectionVariables.get('studentId')));",
+                  "});",
+                  "pm.collectionVariables.set('contextId', context.id);",
+                  "pm.collectionVariables.set('eligibleCount', context.eligibleStudents.length);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/grouping-contexts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "grouping-contexts"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courseUnitId\": {{groupUnitId}},\n  \"activityName\": \"Trabalho Prático Postman\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Generate the groups",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "const generated = pm.response.json();",
+                  "const members = generated.groups.flatMap((group) => group.members);",
+                  "pm.test('Groups are proposed and have a generation date', () => {",
+                  "    pm.expect(generated.status).to.eql('PROPOSED');",
+                  "    pm.expect(generated.generatedAt).to.be.a('string');",
+                  "});",
+                  "pm.test('Every eligible student is in exactly one group', () => {",
+                  "    const ids = members.map((member) => member.studentId);",
+                  "    pm.expect(ids).to.have.lengthOf(Number(pm.collectionVariables.get('eligibleCount')));",
+                  "    pm.expect(new Set(ids).size).to.eql(ids.length);",
+                  "});",
+                  "pm.test('The score of the new student comes from the grade recorded before', () => {",
+                  "    const me = members.find((member) => member.studentId === Number(pm.collectionVariables.get('studentId')));",
+                  "    pm.expect(me.score).to.eql(17);",
+                  "    pm.expect(me.scoreSource).to.eql('AREA_AVERAGE');",
+                  "});",
+                  "pm.collectionVariables.set('generatedGroups', JSON.stringify(generated.groups));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/grouping-contexts/{{contextId}}/groups",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "grouping-contexts",
+                "{{contextId}}",
+                "groups"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Get the stored groups",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('The stored groups are the groups that were generated', () => {",
+                  "    const before = JSON.parse(pm.collectionVariables.get('generatedGroups'));",
+                  "    pm.expect(pm.response.json().groups).to.eql(before);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/grouping-contexts/{{contextId}}/groups",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "grouping-contexts",
+                "{{contextId}}",
+                "groups"
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "5 - Group generation",
+      "description": "Test 5 of the brief: the generation succeeds, returns groups with students and they can be read later.",
+      "item": [
+        {
+          "name": "Generating again without confirmation is refused",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 409', () => pm.response.to.have.status(409));",
+                  "pm.test('The message asks for confirmation', () => {",
+                  "    pm.expect(pm.response.json().message).to.include('Confirma');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/grouping-contexts/{{contextId}}/groups",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "grouping-contexts",
+                "{{contextId}}",
+                "groups"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Generate again with confirmation",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "const generated = pm.response.json();",
+                  "pm.test('Groups are returned and every group has students', () => {",
+                  "    pm.expect(generated.groups).to.be.an('array').that.is.not.empty;",
+                  "    generated.groups.forEach((group) => pm.expect(group.members).to.not.be.empty);",
+                  "});",
+                  "pm.test('Groups have 4 or 5 students', () => {",
+                  "    generated.groups.forEach((group) => pm.expect(group.members.length).to.be.within(4, 5));",
+                  "});",
+                  "pm.test('Each group average is close to the class average', () => {",
+                  "    generated.groups.forEach((group) => {",
+                  "        pm.expect(Math.abs(group.differenceToClassAverage)).to.be.at.most(1);",
+                  "    });",
+                  "    pm.expect(generated.explanation.balanced).to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/grouping-contexts/{{contextId}}/groups?replaceExisting=true",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "grouping-contexts",
+                "{{contextId}}",
+                "groups"
+              ],
+              "query": [
+                {
+                  "key": "replaceExisting",
+                  "value": "true"
+                }
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Publish the groups",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('The groups are published', () => pm.expect(pm.response.json().status).to.eql('PUBLISHED'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/grouping-contexts/{{contextId}}/publish",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "grouping-contexts",
+                "{{contextId}}",
+                "publish"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Get the groups later",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "const stored = pm.response.json();",
+                  "pm.test('The published groups can be consulted later', () => {",
+                  "    pm.expect(stored.status).to.eql('PUBLISHED');",
+                  "    const total = stored.groups.reduce((sum, group) => sum + group.members.length, 0);",
+                  "    pm.expect(total).to.eql(Number(pm.collectionVariables.get('eligibleCount')));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/grouping-contexts/{{contextId}}/groups",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "grouping-contexts",
+                "{{contextId}}",
+                "groups"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Sign in as the student",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Sign in succeeds', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{studentNumber}}\",\n  \"password\": \"{{studentPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Student sees only the names of the group",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "const group = pm.response.json();",
+                  "pm.test('The student is a member of the group', () => {",
+                  "    const me = group.members.find((member) => member.me);",
+                  "    pm.expect(me.name).to.eql(pm.collectionVariables.get('studentName'));",
+                  "});",
+                  "pm.test('Scores and averages are never sent to a student', () => {",
+                  "    const text = pm.response.text().toLowerCase();",
+                  "    pm.expect(text).to.not.include('score');",
+                  "    pm.expect(text).to.not.include('average');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/my-groups/{{contextId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "my-groups",
+                "{{contextId}}"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Student cannot open the teacher view",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 403', () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/grouping-contexts/{{contextId}}/groups",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "grouping-contexts",
+                "{{contextId}}",
+                "groups"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Sign out",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "logout"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Without a session the API is closed",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 401', () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/my-groups",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "my-groups"
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    }
+  ]
+}
