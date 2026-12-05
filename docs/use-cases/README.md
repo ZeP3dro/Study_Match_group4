@@ -84,6 +84,14 @@ For a grouping context in a course unit of area X, each student's score is calcu
 - Groups are balanced: each group's average score should be as close as possible to the class average score.
 - Only active students enrolled in the course unit in the current academic year are included.
 
+## Sprint 3 implementation scope
+Sprint 3 implements UC07 and UC17–UC21. The matching strategy is described in [matching-strategy.md](../matching-strategy.md) and the decisions in [design-decisions.md](../design-decisions.md).
+
+- UC16: the entry grade became mandatory and goes from 100 to 200, so the "No data" step of the cold start no longer happens for new students.
+- UC17: the teacher only gives the activity name; the group size is calculated by the system (groups of 4 or 5).
+- UC20: the student sees the group and the names of the members. The peer reviews of step 4 belong to UC22, which is not implemented.
+- UC09 is still done by the academic administrator. UC10 (credited course units) and UC22 (peer reviews) are not implemented.
+
 ## Sprint 2 implementation scope
 The use cases above describe the whole product. Sprint 2 implements UC01–UC06, UC08, UC09, UC11–UC16 (with the adjustments below); UC07, UC10 and UC17–UC22 remain future work. The decisions taken are explained in [design-decisions.md](../design-decisions.md).
 
