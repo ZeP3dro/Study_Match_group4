@@ -1,0 +1,4065 @@
+{
+  "measures": {
+    "component": {
+      "id": "AaHkOXxDkjcWT5n3vvxs",
+      "key": "ZeP3dro_Study_Match_group4",
+      "name": "StudyMatch Backend",
+      "description": "REST API for StudyMatch: student profiles, academic history and cold start (Sprint 2).",
+      "qualifier": "TRK",
+      "measures": [
+        {
+          "metric": "coverage",
+          "value": "77.6",
+          "bestValue": false
+        },
+        {
+          "metric": "reliability_rating",
+          "value": "3.0",
+          "bestValue": false
+        },
+        {
+          "metric": "complexity",
+          "value": "940"
+        },
+        {
+          "metric": "duplicated_lines_density",
+          "value": "0.0",
+          "bestValue": true
+        },
+        {
+          "metric": "code_smells",
+          "value": "0",
+          "bestValue": true
+        },
+        {
+          "metric": "new_vulnerabilities",
+          "periods": [
+            {
+              "index": 1,
+              "value": "2",
+              "bestValue": false
+            }
+          ]
+        },
+        {
+          "metric": "security_rating",
+          "value": "5.0",
+          "bestValue": false
+        },
+        {
+          "metric": "new_coverage",
+          "periods": [
+            {
+              "index": 1,
+              "value": "97.42895805142084",
+              "bestValue": false
+            }
+          ]
+        },
+        {
+          "metric": "security_hotspots",
+          "value": "0",
+          "bestValue": true
+        },
+        {
+          "metric": "new_bugs",
+          "periods": [
+            {
+              "index": 1,
+              "value": "1",
+              "bestValue": false
+            }
+          ]
+        },
+        {
+          "metric": "new_code_smells",
+          "periods": [
+            {
+              "index": 1,
+              "value": "0",
+              "bestValue": true
+            }
+          ]
+        },
+        {
+          "metric": "sqale_rating",
+          "value": "1.0",
+          "bestValue": true
+        },
+        {
+          "metric": "alert_status",
+          "value": "ERROR"
+        },
+        {
+          "metric": "bugs",
+          "value": "1",
+          "bestValue": false
+        },
+        {
+          "metric": "tests",
+          "value": "161"
+        },
+        {
+          "metric": "branch_coverage",
+          "value": "72.8",
+          "bestValue": false
+        },
+        {
+          "metric": "cognitive_complexity",
+          "value": "226",
+          "bestValue": false
+        },
+        {
+          "metric": "duplicated_blocks",
+          "value": "0",
+          "bestValue": true
+        },
+        {
+          "metric": "ncloc",
+          "value": "5227"
+        },
+        {
+          "metric": "vulnerabilities",
+          "value": "4",
+          "bestValue": false
+        },
+        {
+          "metric": "line_coverage",
+          "value": "78.7",
+          "bestValue": false
+        },
+        {
+          "metric": "new_duplicated_lines_density",
+          "periods": [
+            {
+              "index": 1,
+              "value": "0.0",
+              "bestValue": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "issues": {
+    "total": 5,
+    "p": 1,
+    "ps": 100,
+    "paging": {
+      "pageIndex": 1,
+      "pageSize": 100,
+      "total": 5
+    },
+    "effortTotal": 220,
+    "debtTotal": 220,
+    "issues": [
+      {
+        "key": "AaJGggfa0J236qz7DfyL",
+        "rule": "javabugs:S2259",
+        "severity": "MAJOR",
+        "component": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/mapper/GroupingMapper.java",
+        "project": "ZeP3dro_Study_Match_group4",
+        "line": 57,
+        "hash": "c4b9fb5c983de195f28f41f98ea9ce35",
+        "textRange": {
+          "startLine": 57,
+          "endLine": 57,
+          "startOffset": 63,
+          "endOffset": 70
+        },
+        "flows": [
+          {
+            "locations": [
+              {
+                "component": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/mapper/GroupingMapper.java",
+                "textRange": {
+                  "startLine": 56,
+                  "endLine": 56,
+                  "startOffset": 29,
+                  "endOffset": 44
+                },
+                "msg": "'average' is called"
+              },
+              {
+                "component": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/domain/StudentGroup.java",
+                "textRange": {
+                  "startLine": 69,
+                  "endLine": 69,
+                  "startOffset": 15,
+                  "endOffset": 49
+                },
+                "msg": "'averageOf' is called"
+              },
+              {
+                "component": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/domain/GroupMembership.java",
+                "textRange": {
+                  "startLine": 62,
+                  "endLine": 62,
+                  "startOffset": 12,
+                  "endOffset": 29
+                },
+                "msg": "Assuming this condition to be true"
+              },
+              {
+                "component": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/domain/GroupMembership.java",
+                "textRange": {
+                  "startLine": 63,
+                  "endLine": 63,
+                  "startOffset": 12,
+                  "endOffset": 24
+                },
+                "msg": "'averageOf' returns"
+              },
+              {
+                "component": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/domain/StudentGroup.java",
+                "textRange": {
+                  "startLine": 69,
+                  "endLine": 69,
+                  "startOffset": 8,
+                  "endOffset": 50
+                },
+                "msg": "'average' returns"
+              },
+              {
+                "component": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/mapper/GroupingMapper.java",
+                "textRange": {
+                  "startLine": 56,
+                  "endLine": 56,
+                  "startOffset": 8,
+                  "endOffset": 45
+                },
+                "msg": "'average' is defined here"
+              },
+              {
+                "component": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/mapper/GroupingMapper.java",
+                "textRange": {
+                  "startLine": 57,
+                  "endLine": 57,
+                  "startOffset": 63,
+                  "endOffset": 70
+                },
+                "msg": "The access that will throw a NullPointerException"
+              }
+            ],
+            "description": "Execution Flow",
+            "type": "DATA"
+          }
+        ],
+        "status": "OPEN",
+        "message": "Fix this access that will throw a NullPointerException when executed.",
+        "effort": "10min",
+        "debt": "10min",
+        "tags": [
+          "cert",
+          "cwe",
+          "symbolic-execution"
+        ],
+        "creationDate": "2026-12-02T23:17:00+0000",
+        "updateDate": "2026-12-05T01:10:55+0000",
+        "type": "BUG",
+        "organization": "zep3dro",
+        "cleanCodeAttribute": "LOGICAL",
+        "cleanCodeAttributeCategory": "INTENTIONAL",
+        "impacts": [
+          {
+            "softwareQuality": "RELIABILITY",
+            "severity": "BLOCKER"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "StudyMatch Backend",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "e2100501-c145-45f9-b5ce-455bf93bcd93",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJA66il-BFoC0PoodE-",
+        "rule": "java:S2068",
+        "severity": "MAJOR",
+        "component": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/config/DemoDataInitializer.java",
+        "project": "ZeP3dro_Study_Match_group4",
+        "line": 44,
+        "hash": "681f8ebe23ec52efc7f6acab1b8ec6da",
+        "textRange": {
+          "startLine": 44,
+          "endLine": 44,
+          "startOffset": 32,
+          "endOffset": 45
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "'PASSWORD' detected in this expression, review this potentially hard-coded password.",
+        "effort": "30min",
+        "debt": "30min",
+        "tags": [
+          "cert",
+          "cwe",
+          "former-hotspot",
+          "secret"
+        ],
+        "creationDate": "2026-11-30T01:13:00+0000",
+        "updateDate": "2026-12-04T11:58:08+0000",
+        "type": "VULNERABILITY",
+        "organization": "zep3dro",
+        "cleanCodeAttribute": "TRUSTWORTHY",
+        "cleanCodeAttributeCategory": "RESPONSIBLE",
+        "impacts": [
+          {
+            "softwareQuality": "SECURITY",
+            "severity": "MEDIUM"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "StudyMatch Backend",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "5931c746-1609-432f-9fb2-308a20bf0211",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJA66il-BFoC0PoodE_",
+        "rule": "java:S6437",
+        "severity": "BLOCKER",
+        "component": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/config/DemoDataInitializer.java",
+        "project": "ZeP3dro_Study_Match_group4",
+        "line": 98,
+        "hash": "eae6085e77954a07076c45f01434cefc",
+        "textRange": {
+          "startLine": 98,
+          "endLine": 98,
+          "startOffset": 41,
+          "endOffset": 54
+        },
+        "flows": [
+          {
+            "locations": [
+              {
+                "component": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/config/DemoDataInitializer.java",
+                "textRange": {
+                  "startLine": 44,
+                  "endLine": 44,
+                  "startOffset": 48,
+                  "endOffset": 58
+                },
+                "msg": "The static value is defined here."
+              }
+            ]
+          }
+        ],
+        "status": "OPEN",
+        "message": "Revoke and change this password, as it is compromised.",
+        "effort": "1h",
+        "debt": "1h",
+        "tags": [
+          "cwe",
+          "secret"
+        ],
+        "creationDate": "2026-11-30T01:13:00+0000",
+        "updateDate": "2026-12-04T11:58:08+0000",
+        "type": "VULNERABILITY",
+        "organization": "zep3dro",
+        "cleanCodeAttribute": "TRUSTWORTHY",
+        "cleanCodeAttributeCategory": "RESPONSIBLE",
+        "impacts": [
+          {
+            "softwareQuality": "SECURITY",
+            "severity": "BLOCKER"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "StudyMatch Backend",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "5931c746-1609-432f-9fb2-308a20bf0211",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaIyd87AzKaEeUIbeSwG",
+        "rule": "java:S6437",
+        "severity": "BLOCKER",
+        "component": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/service/DefaultAccountService.java",
+        "project": "ZeP3dro_Study_Match_group4",
+        "line": 49,
+        "hash": "54b20a87f07ff7c1337416124256d144",
+        "textRange": {
+          "startLine": 49,
+          "endLine": 49,
+          "startOffset": 49,
+          "endOffset": 58
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Revoke and change this password, as it is compromised.",
+        "effort": "1h",
+        "debt": "1h",
+        "assignee": "ZeP3dro-E49Zk@github",
+        "tags": [
+          "cwe",
+          "secret"
+        ],
+        "creationDate": "2026-10-18T15:54:47+0000",
+        "updateDate": "2026-12-01T16:36:54+0000",
+        "type": "VULNERABILITY",
+        "organization": "zep3dro",
+        "cleanCodeAttribute": "TRUSTWORTHY",
+        "cleanCodeAttributeCategory": "RESPONSIBLE",
+        "impacts": [
+          {
+            "softwareQuality": "SECURITY",
+            "severity": "BLOCKER"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "StudyMatch Backend",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "650bebc3-97df-466c-8bdc-2dfe4553e553",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaIyd87AzKaEeUIbeSwH",
+        "rule": "java:S6437",
+        "severity": "BLOCKER",
+        "component": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/service/DefaultAccountService.java",
+        "project": "ZeP3dro_Study_Match_group4",
+        "line": 58,
+        "hash": "68e4ca4d9ae6d2f4c7b9540e6fd03485",
+        "textRange": {
+          "startLine": 58,
+          "endLine": 58,
+          "startOffset": 49,
+          "endOffset": 59
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Revoke and change this password, as it is compromised.",
+        "effort": "1h",
+        "debt": "1h",
+        "assignee": "ZeP3dro-E49Zk@github",
+        "tags": [
+          "cwe",
+          "secret"
+        ],
+        "creationDate": "2026-10-18T15:54:47+0000",
+        "updateDate": "2026-12-01T16:36:54+0000",
+        "type": "VULNERABILITY",
+        "organization": "zep3dro",
+        "cleanCodeAttribute": "TRUSTWORTHY",
+        "cleanCodeAttributeCategory": "RESPONSIBLE",
+        "impacts": [
+          {
+            "softwareQuality": "SECURITY",
+            "severity": "BLOCKER"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "StudyMatch Backend",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "650bebc3-97df-466c-8bdc-2dfe4553e553",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      }
+    ],
+    "components": [
+      {
+        "organization": "zep3dro",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/domain/GroupMembership.java",
+        "uuid": "AaJDKGgMbO-zMS_NL2fe",
+        "enabled": true,
+        "qualifier": "FIL",
+        "name": "GroupMembership.java",
+        "longName": "src/main/java/pt/studymatch/domain/GroupMembership.java",
+        "path": "src/main/java/pt/studymatch/domain/GroupMembership.java"
+      },
+      {
+        "organization": "zep3dro",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/config/DemoDataInitializer.java",
+        "uuid": "AaJA66Xj-BFoC0PoodE7",
+        "enabled": true,
+        "qualifier": "FIL",
+        "name": "DemoDataInitializer.java",
+        "longName": "src/main/java/pt/studymatch/config/DemoDataInitializer.java",
+        "path": "src/main/java/pt/studymatch/config/DemoDataInitializer.java"
+      },
+      {
+        "organization": "zep3dro",
+        "key": "ZeP3dro_Study_Match_group4",
+        "uuid": "AaHkOXxDkjcWT5n3vvxs",
+        "enabled": true,
+        "qualifier": "TRK",
+        "name": "StudyMatch Backend",
+        "longName": "StudyMatch Backend"
+      },
+      {
+        "organization": "zep3dro",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/service/DefaultAccountService.java",
+        "uuid": "AaIyd8nHzKaEeUIbeSuv",
+        "enabled": true,
+        "qualifier": "FIL",
+        "name": "DefaultAccountService.java",
+        "longName": "src/main/java/pt/studymatch/service/DefaultAccountService.java",
+        "path": "src/main/java/pt/studymatch/service/DefaultAccountService.java"
+      },
+      {
+        "organization": "zep3dro",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/mapper/GroupingMapper.java",
+        "uuid": "AaJCGi6Ycl_Xi3L3yjpf",
+        "enabled": true,
+        "qualifier": "FIL",
+        "name": "GroupingMapper.java",
+        "longName": "src/main/java/pt/studymatch/mapper/GroupingMapper.java",
+        "path": "src/main/java/pt/studymatch/mapper/GroupingMapper.java"
+      },
+      {
+        "organization": "zep3dro",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/domain/StudentGroup.java",
+        "uuid": "AaJDKGgMbO-zMS_NL2fd",
+        "enabled": true,
+        "qualifier": "FIL",
+        "name": "StudentGroup.java",
+        "longName": "src/main/java/pt/studymatch/domain/StudentGroup.java",
+        "path": "src/main/java/pt/studymatch/domain/StudentGroup.java"
+      }
+    ],
+    "organizations": [
+      {
+        "key": "zep3dro",
+        "name": "ZeP3dro"
+      }
+    ],
+    "facets": []
+  },
+  "qualityGate": {
+    "projectStatus": {
+      "status": "ERROR",
+      "conditions": [
+        {
+          "status": "ERROR",
+          "metricKey": "new_reliability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "3"
+        },
+        {
+          "status": "ERROR",
+          "metricKey": "new_security_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "5"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_maintainability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_coverage",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "80",
+          "actualValue": "97.4"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_duplicated_lines_density",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "3",
+          "actualValue": "0.0"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_hotspots_reviewed",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "100",
+          "actualValue": "100.0"
+        }
+      ],
+      "periods": [
+        {
+          "index": 1,
+          "mode": "previous_version",
+          "date": "2026-11-16T11:59:02+0000",
+          "parameter": "not provided"
+        }
+      ],
+      "ignoredConditions": false
+    }
+  },
+  "files": {
+    "paging": {
+      "pageIndex": 1,
+      "pageSize": 500,
+      "total": 115
+    },
+    "baseComponent": {
+      "id": "AaHkOXxDkjcWT5n3vvxs",
+      "key": "ZeP3dro_Study_Match_group4",
+      "name": "StudyMatch Backend",
+      "description": "REST API for StudyMatch: student profiles, academic history and cold start (Sprint 2).",
+      "qualifier": "TRK",
+      "measures": []
+    },
+    "components": [
+      {
+        "id": "AaIyd8nHzKaEeUIbeSuc",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/domain/AcademicAdministrator.java",
+        "name": "AcademicAdministrator.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/domain/AcademicAdministrator.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "3"
+          },
+          {
+            "metric": "coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "line_coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSun",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/domain/AcademicRecord.java",
+        "name": "AcademicRecord.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/domain/AcademicRecord.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "branch_coverage",
+            "value": "91.7",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "7",
+            "bestValue": false
+          },
+          {
+            "metric": "complexity",
+            "value": "13"
+          },
+          {
+            "metric": "coverage",
+            "value": "97.5",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "100.0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSva",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/controller/AcademicRecordController.java",
+        "name": "AcademicRecordController.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/controller/AcademicRecordController.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "4"
+          },
+          {
+            "metric": "coverage",
+            "value": "77.8",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "77.8",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSue",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/domain/AcademicYear.java",
+        "name": "AcademicYear.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/domain/AcademicYear.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "branch_coverage",
+            "value": "71.4",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "5",
+            "bestValue": false
+          },
+          {
+            "metric": "complexity",
+            "value": "15"
+          },
+          {
+            "metric": "coverage",
+            "value": "84.4",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "94.4",
+            "bestValue": false
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSvN",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/dto/AcademicYearDTO.java",
+        "name": "AcademicYearDTO.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/dto/AcademicYearDTO.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "8"
+          },
+          {
+            "metric": "coverage",
+            "value": "0.0",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "0.0",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSvx",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/repository/AcademicYearRepository.java",
+        "name": "AcademicYearRepository.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/repository/AcademicYearRepository.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "0"
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSu4",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/service/AcademicYearService.java",
+        "name": "AcademicYearService.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/service/AcademicYearService.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "8"
+          },
+          {
+            "metric": "coverage",
+            "value": "90.9",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "90.9",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSvc",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/controller/AccessRules.java",
+        "name": "AccessRules.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/controller/AccessRules.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "1"
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSvd",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/controller/AccountController.java",
+        "name": "AccountController.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/controller/AccountController.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "2"
+          },
+          {
+            "metric": "coverage",
+            "value": "71.4",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "71.4",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSu3",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/service/AccountCredentialsService.java",
+        "name": "AccountCredentialsService.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/service/AccountCredentialsService.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "branch_coverage",
+            "value": "75.0",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "2",
+            "bestValue": false
+          },
+          {
+            "metric": "complexity",
+            "value": "5"
+          },
+          {
+            "metric": "coverage",
+            "value": "88.9",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "92.9",
+            "bestValue": false
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSu6",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/service/AccountDetailsService.java",
+        "name": "AccountDetailsService.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/service/AccountDetailsService.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "branch_coverage",
+            "value": "83.3",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "2",
+            "bestValue": false
+          },
+          {
+            "metric": "complexity",
+            "value": "6"
+          },
+          {
+            "metric": "coverage",
+            "value": "94.4",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "100.0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSvG",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/dto/AccountDTO.java",
+        "name": "AccountDTO.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/dto/AccountDTO.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "20"
+          },
+          {
+            "metric": "coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "line_coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSvg",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/mapper/AccountMapper.java",
+        "name": "AccountMapper.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/mapper/AccountMapper.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "branch_coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "1",
+            "bestValue": false
+          },
+          {
+            "metric": "complexity",
+            "value": "3"
+          },
+          {
+            "metric": "coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "line_coverage",
+            "value": "100.0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSuk",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/domain/AccountSequence.java",
+        "name": "AccountSequence.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/domain/AccountSequence.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "branch_coverage",
+            "value": "50.0",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "1",
+            "bestValue": false
+          },
+          {
+            "metric": "complexity",
+            "value": "3"
+          },
+          {
+            "metric": "coverage",
+            "value": "81.8",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "88.9",
+            "bestValue": false
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSvy",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/repository/AccountSequenceRepository.java",
+        "name": "AccountSequenceRepository.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/repository/AccountSequenceRepository.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "0"
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSu7",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/service/AccountService.java",
+        "name": "AccountService.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/service/AccountService.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "branch_coverage",
+            "value": "0.0",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "9",
+            "bestValue": false
+          },
+          {
+            "metric": "complexity",
+            "value": "14"
+          },
+          {
+            "metric": "coverage",
+            "value": "10.9",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "19.2",
+            "bestValue": false
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSvP",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/dto/AccountStateDTO.java",
+        "name": "AccountStateDTO.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/dto/AccountStateDTO.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "3"
+          },
+          {
+            "metric": "coverage",
+            "value": "0.0",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "0.0",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSut",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/config/ApiErrorHandler.java",
+        "name": "ApiErrorHandler.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/config/ApiErrorHandler.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "branch_coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "1",
+            "bestValue": false
+          },
+          {
+            "metric": "complexity",
+            "value": "11"
+          },
+          {
+            "metric": "coverage",
+            "value": "82.4",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "80.0",
+            "bestValue": false
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSuf",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/domain/AreaScore.java",
+        "name": "AreaScore.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/domain/AreaScore.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "branch_coverage",
+            "value": "83.3",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "4",
+            "bestValue": false
+          },
+          {
+            "metric": "complexity",
+            "value": "11"
+          },
+          {
+            "metric": "coverage",
+            "value": "90.0",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "91.7",
+            "bestValue": false
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSu-",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/dto/AreaScoreDTO.java",
+        "name": "AreaScoreDTO.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/dto/AreaScoreDTO.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "18"
+          },
+          {
+            "metric": "coverage",
+            "value": "54.3",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "54.3",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSvV",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/controller/AuthController.java",
+        "name": "AuthController.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/controller/AuthController.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "branch_coverage",
+            "value": "75.0",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "2",
+            "bestValue": false
+          },
+          {
+            "metric": "complexity",
+            "value": "9"
+          },
+          {
+            "metric": "coverage",
+            "value": "86.5",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "87.9",
+            "bestValue": false
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSul",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/domain/CourseUnit.java",
+        "name": "CourseUnit.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/domain/CourseUnit.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "branch_coverage",
+            "value": "75.0",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "14",
+            "bestValue": false
+          },
+          {
+            "metric": "complexity",
+            "value": "34"
+          },
+          {
+            "metric": "coverage",
+            "value": "86.4",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "95.8",
+            "bestValue": false
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSvU",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/controller/CourseUnitController.java",
+        "name": "CourseUnitController.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/controller/CourseUnitController.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "9"
+          },
+          {
+            "metric": "coverage",
+            "value": "33.3",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "33.3",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSvS",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/dto/CourseUnitDTO.java",
+        "name": "CourseUnitDTO.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/dto/CourseUnitDTO.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "22"
+          },
+          {
+            "metric": "coverage",
+            "value": "53.5",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "53.5",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSup",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/domain/CourseUnitEnrolment.java",
+        "name": "CourseUnitEnrolment.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/domain/CourseUnitEnrolment.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "branch_coverage",
+            "value": "73.5",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "15",
+            "bestValue": false
+          },
+          {
+            "metric": "complexity",
+            "value": "27"
+          },
+          {
+            "metric": "coverage",
+            "value": "81.5",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "87.2",
+            "bestValue": false
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSvz",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/repository/CourseUnitEnrolmentRepository.java",
+        "name": "CourseUnitEnrolmentRepository.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/repository/CourseUnitEnrolmentRepository.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "0"
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSvj",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/mapper/CourseUnitMapper.java",
+        "name": "CourseUnitMapper.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/mapper/CourseUnitMapper.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "branch_coverage",
+            "value": "50.0",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "2",
+            "bestValue": false
+          },
+          {
+            "metric": "complexity",
+            "value": "4"
+          },
+          {
+            "metric": "coverage",
+            "value": "76.2",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "82.4",
+            "bestValue": false
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSvr",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/repository/CourseUnitRepository.java",
+        "name": "CourseUnitRepository.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/repository/CourseUnitRepository.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "0"
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSvD",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/dto/CourseUnitRequestDTO.java",
+        "name": "CourseUnitRequestDTO.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/dto/CourseUnitRequestDTO.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "18"
+          },
+          {
+            "metric": "coverage",
+            "value": "0.0",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "0.0",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSuw",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/service/CourseUnitService.java",
+        "name": "CourseUnitService.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/service/CourseUnitService.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "branch_coverage",
+            "value": "0.0",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "11",
+            "bestValue": false
+          },
+          {
+            "metric": "complexity",
+            "value": "23"
+          },
+          {
+            "metric": "coverage",
+            "value": "11.6",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "15.7",
+            "bestValue": false
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSvn",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/enums/CourseUnitType.java",
+        "name": "CourseUnitType.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/enums/CourseUnitType.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "0"
+          },
+          {
+            "metric": "coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "line_coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSvH",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/dto/CsrfTokenDTO.java",
+        "name": "CsrfTokenDTO.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/dto/CsrfTokenDTO.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "6"
+          },
+          {
+            "metric": "coverage",
+            "value": "50.0",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "50.0",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSu0",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/service/CurrentUserService.java",
+        "name": "CurrentUserService.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/service/CurrentUserService.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "branch_coverage",
+            "value": "78.1",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "13",
+            "bestValue": false
+          },
+          {
+            "metric": "complexity",
+            "value": "23"
+          },
+          {
+            "metric": "coverage",
+            "value": "83.6",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "88.6",
+            "bestValue": false
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSus",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/config/DataInitializer.java",
+        "name": "DataInitializer.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/config/DataInitializer.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "branch_coverage",
+            "value": "70.0",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "6",
+            "bestValue": false
+          },
+          {
+            "metric": "complexity",
+            "value": "14"
+          },
+          {
+            "metric": "coverage",
+            "value": "96.4",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "100.0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSuv",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/service/DefaultAccountService.java",
+        "name": "DefaultAccountService.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/service/DefaultAccountService.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "branch_coverage",
+            "value": "90.0",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "5",
+            "bestValue": false
+          },
+          {
+            "metric": "complexity",
+            "value": "11"
+          },
+          {
+            "metric": "coverage",
+            "value": "95.5",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "97.1",
+            "bestValue": false
+          }
+        ]
+      },
+      {
+        "id": "AaJA66Xj-BFoC0PoodE7",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/config/DemoDataInitializer.java",
+        "name": "DemoDataInitializer.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/config/DemoDataInitializer.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "branch_coverage",
+            "value": "96.2",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "14",
+            "bestValue": false
+          },
+          {
+            "metric": "complexity",
+            "value": "20"
+          },
+          {
+            "metric": "coverage",
+            "value": "98.8",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "100.0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaJCGi6Ycl_Xi3L3yjpc",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/dto/EligibleStudentDTO.java",
+        "name": "EligibleStudentDTO.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/dto/EligibleStudentDTO.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "4"
+          },
+          {
+            "metric": "coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "line_coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSvA",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/dto/EnrolmentDTO.java",
+        "name": "EnrolmentDTO.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/dto/EnrolmentDTO.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "16"
+          },
+          {
+            "metric": "coverage",
+            "value": "50.0",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "50.0",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSvi",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/mapper/EnrolmentMapper.java",
+        "name": "EnrolmentMapper.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/mapper/EnrolmentMapper.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "3"
+          },
+          {
+            "metric": "coverage",
+            "value": "84.6",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "84.6",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSvF",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/dto/EnrolmentRequestDTO.java",
+        "name": "EnrolmentRequestDTO.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/dto/EnrolmentRequestDTO.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "6"
+          },
+          {
+            "metric": "coverage",
+            "value": "66.7",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "66.7",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSu1",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/service/EnrolmentService.java",
+        "name": "EnrolmentService.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/service/EnrolmentService.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "branch_coverage",
+            "value": "60.0",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "5",
+            "bestValue": false
+          },
+          {
+            "metric": "complexity",
+            "value": "12"
+          },
+          {
+            "metric": "coverage",
+            "value": "76.3",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "82.1",
+            "bestValue": false
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSvI",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/dto/ErrorDTO.java",
+        "name": "ErrorDTO.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/dto/ErrorDTO.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "6"
+          },
+          {
+            "metric": "coverage",
+            "value": "50.0",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "50.0",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaJDKGgMbO-zMS_NL2fg",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/dto/GeneratedGroupsDTO.java",
+        "name": "GeneratedGroupsDTO.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/dto/GeneratedGroupsDTO.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "7"
+          },
+          {
+            "metric": "coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "line_coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSu_",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/dto/GradeRequestDTO.java",
+        "name": "GradeRequestDTO.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/dto/GradeRequestDTO.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "4"
+          },
+          {
+            "metric": "coverage",
+            "value": "62.5",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "62.5",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaJHRq2I0J236qz7OUzP",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/domain/GroupBalance.java",
+        "name": "GroupBalance.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/domain/GroupBalance.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "branch_coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "9",
+            "bestValue": false
+          },
+          {
+            "metric": "complexity",
+            "value": "11"
+          },
+          {
+            "metric": "coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "line_coverage",
+            "value": "100.0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaJHK8L1aWDbeLgke_30",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/dto/GroupColleagueDTO.java",
+        "name": "GroupColleagueDTO.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/dto/GroupColleagueDTO.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "3"
+          },
+          {
+            "metric": "coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "line_coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaJHRq2I0J236qz7OUzQ",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/dto/GroupExplanationDTO.java",
+        "name": "GroupExplanationDTO.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/dto/GroupExplanationDTO.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "7"
+          },
+          {
+            "metric": "coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "line_coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaJCY_oaYfDl3xC0ZWNk",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/domain/GroupGenerator.java",
+        "name": "GroupGenerator.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/domain/GroupGenerator.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "branch_coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "16",
+            "bestValue": false
+          },
+          {
+            "metric": "complexity",
+            "value": "21"
+          },
+          {
+            "metric": "coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "line_coverage",
+            "value": "100.0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaJCGi6Ycl_Xi3L3yjpZ",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/domain/GroupingContext.java",
+        "name": "GroupingContext.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/domain/GroupingContext.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "branch_coverage",
+            "value": "86.4",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "10",
+            "bestValue": false
+          },
+          {
+            "metric": "complexity",
+            "value": "27"
+          },
+          {
+            "metric": "coverage",
+            "value": "92.4",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "95.5",
+            "bestValue": false
+          }
+        ]
+      },
+      {
+        "id": "AaJCGi6Ycl_Xi3L3yjpe",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/controller/GroupingContextController.java",
+        "name": "GroupingContextController.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/controller/GroupingContextController.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "8"
+          },
+          {
+            "metric": "coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "line_coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaJCGi6Ycl_Xi3L3yjpd",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/dto/GroupingContextDTO.java",
+        "name": "GroupingContextDTO.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/dto/GroupingContextDTO.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "13"
+          },
+          {
+            "metric": "coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "line_coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaJCGi6Ycl_Xi3L3yjph",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/repository/GroupingContextRepository.java",
+        "name": "GroupingContextRepository.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/repository/GroupingContextRepository.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "0"
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaJCGi6Ycl_Xi3L3yjpb",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/dto/GroupingContextRequestDTO.java",
+        "name": "GroupingContextRequestDTO.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/dto/GroupingContextRequestDTO.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "4"
+          },
+          {
+            "metric": "coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "line_coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaJCGi6Ycl_Xi3L3yjpa",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/service/GroupingContextService.java",
+        "name": "GroupingContextService.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/service/GroupingContextService.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "branch_coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "2",
+            "bestValue": false
+          },
+          {
+            "metric": "complexity",
+            "value": "8"
+          },
+          {
+            "metric": "coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "line_coverage",
+            "value": "100.0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaJCGi6Ycl_Xi3L3yjpf",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/mapper/GroupingMapper.java",
+        "name": "GroupingMapper.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/mapper/GroupingMapper.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "9"
+          },
+          {
+            "metric": "coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "line_coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaJCGi6Ycl_Xi3L3yjpg",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/enums/GroupingStatus.java",
+        "name": "GroupingStatus.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/enums/GroupingStatus.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "0"
+          },
+          {
+            "metric": "coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "line_coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaJDKGgMbO-zMS_NL2fh",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/dto/GroupMemberDTO.java",
+        "name": "GroupMemberDTO.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/dto/GroupMemberDTO.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "6"
+          },
+          {
+            "metric": "coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "line_coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaJDKGgMbO-zMS_NL2fe",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/domain/GroupMembership.java",
+        "name": "GroupMembership.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/domain/GroupMembership.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "branch_coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "2",
+            "bestValue": false
+          },
+          {
+            "metric": "complexity",
+            "value": "10"
+          },
+          {
+            "metric": "coverage",
+            "value": "91.7",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "90.0",
+            "bestValue": false
+          }
+        ]
+      },
+      {
+        "id": "AaJDKGgMbO-zMS_NL2ff",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/service/GroupService.java",
+        "name": "GroupService.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/service/GroupService.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "branch_coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "3",
+            "bestValue": false
+          },
+          {
+            "metric": "complexity",
+            "value": "14"
+          },
+          {
+            "metric": "coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "line_coverage",
+            "value": "100.0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSuh",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/domain/KnowledgeArea.java",
+        "name": "KnowledgeArea.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/domain/KnowledgeArea.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "branch_coverage",
+            "value": "58.3",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "4",
+            "bestValue": false
+          },
+          {
+            "metric": "complexity",
+            "value": "12"
+          },
+          {
+            "metric": "coverage",
+            "value": "76.9",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "92.9",
+            "bestValue": false
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSvM",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/dto/KnowledgeAreaAssignmentDTO.java",
+        "name": "KnowledgeAreaAssignmentDTO.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/dto/KnowledgeAreaAssignmentDTO.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "4"
+          },
+          {
+            "metric": "coverage",
+            "value": "0.0",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "0.0",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSvZ",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/controller/KnowledgeAreaController.java",
+        "name": "KnowledgeAreaController.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/controller/KnowledgeAreaController.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "7"
+          },
+          {
+            "metric": "coverage",
+            "value": "28.6",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "28.6",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSvK",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/dto/KnowledgeAreaDTO.java",
+        "name": "KnowledgeAreaDTO.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/dto/KnowledgeAreaDTO.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "10"
+          },
+          {
+            "metric": "coverage",
+            "value": "0.0",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "0.0",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSvf",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/mapper/KnowledgeAreaMapper.java",
+        "name": "KnowledgeAreaMapper.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/mapper/KnowledgeAreaMapper.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "2"
+          },
+          {
+            "metric": "coverage",
+            "value": "37.5",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "37.5",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSvw",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/repository/KnowledgeAreaRepository.java",
+        "name": "KnowledgeAreaRepository.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/repository/KnowledgeAreaRepository.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "0"
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSvE",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/dto/KnowledgeAreaRequestDTO.java",
+        "name": "KnowledgeAreaRequestDTO.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/dto/KnowledgeAreaRequestDTO.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "6"
+          },
+          {
+            "metric": "coverage",
+            "value": "0.0",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "0.0",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSuz",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/service/KnowledgeAreaService.java",
+        "name": "KnowledgeAreaService.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/service/KnowledgeAreaService.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "branch_coverage",
+            "value": "0.0",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "2",
+            "bestValue": false
+          },
+          {
+            "metric": "complexity",
+            "value": "13"
+          },
+          {
+            "metric": "coverage",
+            "value": "12.1",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "14.8",
+            "bestValue": false
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSvC",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/dto/LoginDTO.java",
+        "name": "LoginDTO.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/dto/LoginDTO.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "6"
+          },
+          {
+            "metric": "coverage",
+            "value": "66.7",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "66.7",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaJHK8L1aWDbeLgke_31",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/controller/MyGroupController.java",
+        "name": "MyGroupController.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/controller/MyGroupController.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "5"
+          },
+          {
+            "metric": "coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "line_coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaJHK8L1aWDbeLgke_3z",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/dto/MyGroupDTO.java",
+        "name": "MyGroupDTO.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/dto/MyGroupDTO.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "9"
+          },
+          {
+            "metric": "coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "line_coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSvQ",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/dto/PasswordChangeDTO.java",
+        "name": "PasswordChangeDTO.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/dto/PasswordChangeDTO.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "7"
+          },
+          {
+            "metric": "coverage",
+            "value": "0.0",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "0.0",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSvY",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/controller/PhotoController.java",
+        "name": "PhotoController.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/controller/PhotoController.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "3"
+          },
+          {
+            "metric": "coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "line_coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSu5",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/service/PhotoService.java",
+        "name": "PhotoService.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/service/PhotoService.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "branch_coverage",
+            "value": "75.0",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "3",
+            "bestValue": false
+          },
+          {
+            "metric": "complexity",
+            "value": "7"
+          },
+          {
+            "metric": "coverage",
+            "value": "88.9",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "92.9",
+            "bestValue": false
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSwF",
+        "key": "ZeP3dro_Study_Match_group4:pom.xml",
+        "name": "pom.xml",
+        "qualifier": "FIL",
+        "path": "pom.xml",
+        "language": "xml",
+        "measures": [
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSvX",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/controller/ProfileController.java",
+        "name": "ProfileController.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/controller/ProfileController.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "2"
+          },
+          {
+            "metric": "coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "line_coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSvB",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/dto/ProfileDTO.java",
+        "name": "ProfileDTO.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/dto/ProfileDTO.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "18"
+          },
+          {
+            "metric": "coverage",
+            "value": "50.0",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "50.0",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSvh",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/mapper/ProfileMapper.java",
+        "name": "ProfileMapper.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/mapper/ProfileMapper.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "3"
+          },
+          {
+            "metric": "coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "line_coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSux",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/service/ProfileService.java",
+        "name": "ProfileService.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/service/ProfileService.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "4"
+          },
+          {
+            "metric": "coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "line_coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaJCY_oaYfDl3xC0ZWNj",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/domain/ProposedGroup.java",
+        "name": "ProposedGroup.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/domain/ProposedGroup.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "branch_coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "1",
+            "bestValue": false
+          },
+          {
+            "metric": "complexity",
+            "value": "9"
+          },
+          {
+            "metric": "coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "line_coverage",
+            "value": "100.0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSvp",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/enums/Role.java",
+        "name": "Role.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/enums/Role.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "0"
+          },
+          {
+            "metric": "coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "line_coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaJCLaurNEuj-wXcu5kR",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/domain/ScoredStudent.java",
+        "name": "ScoredStudent.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/domain/ScoredStudent.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "6"
+          },
+          {
+            "metric": "coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "line_coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSvo",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/enums/ScoreSource.java",
+        "name": "ScoreSource.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/enums/ScoreSource.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "0"
+          },
+          {
+            "metric": "coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "line_coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSur",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/config/SecurityConfig.java",
+        "name": "SecurityConfig.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/config/SecurityConfig.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "8"
+          },
+          {
+            "metric": "coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "line_coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSvJ",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/dto/StatusChangeDTO.java",
+        "name": "StatusChangeDTO.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/dto/StatusChangeDTO.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "4"
+          },
+          {
+            "metric": "coverage",
+            "value": "0.0",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "0.0",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSug",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/domain/Student.java",
+        "name": "Student.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/domain/Student.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "branch_coverage",
+            "value": "70.0",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "8",
+            "bestValue": false
+          },
+          {
+            "metric": "complexity",
+            "value": "21"
+          },
+          {
+            "metric": "coverage",
+            "value": "82.4",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "90.3",
+            "bestValue": false
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSvW",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/controller/StudentController.java",
+        "name": "StudentController.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/controller/StudentController.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "7"
+          },
+          {
+            "metric": "coverage",
+            "value": "94.4",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "94.4",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSu9",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/dto/StudentDTO.java",
+        "name": "StudentDTO.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/dto/StudentDTO.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "11"
+          },
+          {
+            "metric": "coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "line_coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaJDKGgMbO-zMS_NL2fd",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/domain/StudentGroup.java",
+        "name": "StudentGroup.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/domain/StudentGroup.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "branch_coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "2",
+            "bestValue": false
+          },
+          {
+            "metric": "complexity",
+            "value": "13"
+          },
+          {
+            "metric": "coverage",
+            "value": "96.2",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "95.5",
+            "bestValue": false
+          }
+        ]
+      },
+      {
+        "id": "AaJDKGgMbO-zMS_NL2fi",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/dto/StudentGroupDTO.java",
+        "name": "StudentGroupDTO.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/dto/StudentGroupDTO.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "5"
+          },
+          {
+            "metric": "coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "line_coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaJDKGgMbO-zMS_NL2fj",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/repository/StudentGroupRepository.java",
+        "name": "StudentGroupRepository.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/repository/StudentGroupRepository.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "0"
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSuj",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/domain/StudentProfile.java",
+        "name": "StudentProfile.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/domain/StudentProfile.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "branch_coverage",
+            "value": "75.0",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "1",
+            "bestValue": false
+          },
+          {
+            "metric": "complexity",
+            "value": "13"
+          },
+          {
+            "metric": "coverage",
+            "value": "96.2",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "100.0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSvv",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/repository/StudentRepository.java",
+        "name": "StudentRepository.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/repository/StudentRepository.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "0"
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSvR",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/dto/StudentRequestDTO.java",
+        "name": "StudentRequestDTO.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/dto/StudentRequestDTO.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "8"
+          },
+          {
+            "metric": "coverage",
+            "value": "68.8",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "68.8",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSuy",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/service/StudentService.java",
+        "name": "StudentService.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/service/StudentService.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "branch_coverage",
+            "value": "50.0",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "1",
+            "bestValue": false
+          },
+          {
+            "metric": "complexity",
+            "value": "13"
+          },
+          {
+            "metric": "coverage",
+            "value": "96.4",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "100.0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSvm",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/enums/StudentStatus.java",
+        "name": "StudentStatus.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/enums/StudentStatus.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "branch_coverage",
+            "value": "37.5",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "3",
+            "bestValue": false
+          },
+          {
+            "metric": "complexity",
+            "value": "4"
+          },
+          {
+            "metric": "coverage",
+            "value": "62.5",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "87.5",
+            "bestValue": false
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSvl",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/StudyMatchApplication.java",
+        "name": "StudyMatchApplication.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/StudyMatchApplication.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "1"
+          },
+          {
+            "metric": "coverage",
+            "value": "33.3",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "33.3",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSud",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/domain/StudyPlan.java",
+        "name": "StudyPlan.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/domain/StudyPlan.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "branch_coverage",
+            "value": "94.4",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "21",
+            "bestValue": false
+          },
+          {
+            "metric": "complexity",
+            "value": "27"
+          },
+          {
+            "metric": "coverage",
+            "value": "92.3",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "90.5",
+            "bestValue": false
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSvL",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/dto/StudyPlanDTO.java",
+        "name": "StudyPlanDTO.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/dto/StudyPlanDTO.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "6"
+          },
+          {
+            "metric": "coverage",
+            "value": "0.0",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "0.0",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSvs",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/repository/StudyPlanRepository.java",
+        "name": "StudyPlanRepository.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/repository/StudyPlanRepository.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "0"
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSuo",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/domain/Teacher.java",
+        "name": "Teacher.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/domain/Teacher.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "branch_coverage",
+            "value": "50.0",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "2",
+            "bestValue": false
+          },
+          {
+            "metric": "complexity",
+            "value": "7"
+          },
+          {
+            "metric": "coverage",
+            "value": "80.0",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "90.9",
+            "bestValue": false
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSvb",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/controller/TeacherController.java",
+        "name": "TeacherController.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/controller/TeacherController.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "5"
+          },
+          {
+            "metric": "coverage",
+            "value": "58.3",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "58.3",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSvt",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/repository/TeacherRepository.java",
+        "name": "TeacherRepository.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/repository/TeacherRepository.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "0"
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSvO",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/dto/TeacherRequestDTO.java",
+        "name": "TeacherRequestDTO.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/dto/TeacherRequestDTO.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "6"
+          },
+          {
+            "metric": "coverage",
+            "value": "0.0",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "0.0",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSu2",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/service/TeacherService.java",
+        "name": "TeacherService.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/service/TeacherService.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "branch_coverage",
+            "value": "50.0",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "1",
+            "bestValue": false
+          },
+          {
+            "metric": "complexity",
+            "value": "9"
+          },
+          {
+            "metric": "coverage",
+            "value": "72.7",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "75.0",
+            "bestValue": false
+          }
+        ]
+      },
+      {
+        "id": "AaJA5UmXmVYUMtyLhQpw",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/domain/TeachingAssignment.java",
+        "name": "TeachingAssignment.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/domain/TeachingAssignment.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "branch_coverage",
+            "value": "75.0",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "2",
+            "bestValue": false
+          },
+          {
+            "metric": "complexity",
+            "value": "11"
+          },
+          {
+            "metric": "coverage",
+            "value": "88.0",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "90.5",
+            "bestValue": false
+          }
+        ]
+      },
+      {
+        "id": "AaJA5UmXmVYUMtyLhQpz",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/controller/TeachingAssignmentController.java",
+        "name": "TeachingAssignmentController.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/controller/TeachingAssignmentController.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "5"
+          },
+          {
+            "metric": "coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "line_coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaJA5UmXmVYUMtyLhQpx",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/dto/TeachingAssignmentDTO.java",
+        "name": "TeachingAssignmentDTO.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/dto/TeachingAssignmentDTO.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "11"
+          },
+          {
+            "metric": "coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "line_coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaJA5UmXmVYUMtyLhQp0",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/mapper/TeachingAssignmentMapper.java",
+        "name": "TeachingAssignmentMapper.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/mapper/TeachingAssignmentMapper.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "branch_coverage",
+            "value": "50.0",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "1",
+            "bestValue": false
+          },
+          {
+            "metric": "complexity",
+            "value": "2"
+          },
+          {
+            "metric": "coverage",
+            "value": "88.9",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "100.0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaJA5UmXmVYUMtyLhQp2",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/repository/TeachingAssignmentRepository.java",
+        "name": "TeachingAssignmentRepository.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/repository/TeachingAssignmentRepository.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "0"
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaJA5UmXmVYUMtyLhQpy",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/dto/TeachingAssignmentRequestDTO.java",
+        "name": "TeachingAssignmentRequestDTO.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/dto/TeachingAssignmentRequestDTO.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "2"
+          },
+          {
+            "metric": "coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "line_coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaJA5UmXmVYUMtyLhQp1",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/service/TeachingAssignmentService.java",
+        "name": "TeachingAssignmentService.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/service/TeachingAssignmentService.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "branch_coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "1",
+            "bestValue": false
+          },
+          {
+            "metric": "complexity",
+            "value": "10"
+          },
+          {
+            "metric": "coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "line_coverage",
+            "value": "100.0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSum",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/domain/UserAccount.java",
+        "name": "UserAccount.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/domain/UserAccount.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "branch_coverage",
+            "value": "62.5",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "4",
+            "bestValue": false
+          },
+          {
+            "metric": "complexity",
+            "value": "18"
+          },
+          {
+            "metric": "coverage",
+            "value": "85.0",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "90.6",
+            "bestValue": false
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSv0",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/repository/UserAccountRepository.java",
+        "name": "UserAccountRepository.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/repository/UserAccountRepository.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "0"
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSui",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/domain/UserPhoto.java",
+        "name": "UserPhoto.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/domain/UserPhoto.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "branch_coverage",
+            "value": "81.3",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "8",
+            "bestValue": false
+          },
+          {
+            "metric": "complexity",
+            "value": "13"
+          },
+          {
+            "metric": "coverage",
+            "value": "85.4",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "88.0",
+            "bestValue": false
+          }
+        ]
+      },
+      {
+        "id": "AaIyd8nHzKaEeUIbeSvu",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/repository/UserPhotoRepository.java",
+        "name": "UserPhotoRepository.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/repository/UserPhotoRepository.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "0"
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ]
+      }
+    ]
+  },
+  "branches": {
+    "branches": [
+      {
+        "name": "main",
+        "isMain": true,
+        "type": "LONG",
+        "status": {
+          "qualityGateStatus": "ERROR",
+          "bugs": 1,
+          "vulnerabilities": 4,
+          "codeSmells": 0
+        },
+        "analysisDate": "2026-12-05T21:54:37+0000",
+        "commit": {
+          "sha": "3d37b0686a3f148a8e95d0459d64f2a148f486c0",
+          "author": {
+            "name": "ZeP3dro",
+            "login": "ZeP3dro-E49Zk@github",
+            "avatar": "eca7ce3ee2341ed366d7c26b7ecf338b"
+          },
+          "date": "2026-12-05T21:52:44+0000",
+          "message": "Merge pull request #108 from ZeP3dro/docs/84-security-assessment"
+        },
+        "branchId": "0eae32ac-d1a2-4105-b918-76251ad98a38",
+        "branchUuidV1": "AaHkOXxDkjcWT5n3vvxs"
+      }
+    ]
+  },
+  "analyses": {
+    "paging": {
+      "pageIndex": 1,
+      "pageSize": 1,
+      "total": 21
+    },
+    "analyses": [
+      {
+        "key": "effd09f1-6aaf-43f7-99a1-a470e30555aa",
+        "date": "2026-12-05T21:54:37+0000",
+        "events": [
+          {
+            "key": "AaJINBvEqDZcBrAdfIJd",
+            "category": "VERSION",
+            "name": "0.0.1-SNAPSHOT"
+          }
+        ],
+        "projectVersion": "0.0.1-SNAPSHOT",
+        "manualNewCodePeriodBaseline": false,
+        "revision": "3d37b0686a3f148a8e95d0459d64f2a148f486c0",
+        "relativePathFromScmRoot": "backend"
+      }
+    ]
+  },
+  "collection": {
+    "collectedAt": "2026-12-05T22:26:55.895883+00:00",
+    "revision": "3d37b0686a3f148a8e95d0459d64f2a148f486c0",
+    "project": "ZeP3dro_Study_Match_group4",
+    "scope": {
+      "branch": "main"
+    }
+  }
+}
