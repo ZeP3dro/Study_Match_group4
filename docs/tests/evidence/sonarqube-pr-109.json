@@ -1,0 +1,444 @@
+{
+  "measures": {
+    "component": {
+      "id": "AaJIWzWZtHXeUPmfR5S7",
+      "key": "ZeP3dro_Study_Match_group4",
+      "name": "StudyMatch Backend",
+      "description": "REST API for StudyMatch: student profiles, academic history and cold start (Sprint 2).",
+      "qualifier": "TRK",
+      "measures": [
+        {
+          "metric": "coverage",
+          "value": "77.6",
+          "bestValue": false
+        },
+        {
+          "metric": "reliability_rating",
+          "value": "1.0",
+          "bestValue": true
+        },
+        {
+          "metric": "complexity",
+          "value": "41"
+        },
+        {
+          "metric": "duplicated_lines_density",
+          "value": "0.0",
+          "bestValue": true
+        },
+        {
+          "metric": "code_smells",
+          "value": "0",
+          "bestValue": true
+        },
+        {
+          "metric": "new_vulnerabilities",
+          "periods": [
+            {
+              "index": 1,
+              "value": "0",
+              "bestValue": true
+            }
+          ]
+        },
+        {
+          "metric": "security_rating",
+          "value": "1.0",
+          "bestValue": true
+        },
+        {
+          "metric": "new_coverage",
+          "periods": [
+            {
+              "index": 1,
+              "value": "87.5",
+              "bestValue": false
+            }
+          ]
+        },
+        {
+          "metric": "security_hotspots",
+          "value": "0",
+          "bestValue": true
+        },
+        {
+          "metric": "new_bugs",
+          "periods": [
+            {
+              "index": 1,
+              "value": "0",
+              "bestValue": true
+            }
+          ]
+        },
+        {
+          "metric": "new_code_smells",
+          "periods": [
+            {
+              "index": 1,
+              "value": "0",
+              "bestValue": true
+            }
+          ]
+        },
+        {
+          "metric": "sqale_rating",
+          "value": "1.0",
+          "bestValue": true
+        },
+        {
+          "metric": "alert_status",
+          "value": "OK"
+        },
+        {
+          "metric": "bugs",
+          "value": "0",
+          "bestValue": true
+        },
+        {
+          "metric": "tests",
+          "value": "4"
+        },
+        {
+          "metric": "branch_coverage",
+          "value": "73.0",
+          "bestValue": false
+        },
+        {
+          "metric": "cognitive_complexity",
+          "value": "18",
+          "bestValue": false
+        },
+        {
+          "metric": "duplicated_blocks",
+          "value": "0",
+          "bestValue": true
+        },
+        {
+          "metric": "ncloc",
+          "value": "232"
+        },
+        {
+          "metric": "vulnerabilities",
+          "value": "0",
+          "bestValue": true
+        },
+        {
+          "metric": "line_coverage",
+          "value": "78.7",
+          "bestValue": false
+        },
+        {
+          "metric": "new_duplicated_lines_density",
+          "periods": [
+            {
+              "index": 1,
+              "value": "0.0",
+              "bestValue": true
+            }
+          ]
+        }
+      ],
+      "pullRequest": "109"
+    }
+  },
+  "issues": {
+    "total": 0,
+    "p": 1,
+    "ps": 100,
+    "paging": {
+      "pageIndex": 1,
+      "pageSize": 100,
+      "total": 0
+    },
+    "effortTotal": 0,
+    "debtTotal": 0,
+    "issues": [],
+    "components": [],
+    "organizations": [],
+    "facets": []
+  },
+  "qualityGate": {
+    "projectStatus": {
+      "status": "OK",
+      "conditions": [
+        {
+          "status": "OK",
+          "metricKey": "new_reliability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_maintainability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_coverage",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "80",
+          "actualValue": "87.5"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_duplicated_lines_density",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "3",
+          "actualValue": "0.0"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_hotspots_reviewed",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "100",
+          "actualValue": "100.0"
+        }
+      ],
+      "periods": [],
+      "ignoredConditions": false
+    }
+  },
+  "files": {
+    "paging": {
+      "pageIndex": 1,
+      "pageSize": 500,
+      "total": 4
+    },
+    "baseComponent": {
+      "id": "AaJIWzWZtHXeUPmfR5S7",
+      "key": "ZeP3dro_Study_Match_group4",
+      "name": "StudyMatch Backend",
+      "description": "REST API for StudyMatch: student profiles, academic history and cold start (Sprint 2).",
+      "qualifier": "TRK",
+      "measures": [],
+      "pullRequest": "109"
+    },
+    "components": [
+      {
+        "id": "AaJIW5LlqDZcBrAdg1xP",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/repository/CourseUnitEnrolmentRepository.java",
+        "name": "CourseUnitEnrolmentRepository.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/repository/CourseUnitEnrolmentRepository.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "complexity",
+            "value": "0"
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "0",
+            "bestValue": true
+          }
+        ],
+        "pullRequest": "109"
+      },
+      {
+        "id": "AaJIW5LkqDZcBrAdg1v7",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/domain/GroupBalance.java",
+        "name": "GroupBalance.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/domain/GroupBalance.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "branch_coverage",
+            "value": "93.8",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "12",
+            "bestValue": false
+          },
+          {
+            "metric": "complexity",
+            "value": "13"
+          },
+          {
+            "metric": "coverage",
+            "value": "95.2",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "96.2",
+            "bestValue": false
+          }
+        ],
+        "pullRequest": "109"
+      },
+      {
+        "id": "AaJIW5LlqDZcBrAdg1xa",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/mapper/GroupingMapper.java",
+        "name": "GroupingMapper.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/mapper/GroupingMapper.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "branch_coverage",
+            "value": "75.0",
+            "bestValue": false
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "2",
+            "bestValue": false
+          },
+          {
+            "metric": "complexity",
+            "value": "11"
+          },
+          {
+            "metric": "coverage",
+            "value": "97.2",
+            "bestValue": false
+          },
+          {
+            "metric": "line_coverage",
+            "value": "100.0",
+            "bestValue": true
+          }
+        ],
+        "pullRequest": "109"
+      },
+      {
+        "id": "AaJIW5LkqDZcBrAdg1wP",
+        "key": "ZeP3dro_Study_Match_group4:src/main/java/pt/studymatch/service/GroupService.java",
+        "name": "GroupService.java",
+        "qualifier": "FIL",
+        "path": "src/main/java/pt/studymatch/service/GroupService.java",
+        "language": "java",
+        "measures": [
+          {
+            "metric": "branch_coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "cognitive_complexity",
+            "value": "4",
+            "bestValue": false
+          },
+          {
+            "metric": "complexity",
+            "value": "17"
+          },
+          {
+            "metric": "coverage",
+            "value": "100.0",
+            "bestValue": true
+          },
+          {
+            "metric": "line_coverage",
+            "value": "100.0",
+            "bestValue": true
+          }
+        ],
+        "pullRequest": "109"
+      }
+    ]
+  },
+  "branches": {
+    "branches": [
+      {
+        "name": "main",
+        "isMain": true,
+        "type": "LONG",
+        "status": {
+          "qualityGateStatus": "ERROR",
+          "bugs": 1,
+          "vulnerabilities": 4,
+          "codeSmells": 0
+        },
+        "analysisDate": "2026-12-05T21:54:37+0000",
+        "commit": {
+          "sha": "3d37b0686a3f148a8e95d0459d64f2a148f486c0",
+          "author": {
+            "name": "ZeP3dro",
+            "login": "ZeP3dro-E49Zk@github",
+            "avatar": "eca7ce3ee2341ed366d7c26b7ecf338b"
+          },
+          "date": "2026-12-05T21:52:44+0000",
+          "message": "Merge pull request #108 from ZeP3dro/docs/84-security-assessment"
+        },
+        "branchId": "0eae32ac-d1a2-4105-b918-76251ad98a38",
+        "branchUuidV1": "AaHkOXxDkjcWT5n3vvxs"
+      },
+      {
+        "name": "feature/83-quality-improvement",
+        "isMain": false,
+        "type": "SHORT",
+        "mergeBranch": "main",
+        "branchId": "bd2a9c8e-fbe2-47bd-af56-15643cd311bf",
+        "branchUuidV1": "AaJIVgahliK5OedUHDTo"
+      }
+    ]
+  },
+  "pullRequests": {
+    "pullRequests": [
+      {
+        "key": "109",
+        "title": "Reduce group-generation query growth and handle empty averages (#83)",
+        "branch": "feature/83-quality-improvement",
+        "base": "main",
+        "status": {
+          "qualityGateStatus": "OK",
+          "bugs": 0,
+          "vulnerabilities": 0,
+          "codeSmells": 0
+        },
+        "analysisDate": "2026-12-05T22:37:42+0000",
+        "url": "https://github.com/ZeP3dro/Study_Match_group4/pull/109",
+        "target": "main",
+        "commit": {
+          "sha": "5203a546a85ce81ebc80d0192720bf83f8466e52",
+          "author": {
+            "name": "ZeP3dro",
+            "login": "ZeP3dro-E49Zk@github",
+            "avatar": "eca7ce3ee2341ed366d7c26b7ecf338b"
+          },
+          "date": "2026-12-05T22:29:55+0000",
+          "message": "Batch group-scoring enrolments and handle empty group averages (#83)"
+        },
+        "contributors": [
+          {
+            "name": "ZeP3dro",
+            "login": "ZeP3dro-E49Zk@github",
+            "avatar": "eca7ce3ee2341ed366d7c26b7ecf338b"
+          }
+        ],
+        "pullRequestUuidV1": "AaJIWzWZtHXeUPmfR5S7",
+        "pullRequestId": "1e70746c-e2a7-4449-adf2-8070e3d16a31"
+      }
+    ]
+  },
+  "collection": {
+    "collectedAt": "2026-12-05T22:38:34.468378+00:00",
+    "revision": "5203a546a85ce81ebc80d0192720bf83f8466e52",
+    "project": "ZeP3dro_Study_Match_group4",
+    "scope": {
+      "pullRequest": "109"
+    },
+    "pullRequestSelection": "Only PR 109 retained from project_pull_requests/list"
+  }
+}
