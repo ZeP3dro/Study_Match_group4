@@ -7,7 +7,7 @@ When a group is formed for a course unit of area X, each student's score is calc
 
 1. **Area average:** ECTS-weighted average of the student's grades in area X.
 2. **University average:** if there are no grades in area X, ECTS-weighted average of all course units with grades.
-3. **Entry grade:** if there are no university grades, the higher-education entry grade converted to 0–20 (entry grade ÷ 10).
+3. **Entry grade:** if there are no university grades, the higher-education entry grade converted to 0–20 (entry grade ÷ 10). The entry grade is mandatory, so every student has a score.
 
 Examples:
 - Algorithms and Programming (1st year, 1st semester): no student has university grades, so the **entry grade** is used.
@@ -18,22 +18,22 @@ Examples:
 
 ### UC16 – Register entry grade
 
-**Objective:** Store the grade with which the student entered higher education, used when no university grades exist.
+**Objective:** Store the grade with which the student entered higher education, used when no university grades exist. Since Sprint 3 the entry grade is mandatory.
 
 **Primary actor(s):** Academic Administrator
 
 **Main success scenario:**
 1. The administrator selects a student.
-2. The administrator enters the entry grade (0–200).
+2. The administrator enters the entry grade (100–200).
 3. The system validates the value.
 4. The system saves the entry grade and updates the student profile (UC15).
 
 **Alternative / exceptional flows:**
-- 3a. The value is outside 0–200: the system rejects it.
-- 1a. The entry grade is not available: the student is kept without entry grade and a warning is shown when groups are generated.
+- 3a. The value is missing or outside 100–200: the system rejects it and the student is not saved.
 
 **Business rules:**
-- The entry grade uses the 0–200 scale and is converted to 0–20 by dividing by 10.
+- The entry grade is mandatory, goes from 100 to 200 and is converted to 10.0–20.0 by dividing by 10.
+- Transferred students with credited course units are out of scope (known limitation).
 - The entry grade is only used when the student has no university grades.
 
 **Domain concepts revealed:** EntryGrade, Student, StudentProfile
@@ -42,27 +42,28 @@ Examples:
 
 ### UC17 – Define grouping context
 
-**Objective:** Describe the situation in which groups will be formed (course unit, activity and group size).
+**Objective:** Describe the situation in which groups will be formed (course unit and activity).
 
 **Primary actor(s):** Teacher
 
 **Main success scenario:**
 1. The teacher selects a course unit they teach in the current academic year.
 2. The teacher enters the activity name (e.g. "Practical Assignment 1").
-3. The teacher defines the target group size.
-4. The system validates the data.
-5. The system saves the grouping context and shows the number of eligible students.
+3. The system validates the data.
+4. The system saves the grouping context and shows the eligible students.
 
 **Alternative / exceptional flows:**
 - 1a. The course unit has no knowledge area: the system informs the teacher that groups cannot be formed.
-- 4a. The group size is smaller than 2 or larger than the number of eligible students: the system rejects it.
+- 1b. The teacher is not assigned to the course unit: the system refuses the request.
+- 3a. There are fewer than 2 eligible students: the system rejects it.
 
 **Business rules:**
 - Only the teacher assigned to the course unit can define its grouping contexts.
 - Eligible students are active students enrolled in the course unit in the current academic year.
 - A course unit can have several grouping contexts (one per activity).
+- The teacher does not choose the group size: the system calculates it (UC18).
 
-**Domain concepts revealed:** GroupingContext, Activity, GroupSize, CourseUnit, KnowledgeArea, AcademicYear
+**Domain concepts revealed:** GroupingContext, Activity, CourseUnit, KnowledgeArea, AcademicYear
 
 ---
 
@@ -77,17 +78,20 @@ Examples:
 2. The system obtains the eligible students.
 3. For each student, the system calculates the score following the cold-start strategy (area average → university average → entry grade).
 4. The system calculates the class average score.
-5. The system distributes students into groups so that each group's average is as close as possible to the class average.
-6. The system shows the proposed groups with each group's average.
+5. The system calculates the number of groups and the size of each one.
+6. The system distributes students into groups so that each group's average is as close as possible to the class average.
+7. The system stores the proposed groups and shows them with each group's average.
 
 **Alternative / exceptional flows:**
-- 5a. The number of students is not a multiple of the group size: some groups have one more or one fewer member.
-- 3a. A student has no university grades and no entry grade: the system excludes the student from the calculation and warns the teacher.
+- 5a. Groups of 4 or 5 are impossible (2, 3, 6, 7 or 11 students): the system uses smaller groups of at least 2, with sizes differing by at most one (6 → 3 + 3, 7 → 4 + 3).
+- 2a. There are fewer than 2 eligible students: the system refuses the generation.
 - 1a. Groups already exist for this context: the system asks for confirmation before replacing them.
 
 **Business rules:**
 - Only course units completed before the current semester are used in the score.
-- Group sizes differ by at most one member.
+- Groups have 4 or 5 students whenever it is mathematically possible (23 → 5 + 5 + 5 + 4 + 4); sizes differ by at most one member.
+- Every eligible student is in exactly one group.
+- The group sizes are calculated by the system, not chosen by the teacher.
 - Groups are generated automatically; the teacher does not choose the members.
 
 **Domain concepts revealed:** Group, GroupMembership, StudentScore, ScoreSource, ClassAverage, GroupingContext
@@ -107,11 +111,12 @@ Examples:
 4. The system makes the groups visible to the students.
 
 **Alternative / exceptional flows:**
-- 3a. The teacher is not satisfied: the teacher can change the group size and generate the groups again (UC18).
+- 3a. The teacher is not satisfied: the teacher can generate the groups again (UC18), after confirming that the current ones are replaced.
+- 3b. The groups are already published: the system refuses to publish them again.
 
 **Business rules:**
 - Students only see groups after they are published.
-- Published groups cannot be regenerated without confirmation.
+- Published groups cannot be regenerated without confirmation. New groups are always a proposal and have to be published again.
 
 **Domain concepts revealed:** Group, GroupStatus (Proposed, Published)
 

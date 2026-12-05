@@ -24,7 +24,7 @@ See [docs/tech-stack.md](docs/tech-stack.md) for the justification.
 
 ## Project status
 
-Sprint 2 integrates account access, student and teacher management, study-plan management, academic results, student profiles and cold start. Group formation and teacher assignment to course units remain outside this implementation.
+Sprint 2 integrated account access, student and teacher management, study-plan management, academic results, student profiles and cold start. Sprint 3 adds the assignment of teachers to course units, grouping contexts, automatic group formation with groups of 4 or 5, review and publication of groups, the student view of their group and the explanation of how the groups were formed.
 
 ## Documentation
 
@@ -34,6 +34,7 @@ Sprint 2 integrates account access, student and teacher management, study-plan m
 - [Domain model](docs/domain-model.md)
 - [Architecture](docs/architecture.md)
 - [Design decisions](docs/design-decisions.md)
+- [Matching strategy](docs/matching-strategy.md)
 - [Coding conventions](docs/coding-conventions.md)
 - [Definition of Done](docs/definition-of-done.md)
 

@@ -1,4 +1,4 @@
-# Design Decisions — Sprint 2
+# Design Decisions — Sprints 2 and 3
 
 Main design decisions taken during Sprint 2. The [domain model](domain-model.md) and the [architecture](architecture.md) from Sprint 1 still apply; this document explains how the part implemented in Sprint 2 was designed and why.
 
@@ -72,3 +72,51 @@ Note on UC14: "No data" is only shown when there are no grades and no entry grad
 - Changing the password or deactivating an account ends the sessions that were open.
 - Request format (required fields, value ranges) is checked in the DTOs; business rules are checked in the domain and services. Errors are returned with a clear message shown on the screen.
 - Three default accounts (administrator, teacher and student) are created on the first start, so the application can be tried right away.
+
+---
+
+# Sprint 3 — Group formation
+
+The matching strategy itself (characteristics, algorithm, examples) is in [matching-strategy.md](matching-strategy.md). This section records the decisions around it.
+
+## 7. Entry grade is now mandatory
+
+| Decision | Why |
+|---|---|
+| A student cannot be registered without an entry grade, and it must be between 100 and 200. | Group formation needs a score for every student. With a mandatory entry grade the cold start always ends with a value, so no student has to be excluded from the groups. 100 is the minimum grade to enter higher education. |
+| The Sprint 2 tests that used no entry grade or an entry grade of 0 were updated, not deleted. | The requirement really changed. The test of the "No data" step now checks that a profile always has data. |
+| Transferred students with credited course units are out of scope. | UC10 is not implemented; this is a known limitation in the release notes. |
+
+Students stored before this change without an entry grade still show "No data" in the profile; the administrator has to edit them before they can be saved again.
+
+## 8. Teachers and course units
+
+- A course unit has at most one teacher per academic year (`TeachingAssignment`, unique by course unit and academic year). Assigning another teacher replaces the previous one; assigning the same teacher again is refused.
+- Assignments are always made for the current academic year, by the administrator, in the study plan page.
+- Only the assigned teacher can create grouping contexts for the course unit, and only the teacher who created a context can see it, generate its groups and publish them.
+
+## 9. Grouping context
+
+- The context stores the course unit, the academic year, the activity name, who created it and when, when the groups were generated and the status.
+- The knowledge area is the area of the course unit, so it is not stored again. A course unit without area cannot have contexts.
+- Eligible students are not copied into the context: they are read from the enrolments (active students enrolled in the course unit that academic year). After the generation, the students that took part are the stored group members.
+- The teacher does not choose the group size. The brief asks for groups of 4 or 5, so letting the teacher choose would only create invalid configurations.
+
+## 10. Generated groups
+
+| Decision | Why |
+|---|---|
+| Groups are stored in `StudentGroup` and `GroupMembership`, with the score and the score source of each member. | Groups can be consulted later, and the explanation shows the values really used even if grades change afterwards. |
+| Averages (group and class) are calculated from the stored scores when they are requested. | They are simple sums; storing them would create values that can become inconsistent. |
+| Generating again needs confirmation and replaces the previous groups. Replacing published groups returns the context to PROPOSED. | The teacher never loses groups by accident, and students never see groups the teacher did not review. |
+| The same class always gives the same groups. | Ties are broken by student number, which makes the result predictable and testable. |
+
+## 11. Privacy
+
+- The teacher endpoints (`/grouping-contexts/**`) return scores and averages and are limited to the TEACHER role and to the owner of the context.
+- The student endpoint (`/my-groups`) uses a different DTO that has only names, the area used and a "balanced" flag. It cannot return a score by mistake, because the fields do not exist.
+- A student asking for a context that is not published, or where they are not a member, gets the same "not found" answer, so nothing is revealed.
+
+## 12. Demo dataset
+
+`DemoDataInitializer` creates 23 students enrolled in "Engenharia de Software" with the three score sources (12 area average, 6 university average, 5 entry grade). It is used in the demonstration, by the Postman collection and by the JMeter plan, and can be switched off with `DEMO_DATA=false`. The tests switch it off and create their own data.

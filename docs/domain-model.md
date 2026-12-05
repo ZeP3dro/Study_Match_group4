@@ -33,8 +33,8 @@ Some concepts from the use cases are simple values, so they are attributes inste
 | Grade (UC09, UC10) | `CourseUnitEnrolment.grade`, `CreditedCourseUnit.grade` |
 | AcademicRecord (UC11) | the student's enrolments and credited course units |
 | WeightedAverage (UC11, UC14) | `StudentProfile.universityAverage`, `AreaScore.weightedAverage` |
-| Activity, GroupSize (UC17) | `GroupingContext.activityName`, `targetGroupSize`, `activityEndDate` |
-| StudentScore, ClassAverage (UC18, UC21) | `GroupMembership.score` and `scoreSource`, `GroupingContext.classAverage` |
+| Activity (UC17) | `GroupingContext.activityName`. The group size is calculated by the system (UC18), so it is not an attribute. |
+| StudentScore, ClassAverage (UC18, UC21) | `GroupMembership.score` and `scoreSource`; the class average is calculated from the stored scores |
 | ReviewPeriod (UC22) | `GroupingContext.activityEndDate` to `reviewPeriodEnd` |
 | Rating, Comment (UC22) | `ReviewRating.rating`, `GroupRating.rating`, `PeerReview.comment` |
 
@@ -43,7 +43,7 @@ Some concepts from the use cases are simple values, so they are attributes inste
 Accounts and students
 - Emails and student numbers are unique, and only institutional emails are accepted (UC01, UC02, UC05).
 - A new student starts as ACTIVE. A GRADUATED student can't go back to ACTIVE (UC04).
-- `entryGrade` is between 0 and 200 and is converted to 0–20 by dividing by 10 (UC16).
+- `entryGrade` is mandatory, between 100 and 200, and is converted to 10–20 by dividing by 10 (UC16, changed in Sprint 3).
 
 Study plan and areas
 - There is one study plan: Computer Engineering, 3 years, 180 ECTS.
@@ -66,9 +66,10 @@ Profile
 - A teacher can only see profiles of students enrolled in course units they teach in the current academic year (UC14).
 
 Groups
-- A grouping context can only be created for a course unit with a knowledge area; `targetGroupSize` ≥ 2 (UC17).
+- A grouping context can only be created by the teacher assigned to the course unit, for a course unit with a knowledge area and at least 2 eligible students (UC17).
 - Only active students enrolled in that course unit and academic year are included. A student is in at most one group per context (UC17, UC18).
-- Group sizes in a context differ by at most one (UC18).
+- Groups have 4 or 5 students whenever possible; group sizes in a context differ by at most one (UC18).
+- A course unit has at most one teacher per academic year (UC07).
 - `score` = area average → university average → entry grade ÷ 10, using only course units completed before the current semester. `scoreSource` records which one was used (UC18, UC21).
 - Students only see groups once the context is PUBLISHED and never see other students' grades or scores (UC19, UC20, UC21).
 
@@ -93,5 +94,7 @@ StudyPlan exists even though there is only one programme. It holds the course un
 OptionGroup represents the optional course units of the 3rd year, 2nd semester (Internet of Things, Computer Vision and Generative AI Programming). The student chooses one, so the group counts only once (4 ECTS) towards the 60 ECTS limit.
 
 Peer reviews link two group memberships (reviewer and reviewed) instead of two students. That way a review always belongs to a specific group, and it's simple to check that both students were in the same one.
+
+Sprint 3 implementation: `TeachingAssignment` (teacher, course unit, academic year), `GroupingContext` (course unit, academic year, activity name, created by, created at, generated at, status), `StudentGroup` (context, number) and `GroupMembership` (group, student, score, score source). The diagram above is the Sprint 1 model; `targetGroupSize`, `activityEndDate`, `reviewPeriodEnd` and the peer-review classes were not implemented.
 
 The score and its source are saved in each membership when the groups are generated, so the explanation of the groups (UC21) shows the values that were actually used even if grades change later.
