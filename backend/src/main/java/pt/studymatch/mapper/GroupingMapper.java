@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.util.List;
 import org.springframework.stereotype.Component;
 import pt.studymatch.domain.CourseUnit;
+import pt.studymatch.domain.GroupBalance;
 import pt.studymatch.domain.GroupMembership;
 import pt.studymatch.domain.GroupingContext;
 import pt.studymatch.domain.Student;
@@ -11,10 +12,12 @@ import pt.studymatch.domain.StudentGroup;
 import pt.studymatch.dto.EligibleStudentDTO;
 import pt.studymatch.dto.GeneratedGroupsDTO;
 import pt.studymatch.dto.GroupColleagueDTO;
+import pt.studymatch.dto.GroupExplanationDTO;
 import pt.studymatch.dto.GroupMemberDTO;
 import pt.studymatch.dto.GroupingContextDTO;
 import pt.studymatch.dto.MyGroupDTO;
 import pt.studymatch.dto.StudentGroupDTO;
+import pt.studymatch.enums.ScoreSource;
 
 /**
  * Converts grouping contexts and groups to the DTOs sent to the teacher and to the student.
@@ -32,9 +35,21 @@ public class GroupingMapper {
     }
 
     public GeneratedGroupsDTO toGroupsDTO(GroupingContext context, List<StudentGroup> groups) {
-        BigDecimal classAverage = StudentGroup.classAverageOf(groups);
+        GroupBalance balance = new GroupBalance(groups);
+        BigDecimal classAverage = balance.getClassAverage();
         return new GeneratedGroupsDTO(context.getId(), context.getStatus(), context.getGeneratedAt(),
-                classAverage, groups.stream().map(group -> toDTO(group, classAverage)).toList());
+                classAverage, toExplanationDTO(context, balance),
+                groups.stream().map(group -> toDTO(group, classAverage)).toList());
+    }
+
+    /**
+     * UC21: the area used, how balanced the groups are and where the scores come from.
+     */
+    private GroupExplanationDTO toExplanationDTO(GroupingContext context, GroupBalance balance) {
+        return new GroupExplanationDTO(context.getKnowledgeArea().getName(), balance.largestDifference(),
+                balance.isBalanced(), balance.studentsWith(ScoreSource.AREA_AVERAGE),
+                balance.studentsWith(ScoreSource.UNIVERSITY_AVERAGE),
+                balance.studentsWith(ScoreSource.ENTRY_GRADE));
     }
 
     private StudentGroupDTO toDTO(StudentGroup group, BigDecimal classAverage) {
@@ -51,15 +66,17 @@ public class GroupingMapper {
 
     /**
      * The group as the student sees it: only names, never scores or averages.
+     * The balance of all the groups of the context is given only as "balanced or not".
      */
-    public MyGroupDTO toMyGroupDTO(StudentGroup group, Student viewer) {
+    public MyGroupDTO toMyGroupDTO(StudentGroup group, Student viewer, GroupBalance balance) {
         GroupingContext context = group.getContext();
         List<GroupColleagueDTO> members = group.getMembers().stream()
                 .map(member -> new GroupColleagueDTO(member.getStudent().getName(),
                         member.getStudent().getId().equals(viewer.getId())))
                 .toList();
         return new MyGroupDTO(context.getId(), context.getCourseUnit().getName(), context.getActivityName(),
-                group.getNumber(), members);
+                group.getNumber(), context.getKnowledgeArea().getName(), balance.numberOfGroups(),
+                balance.isBalanced(), members);
     }
 
     private EligibleStudentDTO toDTO(Student student) {

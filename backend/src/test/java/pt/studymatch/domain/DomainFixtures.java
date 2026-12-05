@@ -44,6 +44,14 @@ final class DomainFixtures {
         return result;
     }
 
+    /** A grouping context of a course unit of the given area, created by a teacher. */
+    static GroupingContext context(KnowledgeArea area) {
+        Teacher teacher = withId(new Teacher("23456", "Docente", "encoded-password", "Informática"));
+        CourseUnit unit = courseUnit(studyPlan(), "EI202", 6, area);
+        return withId(new GroupingContext(unit, AcademicYear.startingIn(2026), "Trabalho Prático 1", teacher,
+                java.time.LocalDateTime.of(2026, 12, 1, 10, 0)));
+    }
+
     static Student student(String number, Integer entryGrade) {
         return withId(new Student(number, "Estudante " + number, "encoded-password", 2024, entryGrade));
     }

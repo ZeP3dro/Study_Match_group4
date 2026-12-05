@@ -9,6 +9,7 @@ import { getMyGroups } from '../../services/groupingService';
 /**
  * UC20: the student sees their published groups and the names of the other members.
  * Grades, scores and averages of the colleagues are never shown.
+ * UC21: each group also explains the area used and how the groups were balanced.
  */
 export default function MyGroupsPage() {
   const { data, error, loading } = useLoader(getMyGroups);
@@ -50,13 +51,17 @@ export default function MyGroupsPage() {
                 </li>
               ))}
             </ul>
+            <hr className="divider" />
+            <strong>Porque estamos juntos?</strong>
+            <span className="small muted">Área: {group.knowledgeAreaName}</span>
+            <div>
+              <span className={`badge ${group.balanced ? '' : 'badge--warning'}`}>
+                {group.balanced ? 'Grupos equilibrados' : 'Grupos pouco equilibrados'}
+              </span>
+            </div>
           </Card>
         ))}
       </div>
-      <p className="small muted">
-        As notas académicas de cada colega são privadas. Aqui só aparecem os nomes dos membros do
-        teu grupo.
-      </p>
     </div>
   );
 }
