@@ -12,6 +12,8 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.List;
 import pt.studymatch.enums.ScoreSource;
 
 /**
@@ -51,6 +53,20 @@ public class GroupMembership {
         this.student = student;
         this.score = score;
         this.scoreSource = scoreSource;
+    }
+
+    /**
+     * Average score of some members, with 2 decimal places. Used for a group and for the whole class.
+     */
+    public static BigDecimal averageOf(List<GroupMembership> members) {
+        if (members.isEmpty()) {
+            return null;
+        }
+        BigDecimal total = BigDecimal.ZERO;
+        for (GroupMembership member : members) {
+            total = total.add(member.getScore());
+        }
+        return total.divide(BigDecimal.valueOf(members.size()), 2, RoundingMode.HALF_UP);
     }
 
     public Long getId() {

@@ -11,6 +11,12 @@ export function formatGrade(value, decimals = 1) {
   });
 }
 
+/** Difference to the class average with its sign, e.g. +0,2 or -0,1. */
+export function formatDifference(value) {
+  const sign = Number(value) > 0 ? '+' : '';
+  return sign + formatGrade(value);
+}
+
 /** Shows 17 instead of 17,0, but keeps 16,5. */
 export function formatNumber(value) {
   if (value === null || value === undefined) {

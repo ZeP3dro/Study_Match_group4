@@ -1,5 +1,6 @@
 package pt.studymatch.dto;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 import pt.studymatch.enums.GroupingStatus;
@@ -12,10 +13,12 @@ public class GeneratedGroupsDTO {
     private final Long contextId;
     private final GroupingStatus status;
     private final LocalDateTime generatedAt;
+    private final BigDecimal classAverage;
     private final List<StudentGroupDTO> groups;
 
     public GeneratedGroupsDTO(Long contextId, GroupingStatus status, LocalDateTime generatedAt,
-            List<StudentGroupDTO> groups) {
+            BigDecimal classAverage, List<StudentGroupDTO> groups) {
+        this.classAverage = classAverage;
         this.contextId = contextId;
         this.status = status;
         this.generatedAt = generatedAt;
@@ -32,6 +35,10 @@ public class GeneratedGroupsDTO {
 
     public LocalDateTime getGeneratedAt() {
         return generatedAt;
+    }
+
+    public BigDecimal getClassAverage() {
+        return classAverage;
     }
 
     public List<StudentGroupDTO> getGroups() {

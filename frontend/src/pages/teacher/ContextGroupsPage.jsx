@@ -6,11 +6,17 @@ import GroupCard from '../../components/GroupCard';
 import Loading from '../../components/Loading';
 import PageHeader from '../../components/PageHeader';
 import useLoader from '../../hooks/useLoader';
-import { generateGroups, getContext, getGroups } from '../../services/groupingService';
-import { formatDateTime, GROUPING_STATUS_LABELS } from '../../utils/format';
+import {
+  generateGroups,
+  getContext,
+  getGroups,
+  publishGroups
+} from '../../services/groupingService';
+import { formatDateTime, formatGrade, GROUPING_STATUS_LABELS } from '../../utils/format';
 
 /**
  * UC18: the teacher generates the groups of a context, sees them and can generate them again.
+ * UC19: the teacher reviews the averages and publishes the groups.
  */
 export default function ContextGroupsPage() {
   const { contextId } = useParams();
@@ -26,6 +32,7 @@ export default function ContextGroupsPage() {
 
   const [context, generated] = data;
   const hasGroups = generated.groups.length > 0;
+  const isPublished = context.status === 'PUBLISHED';
 
   async function handleGenerate() {
     // Pede confirmação antes de substituir grupos que já existem.
@@ -44,23 +51,70 @@ export default function ContextGroupsPage() {
     }
   }
 
+  async function handlePublish() {
+    setActionError('');
+    setWorking(true);
+    try {
+      await publishGroups(contextId);
+      reload();
+    } catch (publishError) {
+      setActionError(publishError.message);
+    } finally {
+      setWorking(false);
+    }
+  }
+
   return (
     <div className="page">
       <PageHeader
-        title={hasGroups ? 'Uma proposta equilibrada.' : 'Pronto para gerar os grupos.'}
+        title={titleFor(context.status)}
         subtitle={`${context.courseUnitName} · ${context.activityName} · ${context.eligibleStudents.length} estudantes · Área: ${context.knowledgeAreaName}`}
         actions={<Link to="/teacher/contexts">← Voltar aos contextos</Link>}
       />
 
       {actionError && <Alert type="danger">{actionError}</Alert>}
 
-      <Card title={GROUPING_STATUS_LABELS[context.status]}>
-        <p className="small muted">
-          {hasGroups
-            ? `${generated.groups.length} grupos gerados em ${formatDateTime(generated.generatedAt)}.`
-            : 'Os membros são escolhidos automaticamente. O sistema forma grupos de 4 ou 5 estudantes sempre que for possível.'}
-        </p>
+      {hasGroups && (
+        <div className="stat-cards">
+          <Card>
+            <span className="small muted">Média da turma</span>
+            <strong className="stat">{formatGrade(generated.classAverage)} / 20</strong>
+            <span className="small muted">
+              Pontuação média dos {context.eligibleStudents.length} estudantes elegíveis
+            </span>
+          </Card>
+          <Card>
+            <span className="small muted">Tamanho dos grupos</span>
+            <strong className="stat">{sizesOf(generated.groups)} membros</strong>
+            <span className="small muted">{generated.groups.length} grupos</span>
+          </Card>
+          <Card>
+            <span className="small muted">Estado</span>
+            <strong className="stat">{GROUPING_STATUS_LABELS[context.status]}</strong>
+            <span className="small muted">
+              {isPublished ? 'Visíveis para os estudantes' : 'Visíveis apenas ao docente'}
+            </span>
+          </Card>
+        </div>
+      )}
+
+      <Card title={actionsTitleFor(context.status)}>
+        {hasGroups && (
+          <p className="small muted">
+            {generated.groups.length} grupos gerados em {formatDateTime(generated.generatedAt)}.
+          </p>
+        )}
         <div className="form-actions">
+          {context.status === 'PROPOSED' && (
+            <button
+              type="button"
+              className="button button--primary"
+              disabled={working}
+              onClick={handlePublish}
+            >
+              Publicar os {generated.groups.length} grupos →
+            </button>
+          )}
           <button
             type="button"
             className={`button ${hasGroups ? '' : 'button--primary'}`}
@@ -91,6 +145,24 @@ export default function ContextGroupsPage() {
       )}
     </div>
   );
+}
+
+function actionsTitleFor(status) {
+  if (status === 'PUBLISHED') return 'Grupos publicados';
+  if (status === 'PROPOSED') return 'Rever e publicar';
+  return 'Gerar grupos';
+}
+
+function titleFor(status) {
+  if (status === 'PUBLISHED') return 'Prontos para colaborar.';
+  if (status === 'PROPOSED') return 'Uma proposta equilibrada.';
+  return 'Pronto para gerar os grupos.';
+}
+
+/** Shows 4 when every group has the same size and 4 ou 5 when the sizes differ. */
+function sizesOf(groups) {
+  const sizes = [...new Set(groups.map((group) => group.members.length))].sort();
+  return sizes.join(' ou ');
 }
 
 function confirmationMessageFor(status) {

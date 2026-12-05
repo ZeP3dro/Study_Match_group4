@@ -1,5 +1,6 @@
 package pt.studymatch.mapper;
 
+import java.math.BigDecimal;
 import java.util.List;
 import org.springframework.stereotype.Component;
 import pt.studymatch.domain.CourseUnit;
@@ -29,12 +30,15 @@ public class GroupingMapper {
     }
 
     public GeneratedGroupsDTO toGroupsDTO(GroupingContext context, List<StudentGroup> groups) {
+        BigDecimal classAverage = StudentGroup.classAverageOf(groups);
         return new GeneratedGroupsDTO(context.getId(), context.getStatus(), context.getGeneratedAt(),
-                groups.stream().map(this::toDTO).toList());
+                classAverage, groups.stream().map(group -> toDTO(group, classAverage)).toList());
     }
 
-    private StudentGroupDTO toDTO(StudentGroup group) {
-        return new StudentGroupDTO(group.getNumber(), group.getMembers().stream().map(this::toDTO).toList());
+    private StudentGroupDTO toDTO(StudentGroup group, BigDecimal classAverage) {
+        BigDecimal average = group.average();
+        return new StudentGroupDTO(group.getNumber(), average, average.subtract(classAverage),
+                group.getMembers().stream().map(this::toDTO).toList());
     }
 
     private GroupMemberDTO toDTO(GroupMembership member) {

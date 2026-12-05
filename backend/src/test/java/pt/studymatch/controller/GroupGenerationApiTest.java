@@ -164,12 +164,6 @@ class GroupGenerationApiTest extends GroupingApiTestSupport {
         generate(signInAsTeacher(), 999999, false).andExpect(status().isNotFound());
     }
 
-    private ResultActions generate(MockHttpSession session, long contextId, boolean replaceExisting)
-            throws Exception {
-        return mvc.perform(post("/grouping-contexts/" + contextId + "/groups").session(session).with(csrf())
-                .param("replaceExisting", String.valueOf(replaceExisting)));
-    }
-
     private List<Integer> sizesOf(JsonNode generated) {
         List<Integer> sizes = new ArrayList<>();
         for (JsonNode group : generated.get("groups")) {

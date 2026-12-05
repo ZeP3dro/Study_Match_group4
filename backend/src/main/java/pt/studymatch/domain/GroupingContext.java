@@ -109,6 +109,23 @@ public class GroupingContext {
         status = GroupingStatus.PROPOSED;
     }
 
+    /**
+     * UC19: a proposal becomes visible to the students. It can only be published once.
+     */
+    public void publish() {
+        if (status == GroupingStatus.NOT_GENERATED) {
+            throw new IllegalArgumentException("Ainda não há grupos para publicar. Gera primeiro uma proposta.");
+        }
+        if (status == GroupingStatus.PUBLISHED) {
+            throw new IllegalArgumentException("Os grupos já estão publicados.");
+        }
+        status = GroupingStatus.PUBLISHED;
+    }
+
+    public boolean isPublished() {
+        return status == GroupingStatus.PUBLISHED;
+    }
+
     public boolean isOwnedBy(Teacher teacher) {
         return createdBy.getId().equals(teacher.getId());
     }

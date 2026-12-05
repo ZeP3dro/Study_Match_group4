@@ -118,6 +118,16 @@ abstract class GroupingApiTestSupport extends ApiTestSupport {
                 .contentType(MediaType.APPLICATION_JSON).content(body));
     }
 
+    protected ResultActions generate(MockHttpSession session, long contextId, boolean replaceExisting)
+            throws Exception {
+        return mvc.perform(post("/grouping-contexts/" + contextId + "/groups").session(session).with(csrf())
+                .param("replaceExisting", String.valueOf(replaceExisting)));
+    }
+
+    protected ResultActions publish(MockHttpSession session, long contextId) throws Exception {
+        return mvc.perform(post("/grouping-contexts/" + contextId + "/publish").session(session).with(csrf()));
+    }
+
     /** Creates a context and returns its id. */
     protected long createdContextId(MockHttpSession session, CourseUnit unit) throws Exception {
         MvcResult result = createContext(session, unit, "Trabalho Prático 1")

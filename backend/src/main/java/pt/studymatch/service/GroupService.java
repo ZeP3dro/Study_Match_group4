@@ -18,6 +18,7 @@ import pt.studymatch.repository.StudentGroupRepository;
 
 /**
  * UC18: generates the groups of a context, stores them and returns them when asked again.
+ * UC19: publishes the groups.
  */
 @Service
 @Transactional
@@ -64,6 +65,15 @@ public class GroupService {
         }
         context.markGenerated(LocalDateTime.now());
         return saved;
+    }
+
+    /**
+     * UC19: publishes the proposed groups, so the students can see their group.
+     */
+    public GroupingContext publish(Teacher teacher, Long contextId) {
+        GroupingContext context = contexts.findOwned(teacher, contextId);
+        context.publish();
+        return context;
     }
 
     private List<ScoredStudent> scoresOf(List<Student> students, GroupingContext context) {

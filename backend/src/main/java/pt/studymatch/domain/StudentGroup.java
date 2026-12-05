@@ -65,6 +65,21 @@ public class StudentGroup {
         return members.stream().anyMatch(member -> member.getStudent().getId().equals(student.getId()));
     }
 
+    public BigDecimal average() {
+        return GroupMembership.averageOf(members);
+    }
+
+    /**
+     * Average of all the students of the class, i.e. of every member of the given groups.
+     */
+    public static BigDecimal classAverageOf(List<StudentGroup> groups) {
+        List<GroupMembership> everyone = new ArrayList<>();
+        for (StudentGroup group : groups) {
+            everyone.addAll(group.members);
+        }
+        return GroupMembership.averageOf(everyone);
+    }
+
     public Long getId() {
         return id;
     }
