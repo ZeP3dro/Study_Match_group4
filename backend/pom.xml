@@ -18,6 +18,8 @@
     <properties>
         <java.version>21</java.version>
         <jacocoArgLine></jacocoArgLine>
+        <sonar.organization>zep3dro</sonar.organization>
+        <sonar.projectKey>ZeP3dro_Study_Match_group4</sonar.projectKey>
     </properties>
 
     <dependencies>
