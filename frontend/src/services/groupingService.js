@@ -12,3 +12,6 @@ export const generateGroups = (contextId, replaceExisting = false) =>
 
 // UC19: publicar os grupos propostos.
 export const publishGroups = (contextId) => api.post(`/grouping-contexts/${contextId}/publish`);
+
+// UC20: grupos publicados do estudante autenticado.
+export const getMyGroups = () => api.get('/my-groups');

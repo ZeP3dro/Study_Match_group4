@@ -10,8 +10,10 @@ import pt.studymatch.domain.Student;
 import pt.studymatch.domain.StudentGroup;
 import pt.studymatch.dto.EligibleStudentDTO;
 import pt.studymatch.dto.GeneratedGroupsDTO;
+import pt.studymatch.dto.GroupColleagueDTO;
 import pt.studymatch.dto.GroupMemberDTO;
 import pt.studymatch.dto.GroupingContextDTO;
+import pt.studymatch.dto.MyGroupDTO;
 import pt.studymatch.dto.StudentGroupDTO;
 
 /**
@@ -45,6 +47,19 @@ public class GroupingMapper {
         Student student = member.getStudent();
         return new GroupMemberDTO(student.getId(), student.getNumber(), student.getName(), member.getScore(),
                 member.getScoreSource());
+    }
+
+    /**
+     * The group as the student sees it: only names, never scores or averages.
+     */
+    public MyGroupDTO toMyGroupDTO(StudentGroup group, Student viewer) {
+        GroupingContext context = group.getContext();
+        List<GroupColleagueDTO> members = group.getMembers().stream()
+                .map(member -> new GroupColleagueDTO(member.getStudent().getName(),
+                        member.getStudent().getId().equals(viewer.getId())))
+                .toList();
+        return new MyGroupDTO(context.getId(), context.getCourseUnit().getName(), context.getActivityName(),
+                group.getNumber(), members);
     }
 
     private EligibleStudentDTO toDTO(Student student) {
