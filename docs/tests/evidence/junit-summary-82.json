@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-05",
+  "baselineRevision": "01c3590576dcbeafd2f43dee8463861e874544f8",
+  "command": "./mvnw clean verify",
+  "tests": 161,
+  "testClasses": 20,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0
+}
