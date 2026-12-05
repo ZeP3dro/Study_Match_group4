@@ -14,6 +14,9 @@ public interface CourseUnitEnrolmentRepository extends JpaRepository<CourseUnitE
             + "order by e.academicYear.startDate, e.courseUnit.curricularYear, e.courseUnit.semester, e.courseUnit.code")
     List<CourseUnitEnrolment> findAllOf(Student student);
     List<CourseUnitEnrolment> findByStudentAndAcademicYear(Student student, AcademicYear year);
+
+    /** The enrolments of several students with a single query (used to generate groups). */
+    List<CourseUnitEnrolment> findByStudentIn(List<Student> students);
     List<CourseUnitEnrolment> findByCourseUnit(CourseUnit unit);
 
     List<CourseUnitEnrolment> findByCourseUnitAndAcademicYear(CourseUnit unit, AcademicYear year);

@@ -54,7 +54,8 @@ public class GroupingMapper {
 
     private StudentGroupDTO toDTO(StudentGroup group, BigDecimal classAverage) {
         BigDecimal average = group.average();
-        return new StudentGroupDTO(group.getNumber(), average, average.subtract(classAverage),
+        BigDecimal difference = average == null || classAverage == null ? null : average.subtract(classAverage);
+        return new StudentGroupDTO(group.getNumber(), average, difference,
                 group.getMembers().stream().map(this::toDTO).toList());
     }
 
