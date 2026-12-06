@@ -44,7 +44,7 @@ Sprint 2 integrated account access, student and teacher management, study-plan m
 
 ## Requirements
 
-Git, JDK 21, Node.js 20 or newer with npm, Docker Desktop with Compose, and network access for the initial dependency downloads. The Maven wrapper is included, so Maven does not have to be installed. On Windows, use npm.cmd if PowerShell blocks npm.ps1.
+Git, JDK 21, Node.js 22.12 or newer with npm, Docker Desktop with Compose, and network access for the initial dependency downloads. The frontend declares the Vite-compatible engine range in `frontend/package.json` (Node 20.19.x is also compatible). The Maven wrapper is included, so Maven does not have to be installed. On Windows, use npm.cmd if PowerShell blocks npm.ps1.
 
 The Maven wrapper needs `JAVA_HOME` to point to the JDK 21 folder. Check it before the first build:
 
@@ -114,6 +114,12 @@ In IntelliJ, set the backend run configuration's working directory to `$PROJECT_
 `DEMO_DATA=false` now disables creation of **both** the three initial accounts and the 23-student dataset. It preserves all existing accounts/passwords/data: disabling demo is not a deletion or password-rotation operation. The internal `studymatch.demo-data` property controls only the larger dataset, allowing tests to explicitly enable the three account fixtures while leaving that dataset off. No public deployment should retain demonstration accounts or the example passwords; provision real accounts separately.
 
 ## Tests and builds
+
+Frontend CSP checks run after building the frontend: `npm.cmd run build` then `npm.cmd run test:csp` in `frontend/`. The same checks run in GitHub Actions.
+
+The frontend's Content Security Policy is generated from `VITE_API_URL` (default `http://localhost:8080/api`). Set that variable before starting Vite or building; API requests and profile photos are restricted to that origin. Root-relative `/api` is also supported for deployments behind a same-origin API proxy. Google Fonts stylesheets/fonts remain allowed. Script execution is restricted to the site's own assets; development uses a fresh nonce per HTML response for Vite/React refresh and permits only that page's HMR WebSocket origin. Production has no inline-script permission or development nonce. React's existing dynamic style attributes remain permitted for avatar sizes and grade bars.
+
+Both Vite dev and `vite preview` send the CSP as an HTTP header, including `frame-ancestors 'none'`. Preview reads the compiled policy, so it retains the API origin selected at build time even if its environment differs. The built HTML also contains a CSP meta tag. When hosting `frontend/dist` with another server, configure that server to send the built meta policy plus `frame-ancestors 'none'` as the HTTP `Content-Security-Policy` header: meta policies alone cannot prevent embedding. Do not copy development nonces or HMR permissions into production headers.
 
 From backend:
 

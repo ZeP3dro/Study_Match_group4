@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-06",
+  "baseRevision": "211d526dcdc854a274bab35e3038e43edbfcab31",
+  "scannerImage": "ghcr.io/filipi86/drogonsec@sha256:df5fa56147d08837994e7a11adb0396b0b887e74cbb3583ced3e76863fd9049d",
+  "aiEnabled": false,
+  "beforeFindings": 5,
+  "afterFindings": 4,
+  "removedFinding": "HTML-002",
+  "remainingFindingsMatchPreviousLocations": true,
+  "automatedCspTests": 6,
+  "httpValidation": [
+    "five concurrent dev documents have distinct nonces matching every script and the CSP header",
+    "conditional reload receives fresh HTML/nonces, Cache-Control no-store",
+    "compiled preview header matches meta policy plus frame-ancestors none",
+    "custom API origin from build retained without VITE_API_URL at preview startup",
+    "production has no dev nonces, inline-script allowance, unsafe-eval or dev WebSocket allowance"
+  ],
+  "browserValidation": {
+    "development": [
+      "teacher/student/administrator sign-in and logout",
+      "context creation and 23-student group generation",
+      "group publication and student consultation",
+      "student registration",
+      "profile and dynamic grade-bar/avatar styles",
+      "upload public favicon as test photo and reload it from the API, naturalWidth 64",
+      "Vite HMR WebSocket connected"
+    ],
+    "production": [
+      "direct-route reload",
+      "teacher sign-in",
+      "retrieving published groups",
+      "API photo loads with naturalWidth 64"
+    ],
+    "negativeProbe": "Isolated test page using the compiled policy: same-origin external script executed; unnonced inline script did not execute."
+  },
+  "hostingNote": "Other production servers must send the compiled policy plus frame-ancestors none as an HTTP header. The generated meta applies resource restrictions but cannot enforce frame-ancestors."
+}
