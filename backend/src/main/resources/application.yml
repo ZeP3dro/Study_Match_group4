@@ -1,6 +1,8 @@
 spring:
   config:
-    import: optional:file:./demo-local.properties
+    import:
+      - optional:file:./backend/demo-local.properties
+      - optional:file:./demo-local.properties
   application:
     name: studymatch-backend
   datasource:
