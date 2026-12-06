@@ -2,6 +2,18 @@
 
 Main evolution of StudyMatch over the three sprints. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+- UC09: the teacher of a course unit lists its students and records or corrects grades. A lower grade needs an explicit correction.
+- UC22: peer reviews between the members of a published group, with a review period defined by the teacher, anonymous results in the group page and in the profile, and the rule of at least 3 reviews.
+- JUnit: `TeacherGradeApiTest` and `PeerReviewApiTest`. The suite has 223 tests (0 failures).
+- Postman: folders 6 (UC09) and 7 (UC22). The collection has 121 assertions (0 failures with Newman).
+
+### Known limitations
+- Credited course units (UC10) and the teacher view of the student profile (UC14) are not implemented.
+- The results of v1.0.0 in the reports (test counts, coverage, performance, security) were not changed and do not include this code.
+
 ## [1.0.0] — 2026-12-06 — Sprint 3: group formation, quality and final release
 
 ### Added

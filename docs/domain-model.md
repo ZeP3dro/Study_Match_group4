@@ -95,6 +95,8 @@ OptionGroup represents the optional course units of the 3rd year, 2nd semester (
 
 Peer reviews link two group memberships (reviewer and reviewed) instead of two students. That way a review always belongs to a specific group, and it's simple to check that both students were in the same one.
 
-Sprint 3 implementation: `TeachingAssignment` (teacher, course unit, academic year), `GroupingContext` (course unit, academic year, activity name, created by, created at, generated at, status), `StudentGroup` (context, number) and `GroupMembership` (group, student, score, score source). The diagram above is the Sprint 1 model; `targetGroupSize`, `activityEndDate`, `reviewPeriodEnd` and the peer-review classes were not implemented.
+Sprint 3 implementation: `TeachingAssignment` (teacher, course unit, academic year), `GroupingContext` (course unit, academic year, activity name, created by, created at, generated at, status), `StudentGroup` (context, number) and `GroupMembership` (group, student, score, score source). The diagram above is the Sprint 1 model; `targetGroupSize`, `activityEndDate`, `reviewPeriodEnd` and the peer-review classes were not implemented in v1.0.0.
+
+After v1.0.0 (UC22): `GroupingContext` has `activityEndDate` and `reviewPeriodEnd`; `PeerReview` (group, reviewer, reviewed, one rating per criterion, comment) and `GroupRating` (group, reviewer, rating) were added. A review links the group and two students, not two memberships, and the four ratings are columns of `PeerReview` instead of a separate `ReviewRating` class, to keep the code simple. `PeerFeedback` calculates the averages when they are asked for (R5).
 
 The score and its source are saved in each membership when the groups are generated, so the explanation of the groups (UC21) shows the values that were actually used even if grades change later.
