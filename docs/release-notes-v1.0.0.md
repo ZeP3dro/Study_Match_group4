@@ -2,15 +2,21 @@
 
 Text for the GitHub Release `v1.0.0` (Sprint 3 brief, section 15). The full history is in [CHANGELOG.md](../CHANGELOG.md).
 
-## Build verification
+## Final build verification
 
-On 6 December 2026, a fresh clone of `main` at `bec981805448629e27c2d067b2b7e44c0f3aca9d` with only the six proposed issue #86 files applied passed the following checks:
+The integrated application at `7d0ed25161dab0816cf958a1076691eeb4047298`, including the already merged PR #115, passed [main workflow 47714705756](https://github.com/ZeP3dro/Study_Match_group4/actions/runs/47714705756):
 
-- JDK 21, `./mvnw clean test package`: 165 tests passed, with no failures or errors; `studymatch-backend-1.0.0.jar` was generated.
-- Node.js 22, `npm ci` followed by `npm run build`: production frontend generated successfully.
-- Backend and frontend versions are consistently `1.0.0`; all 20 relative links in the release documentation resolve.
+- Java 21, Maven clean verify: **170 JUnit tests**, no failures, errors or skipped tests; `studymatch-backend-1.0.0.jar` generated.
+- Node.js 22 in CI (documented requirement: **22.12 or newer**): frontend production build and **6 CSP tests** passed.
+- MySQL 8.0 with the packaged backend: startup using the public demo configuration without a manual local-file copy, followed by **65 passing Postman assertions**.
+- **78.8% line / 73.2% branch coverage**; final full-main SonarQube analysis: **0 open issues**, Quality Gate **OK**; DrogonSec passed.
+- Backend and frontend versions are **1.0.0**. Final metrics and original evidence are linked in [quality-report.md](quality-report.md), section 9.
 
-The backend tests use H2. Startup of the packaged JAR against MySQL, browser verification and publication of the GitHub Release remain to be checked after integration.
+The release tag includes the final documentation commit on top of this application revision. Its own PR/main checks must pass before publication. Browser rehearsal on the demonstration computer is a separate manual check and is not claimed by the automated results.
+
+### Historical build verification (#86)
+
+The earlier fresh-clone verification on 6 December at `bec981805448629e27c2d067b2b7e44c0f3aca9d` with the six #86 files applied had **165 tests**, a successful frontend build and 20 valid documentation links. Those were intermediate results, not the final 170-test totals. The original #83 snapshots and their 78.7%/73.0% coverage remain preserved.
 
 ## How to publish the release
 
@@ -57,11 +63,16 @@ StudyMatch forms balanced student groups for the course units of the Computer En
 
 ## Relevant improvements in this version
 
+- Automatic demo startup after cloning: the public `backend/demo-local.properties.example` is loaded from the repository root or backend directory, with optional local/environment overrides. No manual credentials-file copy is required; the shared IntelliJ backend configuration also works.
+- Demo mode controls initial demo-account creation and the sample dataset. Existing passwords are preserved; the public example is not included in the packaged JAR, so running it outside the repository needs explicit credentials when creating demo accounts.
+- Updated frontend dependencies and CSP verification for development and production. Java 21 and Node.js 22.12+ are required for the documented build.
+
+
 - The entry grade is mandatory (100 to 200), so every student always has a score for group formation.
 - Explicit JPA mapping in every entity.
 - Group generation reads the enrolments of the whole class with one query instead of one per student.
 - Continuous integration: every Pull Request is built, tested, measured (JaCoCo, SonarQube Cloud) and scanned (DrogonSec) by GitHub Actions, and the Postman collection runs against the packaged backend with MySQL.
-- 165 automated JUnit tests (64 at the end of Sprint 2), a Postman collection and a JMeter test plan.
+- 170 automated JUnit tests (64 at the end of Sprint 2; 165 at the intermediate #83 stage), a Postman collection and a JMeter test plan.
 - Quality, performance and security reports in `docs/`.
 
 ## Known limitations
@@ -76,7 +87,7 @@ StudyMatch forms balanced student groups for the course units of the Computer En
 
 ## How to run
 
-Requirements: JDK 21 with `JAVA_HOME` set, Node.js 20 or newer, Docker Desktop.
+Requirements: JDK 21 with `JAVA_HOME` set, Node.js 22.12 or newer, Docker Desktop.
 
 ```powershell
 git clone https://github.com/ZeP3dro/Study_Match_group4.git

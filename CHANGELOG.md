@@ -16,6 +16,16 @@ Main evolution of StudyMatch over the three sprints. The format follows [Keep a 
 - **Demo dataset.** 23 students with the three score sources, created at start-up for the demonstration, Postman and JMeter.
 - **Quality and delivery.** GitHub Actions workflow (build and tests on every Pull Request), JaCoCo coverage report, SonarQube Cloud configuration, Postman collection, JMeter test plan, and the quality, performance and security reports in `docs/`.
 
+### Final verification
+- Java 21 and Node.js 22.12 or newer are the documented classroom build requirements.
+- Final integrated main: 170 JUnit tests (earlier #83 verification: 165), 78.8% line coverage, 73.2% branch coverage, 65 Postman assertions and 6 frontend CSP tests; SonarQube Quality Gate OK with zero open issues. Historical snapshots remain in `docs/tests/evidence/`.
+
+### Fixed
+- Automatic loading of public demo credentials after cloning, from the repository root or `backend`, including the shared IntelliJ run configuration (#114, #115). No manual properties-file copy is required.
+- Demo accounts are controlled by demo mode; external/local credentials and environment overrides take precedence. Existing passwords are not reset, and the public demo properties are not bundled in the JAR.
+- Frontend dependency security updates and a CSP with isolated development nonces and a stricter production policy (#113).
+- Null-average handling for empty generated groups (#83).
+
 ### Changed
 - **The entry grade is mandatory and goes from 100 to 200** (it was optional, 0 to 200). Every student now always has a score, so nobody is left out of the groups.
 - Every JPA entity has an explicit mapping (`@Column`, `@JoinColumn`, unique constraints in `@Table`). The database schema did not change.

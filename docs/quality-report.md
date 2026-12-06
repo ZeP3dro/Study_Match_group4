@@ -1,6 +1,6 @@
 # Quality Report — JaCoCo and SonarQube
 
-Sprint 3, sections 9–11. Measurements collected on **5 December 2026** for #82 and #83.
+Sprint 3, sections 9–11. **Final full-main results are in section 9.** Sections 1–8 preserve the measurements and interpretation collected on 5 December 2026 for #82/#83, including limitations that applied at that time. Their pending-main statements are historical; section 9 closes that comparison without overwriting the original snapshots.
 
 ## 1. Collection and evidence
 
@@ -208,3 +208,25 @@ Questions from section E of the supplied worksheet, *SonarQube Cloud with an Exi
 The four password findings discussed above are the historical #83 baseline. A subsequent change removes the production Java password literals, reads demonstration credentials from external configuration and limits creation of all demo accounts to demo mode. Demo remains enabled by default; the public example credentials are expressly local demonstration data. See security-report.md, section 6, for the change and regression scenarios. Existing passwords are not rotated automatically. Recheck the full main SonarQube analysis after merging this follow-up; the earlier metrics and scan evidence above have not been replaced by assumed results.
 
 Local verification on 6 December 2026: Java 21 `./mvnw clean verify` passed **170 tests in 25 classes**, with 0 failures, errors or skipped tests. JaCoCo measured **78.8% line coverage** and **73.2% branch coverage**. These measurements belong to this follow-up; they do not overwrite the historical #83 evidence above.
+
+## 9. Final full-main comparison — 6 December 2026
+
+This closes the historical follow-up in section 7. The final SonarQube analysis ran at **2026-12-06T23:14:12+0000**, version **1.0.0**, revision **`7d0ed25161dab0816cf958a1076691eeb4047298`**, after #83 and #112–#115 were integrated. Both comparison columns below concern the **whole main project**; the PR-only results in earlier sections remain a separate historical stage.
+
+Evidence: [final measures](tests/evidence/sonarqube-final-main-measures.json), [open issues](tests/evidence/sonarqube-final-main-issues.json), [Quality Gate](tests/evidence/sonarqube-final-main-gate.json), [analysis revision and time](tests/evidence/sonarqube-final-main-analyses.json), [final JaCoCo CSV](tests/evidence/jacoco-final-main.csv), [170-test JUnit summary](tests/evidence/junit-summary-final-main.json). The [final application workflow](https://github.com/ZeP3dro/Study_Match_group4/actions/runs/47714705756) and [DrogonSec run](https://github.com/ZeP3dro/Study_Match_group4/actions/runs/47714705942) passed. This change only updates documentation and saves evidence; its release tag will also include that documentation commit.
+
+| Whole-project metric | Before #83 (`3d37b06`, 5 Dec) | Final main (`7d0ed25`, 6 Dec) | Interpretation |
+|---|---|---|---|
+| Automated JUnit tests | 161 | **170**, 0 failures/errors/skipped | Nine additional invocations since the before baseline; the intermediate #83 stage had 165. |
+| Line coverage | 78.7% | **78.8%** | +0.1 percentage points while configuration and security-related paths were added. |
+| Branch coverage | 72.8% | **73.2%** | +0.4 percentage points; the intermediate #83 stage had 73.0%. |
+| SonarQube combined coverage | 77.6% | **77.7%** | Includes conditions; do not confuse this with line-only coverage. |
+| Cyclomatic complexity | 940 | **954** | +14 across the whole project. Later guards and demo-configuration handling add decisions; reduced query growth does not imply reduced static complexity. |
+| Duplicated lines / blocks | 0.0% / 0 | **0.0% / 0** | No detected duplication introduced. |
+| Maintainability issues / rating | 0 / A | **0 / A** | Maintainability remains clean; the batching improvement is supported by query-count evidence, not a reduction in smells. |
+| Bugs / reliability rating | 1 / C | **0 / A** | The null-average defect is no longer an open finding in the final full-main scan. |
+| Vulnerabilities / hotspots | 4 / 0 | **0 / 0** | Later demo-credential changes remove the previously reported source findings; public demo passwords still require deployment precautions. |
+| Open issues | 5 | **0** | Final issue search is project-wide, not a PR-only count. |
+| Quality Gate | ERROR | **OK** | The saved gate uses the previous-version new-code period. Read its passing conditions alongside the full-project counts above. |
+
+The final cognitive complexity is **238**. The principal improvement remains the measured query reduction from 12/26 to 4/4 for 9/23 students; these historical measurements have not been replaced by invented new latency measurements. The original JMeter experiments remain in the performance report and were not rerun for this documentation update. A passing static gate does not certify deployment security: classroom credentials are intentionally public, demo mode must be disabled for deployment and existing accounts/passwords must be managed separately.

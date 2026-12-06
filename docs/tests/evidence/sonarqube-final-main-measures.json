@@ -1,0 +1,83 @@
+{
+  "component": {
+    "id": "AaHkOXxDkjcWT5n3vvxs",
+    "key": "ZeP3dro_Study_Match_group4",
+    "name": "StudyMatch Backend",
+    "description": "REST API for StudyMatch: student profiles, cold start and automatic group formation.",
+    "qualifier": "TRK",
+    "measures": [
+      {
+        "metric": "coverage",
+        "value": "77.7",
+        "bestValue": false
+      },
+      {
+        "metric": "reliability_rating",
+        "value": "1.0",
+        "bestValue": true
+      },
+      {
+        "metric": "complexity",
+        "value": "954"
+      },
+      {
+        "metric": "duplicated_lines_density",
+        "value": "0.0",
+        "bestValue": true
+      },
+      {
+        "metric": "code_smells",
+        "value": "0",
+        "bestValue": true
+      },
+      {
+        "metric": "security_hotspots",
+        "value": "0",
+        "bestValue": true
+      },
+      {
+        "metric": "sqale_rating",
+        "value": "1.0",
+        "bestValue": true
+      },
+      {
+        "metric": "alert_status",
+        "value": "OK"
+      },
+      {
+        "metric": "bugs",
+        "value": "0",
+        "bestValue": true
+      },
+      {
+        "metric": "tests",
+        "value": "170"
+      },
+      {
+        "metric": "branch_coverage",
+        "value": "73.2",
+        "bestValue": false
+      },
+      {
+        "metric": "cognitive_complexity",
+        "value": "238",
+        "bestValue": false
+      },
+      {
+        "metric": "duplicated_blocks",
+        "value": "0",
+        "bestValue": true
+      },
+      {
+        "metric": "vulnerabilities",
+        "value": "0",
+        "bestValue": true
+      },
+      {
+        "metric": "line_coverage",
+        "value": "78.8",
+        "bestValue": false
+      }
+    ]
+  }
+}
