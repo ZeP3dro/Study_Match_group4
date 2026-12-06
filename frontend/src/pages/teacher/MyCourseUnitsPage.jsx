@@ -29,6 +29,7 @@ export default function MyCourseUnitsPage() {
               {courseUnit.semester}.º semestre · {courseUnit.academicYear}
             </span>
             <span className="pill">{courseUnit.knowledgeAreaName || 'Sem área de conhecimento'}</span>
+            <Link to={`/teacher/course-units/${courseUnit.courseUnitId}`}>Estudantes e notas →</Link>
             <Link to="/teacher/contexts">Formar grupos →</Link>
           </Card>
         ))}

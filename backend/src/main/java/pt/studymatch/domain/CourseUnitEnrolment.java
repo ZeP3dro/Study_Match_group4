@@ -127,6 +127,19 @@ public class CourseUnitEnrolment {
         return courseUnit.getSemester() < semester;
     }
 
+    /**
+     * UC09: records a normal grade (for example a resit). The enrolment keeps only its highest
+     * grade, so a lower grade is ignored. Returns true when the new grade was recorded.
+     */
+    public boolean recordBestGrade(BigDecimal newGrade) {
+        BigDecimal valid = validateGrade(newGrade);
+        if (grade != null && valid.compareTo(grade) < 0) {
+            return false;
+        }
+        grade = valid;
+        return true;
+    }
+
     public boolean hasGrade() {
         return grade != null;
     }
