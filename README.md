@@ -115,6 +115,12 @@ In IntelliJ, set the backend run configuration's working directory to `$PROJECT_
 
 ## Tests and builds
 
+Frontend CSP checks run after building the frontend: `npm.cmd run build` then `npm.cmd run test:csp` in `frontend/`. The same checks run in GitHub Actions.
+
+The frontend's Content Security Policy is generated from `VITE_API_URL` (default `http://localhost:8080/api`). Set that variable before starting Vite or building; API requests and profile photos are restricted to that origin. Root-relative `/api` is also supported for deployments behind a same-origin API proxy. Google Fonts stylesheets/fonts remain allowed. Script execution is restricted to the site's own assets; development uses a fresh nonce per HTML response for Vite/React refresh and permits only that page's HMR WebSocket origin. Production has no inline-script permission or development nonce. React's existing dynamic style attributes remain permitted for avatar sizes and grade bars.
+
+Both Vite dev and `vite preview` send the CSP as an HTTP header, including `frame-ancestors 'none'`. Preview reads the compiled policy, so it retains the API origin selected at build time even if its environment differs. The built HTML also contains a CSP meta tag. When hosting `frontend/dist` with another server, configure that server to send the built meta policy plus `frame-ancestors 'none'` as the HTTP `Content-Security-Policy` header: meta policies alone cannot prevent embedding. Do not copy development nonces or HMR permissions into production headers.
+
 From backend:
 
 ```powershell

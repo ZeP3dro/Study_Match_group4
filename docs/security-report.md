@@ -1,6 +1,6 @@
 # Security Report
 
-Latest dependency-only follow-up: section 7 records the 6 December 2026 reduction from 22 to 5 DrogonSec findings. The earlier assessment and credential follow-up below retain their original scope and measurements.
+Latest follow-ups: section 7 records the dependency update (22 to 5 DrogonSec findings), and section 8 records the CSP correction (5 to 4), on 6 December 2026. The earlier assessment and credential follow-up below retain their original scope and measurements.
 
 Sprint 3, section 12 of the brief. This is a basic assessment, not a complete penetration test.
 
@@ -189,3 +189,19 @@ A duplicate React child-key warning in `StudentRecordPage` was reproduced with b
 Evidence: [baseline SARIF](tests/evidence/drogonsec-dependencies-before.sarif), [after SARIF](tests/evidence/drogonsec-dependencies-after.sarif), [npm audit](tests/evidence/npm-audit-dependencies-after.json), and [versions, removed advisories and browser checklist](tests/evidence/dependency-upgrade-summary.json). The before scan is from GitHub Actions and the after scan is local, with the exact same scanner digest/options; the submitted PR repeats the scan in Actions.
 
 Remaining findings are one `JAVA-009` in `AccountService`, three `JS-014` findings in `AuthContext`/`useLoader`, and one `HTML-002` in `frontend/index.html`. They were not changed or suppressed here.
+
+## 8. Content Security Policy (6 December 2026)
+
+**Problem:** the frontend had no CSP, reported as `HTML-002` at `frontend/index.html`. Without this additional browser policy, there was no configured allow-list for executable scripts and other resource origins.
+
+**Modification:** build/dev tooling generates the policy from the actual API URL. Production scripts are restricted to same-origin assets, with no inline-script or eval permission. API fetches and profile photos use the configured API origin; Google Fonts stylesheets/fonts and Vite's small data images/fonts are explicitly allowed. Existing React style attributes remain allowed separately (`style-src-attr`) for avatar sizes and grade bars. Objects and child frames are disabled, base/form destinations are same-origin, and the HTTP policy adds `frame-ancestors 'none'`.
+
+Development supports React refresh and injected styles through fresh, cryptographically generated nonces for each HTML response, isolated across concurrent requests. Vite reads the nonce from the HTML meta when it injects styles. Only the current request's HMR WebSocket origin is added. Development HTML is not reused from cache. These nonce/WebSocket permissions are absent from production. Preview reads the already compiled meta policy instead of reconstructing it from a possibly different runtime environment.
+
+**Verification:** six automated policy/HTTP tests pass, including concurrent nonce isolation, conditional reload, same-origin API deployment, invalid origin rejection and real preview responses. A custom build-time API at localhost:18084 was retained by preview after removing VITE_API_URL from its startup environment. Browser tests against a fresh isolated H2 backend completed all three role logins, student registration, 23-student generation/publication/consultation, profile/style rendering, and photo upload/reload. The API image decoded to 64 pixels in both dev and the production bundle. The Vite HMR WebSocket connected. An isolated page with the compiled policy executed its same-origin script while its unnonced inline script stayed blocked.
+
+The local scan using the same pinned DrogonSec image and AI disabled reports **4 findings**, down from 5. `HTML-002` is absent; the remaining one `JAVA-009` and three `JS-014` findings match the previous rule/file/line locations. No alert was suppressed. Evidence: [CSP after SARIF](tests/evidence/drogonsec-csp-after.sarif) and [validation summary](tests/evidence/csp-validation-summary.json). The submitted PR repeats the scan and the security tests in Actions.
+
+**Hosting limit:** the generated meta policy enforces resource restrictions in a static build. Other production web servers must also supply the HTTP policy, especially `frame-ancestors`, which is not supported in a meta tag. The original ZAP results remain historical; no new ZAP scan is claimed here.
+
+References: [MDN CSP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy), [Vite CSP guidance](https://vite.dev/guide/features.html).
