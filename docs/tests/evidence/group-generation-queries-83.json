@@ -1,0 +1,25 @@
+{
+  "beforeRevision": "3d37b0686a3f148a8e95d0459d64f2a148f486c0",
+  "afterRevision": "5203a546a85ce81ebc80d0192720bf83f8466e52",
+  "metric": "Hibernate Statistics.getQueryExecutionCount() during GroupService.generate",
+  "scope": "Explicit ORM query executions; excludes fixture setup, entity fetches and insert/update SQL. Not response time.",
+  "database": "H2 in MySQL mode, fresh persistence context before each measurement",
+  "before": {
+    "command": "./mvnw -Dtest=GroupGenerationQueriesTest test (new test against unchanged main sources)",
+    "finishedAt": "2026-12-05T22:25:53Z",
+    "students9": 12,
+    "students23": 26,
+    "result": "Expected regression failure: expected 12L but was 26L"
+  },
+  "after": {
+    "command": "./mvnw clean verify",
+    "finishedAt": "2026-12-05T22:29:32Z",
+    "students9": 4,
+    "students23": 4,
+    "result": "PASS"
+  },
+  "nullAverageRegression": {
+    "before": "New GroupingMapperTest: 3 tests, 2 NullPointerException errors, 0 skipped",
+    "after": "3 tests pass; empty averages and differences remain null; populated groups retain their values"
+  }
+}

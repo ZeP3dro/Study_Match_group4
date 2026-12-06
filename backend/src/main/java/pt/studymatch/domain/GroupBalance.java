@@ -35,7 +35,11 @@ public class GroupBalance {
     public BigDecimal largestDifference() {
         BigDecimal largest = BigDecimal.ZERO;
         for (StudentGroup group : groups) {
-            BigDecimal difference = group.average().subtract(classAverage).abs();
+            BigDecimal average = group.average();
+            if (average == null || classAverage == null) {
+                continue;
+            }
+            BigDecimal difference = average.subtract(classAverage).abs();
             if (difference.compareTo(largest) > 0) {
                 largest = difference;
             }

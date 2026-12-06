@@ -2,11 +2,14 @@ package pt.studymatch.service;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.NoSuchElementException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import pt.studymatch.domain.AcademicYear;
+import pt.studymatch.domain.CourseUnitEnrolment;
 import pt.studymatch.domain.GroupGenerator;
 import pt.studymatch.domain.GroupingContext;
 import pt.studymatch.domain.ProposedGroup;
@@ -103,10 +106,25 @@ public class GroupService {
     private List<ScoredStudent> scoresOf(List<Student> students, GroupingContext context) {
         AcademicYear currentYear = years.current();
         int currentSemester = years.currentSemester();
+        Map<Long, List<CourseUnitEnrolment>> enrolmentsByStudent = enrolmentsByStudent(students);
         return students.stream()
                 .map(student -> ScoredStudent.calculate(student, context.getKnowledgeArea(),
-                        enrolments.findAllOf(student), currentYear, currentSemester))
+                        enrolmentsByStudent.getOrDefault(student.getId(), List.of()),
+                        currentYear, currentSemester))
                 .toList();
+    }
+
+    /**
+     * Reads the enrolments of all the students with a single query and separates them by student.
+     * Before, there was one query for each student (see docs/quality-report.md).
+     */
+    private Map<Long, List<CourseUnitEnrolment>> enrolmentsByStudent(List<Student> students) {
+        Map<Long, List<CourseUnitEnrolment>> byStudent = new HashMap<>();
+        for (CourseUnitEnrolment enrolment : enrolments.findByStudentIn(students)) {
+            Long studentId = enrolment.getStudent().getId();
+            byStudent.computeIfAbsent(studentId, id -> new ArrayList<>()).add(enrolment);
+        }
+        return byStudent;
     }
 
     private void deleteGroupsOf(GroupingContext context) {
