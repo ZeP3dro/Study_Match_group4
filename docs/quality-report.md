@@ -202,3 +202,9 @@ Questions from section E of the supplied worksheet, *SonarQube Cloud with an Exi
 4. **What additional benefit does the GitHub Actions method provide compared with executing the scanner locally?**
 
    It automatically repeats the same Java build, tests, coverage import and scanner settings on PRs and main pushes. Reviewers receive results tied to a revision, retained reports and visible checks, while the token stays in Actions secrets. Local analysis is useful for quick investigation, but by itself does not ensure every submitted change receives the same shared checks. A green PR gate must be read alongside the full project's remaining findings.
+
+## Follow-up on 6 December 2026: demonstration credentials
+
+The four password findings discussed above are the historical #83 baseline. A subsequent change removes the production Java password literals, reads demonstration credentials from external configuration and limits creation of all demo accounts to demo mode. Demo remains enabled by default; the public example credentials are expressly local demonstration data. See security-report.md, section 6, for the change and regression scenarios. Existing passwords are not rotated automatically. Recheck the full main SonarQube analysis after merging this follow-up; the earlier metrics and scan evidence above have not been replaced by assumed results.
+
+Local verification on 6 December 2026: Java 21 `./mvnw clean verify` passed **170 tests in 25 classes**, with 0 failures, errors or skipped tests. JaCoCo measured **78.8% line coverage** and **73.2% branch coverage**. These measurements belong to this follow-up; they do not overwrite the historical #83 evidence above.

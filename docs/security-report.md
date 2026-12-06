@@ -2,7 +2,7 @@
 
 Sprint 3, section 12 of the brief. This is a basic assessment, not a complete penetration test.
 
-> **Status.** All the sections have real results, collected on 30 November and 1 December 2026. The reports of the tools are in `docs/tests/evidence/`. No correction was made yet; section 5 lists the ones we propose.
+> **Status.** Sections 1–5 preserve the original assessment collected on 30 November and 1 December 2026. Tool reports are in `docs/tests/evidence/`. Section 6 records the subsequent demo-credential improvement on 6 December 2026; those historical scans were not rerun or rewritten.
 
 ## What protects the application
 
@@ -144,3 +144,16 @@ Corrections decided from this assessment go in their own issue and Pull Request.
 | `react-router-dom` 6.28.0 and `vite` 5.4.21 with known CVEs (Drogonsec) | To open: "Update frontend dependencies with known vulnerabilities" |
 | Security headers (CSP, anti-clickjacking) for the pages served outside `/api` and for the frontend (ZAP, Drogonsec) | To decide with the deployment; known limitation of v1.0.0 |
 | Error body of a request without CSRF token is not in the format of the other errors (manual test 6) | Accepted for v1.0.0 |
+
+## 6. Follow-up: demo credentials (6 December 2026)
+
+**Problem → Evidence → Modification → Verification**
+
+- **Problem:** passwords were embedded in production Java and the three initial accounts were created even with `DEMO_DATA=false`.
+- **Evidence:** the reviewed SonarQube main analysis reported four findings: S2068/S6437 in `DemoDataInitializer` and S6437 in `DefaultAccountService`. S6437 identifies hard-coded credentials; its wording alone does not demonstrate a real account breach or a password appearing in a known leaked-password database.
+- **Modification:** keep demo enabled by default, load passwords from external configuration/environment variables, remove Java password literals, and gate all demo-account creation with `DEMO_DATA`. A public example file provides intentionally public local-demo values. The actual `demo-local.properties` file is Git-ignored. Empty credentials cannot create new demo accounts; existing accounts and hashes are preserved.
+- **Verification:** regression scenarios cover configured credentials, missing credentials, demo disabled (including an enabled dataset flag), preservation of existing accounts, and loading the public external example using the production configuration. The full JUnit suite and the MySQL/Postman workflow must pass for the submitted change. The workflow explicitly copies the demo example for its disposable database.
+
+This limits the demonstration behavior; it does not turn the public example values into secrets. Real deployments must disable demo, supply appropriate credentials/account provisioning, and remove or rotate any previously created example accounts. Setting `DEMO_DATA=false` alone does not delete existing accounts. Historical ZAP/DrogonSec counts above remain historical; the final global SonarQube issue count must be taken from its analysis of the merged change.
+
+Local verification on 6 December 2026: Java 21 `./mvnw clean verify` passed **170 tests in 25 classes**, with 0 failures, errors or skipped tests. JaCoCo measured **78.8% line coverage** and **73.2% branch coverage**. These measurements belong to this follow-up; they do not overwrite the historical #83 evidence above.

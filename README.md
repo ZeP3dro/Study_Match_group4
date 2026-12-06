@@ -81,6 +81,7 @@ In a separate terminal, start the backend:
 
 ```powershell
 cd backend
+if (!(Test-Path demo-local.properties)) { Copy-Item demo-local.properties.example demo-local.properties }
 .\mvnw.cmd spring-boot:run
 ```
 
@@ -103,6 +104,14 @@ Open http://localhost:5173. The backend is available at http://localhost:8080/ap
 The demo dataset (`DemoDataInitializer`) adds 23 second-year students, numbers 40001 to 40023, all with the password `students`. They are enrolled this year in the 2nd-year, 1st-semester course units, including "Engenharia de Software" (EI202), which is assigned to the default teacher together with "Bases de Dados" (EI204). The students mix the three score sources used by the group formation: 12 have grades in the whole 1st year (area average), 6 have 1st-year grades but none in the area of EI202 (university average) and 5 have no grades yet (entry grade). Set `DEMO_DATA=false` before starting the backend to skip it.
 
 Sign in with the number or number@studymatch.com. Newly registered students and teachers share a persistent sequence starting at 1; their generated initial password is returned only at registration. Treat these default credentials as development data, not deployment credentials.
+
+### Demo credentials
+
+Demonstration stays enabled by default (`DEMO_DATA=true`). Passwords are read from `DEMO_ADMIN_PASSWORD`, `DEMO_TEACHER_PASSWORD` and `DEMO_STUDENT_PASSWORD`; there are no password literals or password fallbacks in production Java code. The public `backend/demo-local.properties.example` supplies example values for local demonstration only. Copy it once to `demo-local.properties` in the backend working directory (on Linux/macOS, use `cp`). The local copy is ignored by Git. Environment variables override the example values.
+
+In IntelliJ, set the backend run configuration's working directory to `$PROJECT_DIR$/backend`. Alternatively, put the local properties file in the actual working directory. Do not overwrite an existing local file during routine restarts. On a fresh database, missing demo passwords cause a clear startup error rather than creating accounts with empty passwords.
+
+`DEMO_DATA=false` now disables creation of **both** the three initial accounts and the 23-student dataset. It preserves all existing accounts/passwords/data: disabling demo is not a deletion or password-rotation operation. The internal `studymatch.demo-data` property controls only the larger dataset, allowing tests to explicitly enable the three account fixtures while leaving that dataset off. No public deployment should retain demonstration accounts or the example passwords; provision real accounts separately.
 
 ## Tests and builds
 
@@ -166,7 +175,7 @@ To enable the backend analysis in SonarQube Cloud, import the repository, select
 | SERVER_PORT | 8080 |
 | FRONTEND_ORIGIN | http://localhost:5173; must match the browser origin |
 | SESSION_COOKIE_SECURE | false for local HTTP; session cookie secure attribute |
-| DEMO_DATA | true; creates the demo dataset when it does not exist yet |
+| DEMO_DATA | true; enables creation of initial demo accounts and the sample dataset |
 | VITE_API_URL | http://localhost:8080/api; frontend build/dev setting |
 
 Set backend variables in its terminal before starting Maven. Frontend variables may be set in frontend/.env.local; restart Vite after a change. Do not commit private environment files.

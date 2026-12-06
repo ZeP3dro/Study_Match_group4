@@ -84,6 +84,7 @@ cd Study_Match_group4
 docker compose up -d
 
 cd backend
+if (!(Test-Path demo-local.properties)) { Copy-Item demo-local.properties.example demo-local.properties }
 .\mvnw.cmd clean test package
 .\mvnw.cmd spring-boot:run
 ```
