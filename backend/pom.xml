@@ -11,9 +11,9 @@
     </parent>
     <groupId>pt.studymatch</groupId>
     <artifactId>studymatch-backend</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>1.0.0</version>
     <name>StudyMatch Backend</name>
-    <description>REST API for StudyMatch: student profiles, academic history and cold start (Sprint 2).</description>
+    <description>REST API for StudyMatch: student profiles, cold start and automatic group formation.</description>
 
     <properties>
         <java.version>21</java.version>
