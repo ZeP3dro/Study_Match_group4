@@ -1,4 +1,6 @@
 spring:
+  config:
+    import: optional:file:./demo-local.properties
   application:
     name: studymatch-backend
   datasource:
@@ -27,6 +29,12 @@ server:
         secure: ${SESSION_COOKIE_SECURE:false}
 
 studymatch:
+  # One switch for every demo account and the sample academic dataset.
+  demo-enabled: ${DEMO_DATA:true}
+  demo-passwords:
+    administrator: ${DEMO_ADMIN_PASSWORD:}
+    teacher: ${DEMO_TEACHER_PASSWORD:}
+    student: ${DEMO_STUDENT_PASSWORD:}
   frontend-origin: ${FRONTEND_ORIGIN:http://localhost:5173}
   # Demo students, enrolments and grades for the Sprint 3 demonstration (see DemoDataInitializer).
   demo-data: ${DEMO_DATA:true}

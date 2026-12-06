@@ -11,4 +11,10 @@ spring:
 
 # The tests create their own data; only the demo dataset test turns this on.
 studymatch:
+  # Explicit fixtures for API tests; the 23-student dataset stays off by default.
+  demo-enabled: true
+  demo-passwords:
+    administrator: admin
+    teacher: teacher
+    student: students
   demo-data: false

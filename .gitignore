@@ -12,6 +12,7 @@
 *.local
 *.log
 .env
+demo-local.properties
 .env.*
 !.env.example
 .DS_Store

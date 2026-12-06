@@ -1,0 +1,6 @@
+# Public example credentials for local demonstration only. Never reuse real passwords here.
+# Copy to demo-local.properties in the backend working directory. The copy is ignored by Git.
+# Environment variables with these names override these sample values.
+DEMO_ADMIN_PASSWORD=admin
+DEMO_TEACHER_PASSWORD=teacher
+DEMO_STUDENT_PASSWORD=students

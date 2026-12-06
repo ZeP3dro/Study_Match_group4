@@ -41,7 +41,6 @@ public class DemoDataInitializer {
     public static final int DEMO_STUDENTS = 23;
     private static final String SECOND_DEMO_COURSE_UNIT_CODE = "EI204";
     private static final int FIRST_STUDENT_NUMBER = 40001;
-    private static final String DEMO_PASSWORD = "students";
     private static final String DEFAULT_TEACHER_NUMBER = "23456";
     private static final int STUDENTS_WITH_AREA_AVERAGE = 12;
     private static final int STUDENTS_WITH_UNIVERSITY_AVERAGE = 6;
@@ -66,12 +65,15 @@ public class DemoDataInitializer {
     private final TeachingAssignmentRepository assignments;
     private final PasswordEncoder encoder;
     private final boolean enabled;
+    private final String studentPassword;
 
     public DemoDataInitializer(UserAccountRepository accounts, StudentRepository students,
             TeacherRepository teachers, CourseUnitRepository units, CourseUnitEnrolmentRepository enrolments,
             AcademicYearRepository years, AcademicYearService yearService,
             TeachingAssignmentRepository assignments, PasswordEncoder encoder,
-            @Value("${studymatch.demo-data:true}") boolean enabled) {
+            @Value("${studymatch.demo-data:true}") boolean enabled,
+            @Value("${studymatch.demo-enabled:true}") boolean demoEnabled,
+            @Value("${studymatch.demo-passwords.student:}") String studentPassword) {
         this.accounts = accounts;
         this.students = students;
         this.teachers = teachers;
@@ -81,13 +83,13 @@ public class DemoDataInitializer {
         this.yearService = yearService;
         this.assignments = assignments;
         this.encoder = encoder;
-        this.enabled = enabled;
+        this.enabled = demoEnabled && enabled;
+        this.studentPassword = studentPassword;
     }
 
     @Transactional
     public void createDemoData() {
-        boolean alreadyCreated = accounts.findByNumber(String.valueOf(FIRST_STUDENT_NUMBER)).isPresent();
-        if (!enabled || alreadyCreated) {
+        if (!enabled || accounts.findByNumber(String.valueOf(FIRST_STUDENT_NUMBER)).isPresent()) {
             return;
         }
         AcademicYear currentYear = yearService.current();
@@ -95,7 +97,10 @@ public class DemoDataInitializer {
         KnowledgeArea demoArea = courseUnit(DEMO_COURSE_UNIT_CODE).getKnowledgeArea();
         List<CourseUnit> allUnits = units.findAllByOrderByCurricularYearAscSemesterAscCodeAsc();
         // The same encoded password is reused, because encoding it 23 times would slow down the start.
-        String password = encoder.encode(DEMO_PASSWORD);
+        if (studentPassword == null || studentPassword.isBlank()) {
+            throw new IllegalStateException("Configura DEMO_STUDENT_PASSWORD para criar os estudantes de demonstração.");
+        }
+        String password = encoder.encode(studentPassword);
 
         for (int index = 0; index < DEMO_STUDENTS; index++) {
             Student student = students.save(new Student(String.valueOf(FIRST_STUDENT_NUMBER + index),
