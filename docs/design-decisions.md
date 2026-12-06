@@ -120,3 +120,7 @@ Students stored before this change without an entry grade still show "No data" i
 ## 12. Demo dataset
 
 `DemoDataInitializer` creates 23 students enrolled in "Engenharia de Software" with the three score sources (12 area average, 6 university average, 5 entry grade). It is used in the demonstration, by the Postman collection and by the JMeter plan, and can be switched off with `DEMO_DATA=false`. The tests switch it off and create their own data.
+
+## 13. Final demonstration startup
+
+After #115, demo mode is enabled by default for classroom use and Spring loads the public `backend/demo-local.properties.example` automatically when launched from the repository root or backend directory. Personal ignored properties and environment variables override the public defaults. The shared IntelliJ run configuration uses the backend directory. No manual file-copy step is required. The public example is not packaged into the JAR; demo creation outside the checkout requires supplied credentials. `DEMO_DATA=false` disables creation of demo accounts and the larger dataset, without deleting existing data or rotating passwords. See the [README](../README.md) for exact startup and override commands. UC22 remains unimplemented; these changes concern startup, not peer-review functionality.

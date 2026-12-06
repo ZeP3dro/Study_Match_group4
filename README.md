@@ -40,7 +40,7 @@ Sprint 2 integrated account access, student and teacher management, study-plan m
 - [API and performance tests](docs/tests/README.md) (Postman collection and JMeter plan)
 - [Quality report](docs/quality-report.md), [performance report](docs/performance-report.md) and [security report](docs/security-report.md)
 - [Changelog](CHANGELOG.md) and [release notes of v1.0.0](docs/release-notes-v1.0.0.md)
-- Sprint 3 review plan: `docs/sprint3-review.md` (to be delivered in issue #87).
+- [Sprint 3 review plan and presenter allocation](docs/sprint3-review.md).
 
 ## Requirements
 
@@ -113,6 +113,10 @@ For personal overrides, optionally copy the example to `backend/demo-local.prope
 In IntelliJ, open the repository and let Maven import `backend/pom.xml`. With MySQL running (`docker compose up -d`), select the shared **StudyMatch Backend** run configuration and press Run. Its working directory is already `$PROJECT_DIR$/backend`. Automatically generated `StudyMatchApplication` configurations also work from the repository root. Java 21 is required. The frontend is started separately using the commands above.
 
 `DEMO_DATA=false` now disables creation of **both** the three initial accounts and the 23-student dataset. It preserves all existing accounts/passwords/data: disabling demo is not a deletion or password-rotation operation. The internal `studymatch.demo-data` property controls only the larger dataset, allowing tests to explicitly enable the three account fixtures while leaving that dataset off. No public deployment should retain demonstration accounts or the example passwords; provision real accounts separately.
+
+## Final verification
+
+The integrated application at `7d0ed25` passed the main workflow with **170 JUnit tests**, **78.8% line / 73.2% branch coverage**, **65 Postman assertions** against MySQL and **6 frontend CSP tests**. SonarQube reports zero open issues and Quality Gate OK. See [final evidence and the preserved historical comparison](docs/quality-report.md#9-final-full-main-comparison--6-december-2026). UC22 peer reviews remain outside this release; UC20/UC21 provide the student group view and explanation.
 
 ## Tests and builds
 

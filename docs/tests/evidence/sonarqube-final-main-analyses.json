@@ -1,0 +1,60 @@
+{
+  "paging": {
+    "pageIndex": 1,
+    "pageSize": 5,
+    "total": 28
+  },
+  "analyses": [
+    {
+      "key": "65ee183b-72f7-43c6-9857-4283f10a8f89",
+      "date": "2026-12-06T23:14:12+0000",
+      "events": [
+        {
+          "key": "AaJNo3HPnLu2SYzeWF9F",
+          "category": "VERSION",
+          "name": "1.0.0"
+        }
+      ],
+      "projectVersion": "1.0.0",
+      "manualNewCodePeriodBaseline": false,
+      "revision": "7d0ed25161dab0816cf958a1076691eeb4047298",
+      "relativePathFromScmRoot": "backend"
+    },
+    {
+      "key": "71e9722f-903c-423d-8371-789edb906c02",
+      "date": "2026-12-06T23:00:42+0000",
+      "events": [],
+      "projectVersion": "1.0.0",
+      "manualNewCodePeriodBaseline": false,
+      "revision": "e9e07753cad790434f1dec29d08a6af8a3f8138c",
+      "relativePathFromScmRoot": "backend"
+    },
+    {
+      "key": "9d24e4d6-fecd-4ba7-87fb-523e9a78e1f4",
+      "date": "2026-12-06T22:04:58+0000",
+      "events": [],
+      "projectVersion": "1.0.0",
+      "manualNewCodePeriodBaseline": false,
+      "revision": "a3d537acff56b5fa6b8bff1e9d697ca67ae56429",
+      "relativePathFromScmRoot": "backend"
+    },
+    {
+      "key": "013deae0-f0ee-4eef-9d2d-7097f3162e65",
+      "date": "2026-12-06T17:43:02+0000",
+      "events": [],
+      "projectVersion": "1.0.0",
+      "manualNewCodePeriodBaseline": false,
+      "revision": "17d0a96064d95d98cd0fb3a4e7276337681cefa2",
+      "relativePathFromScmRoot": "backend"
+    },
+    {
+      "key": "a52e3210-a27c-4a1f-bdc3-52a358053ad7",
+      "date": "2026-12-06T16:28:57+0000",
+      "events": [],
+      "projectVersion": "1.0.0",
+      "manualNewCodePeriodBaseline": false,
+      "revision": "bff61b855e5923ebd98980502be98c0cda9c0a39",
+      "relativePathFromScmRoot": "backend"
+    }
+  ]
+}
