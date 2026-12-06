@@ -107,9 +107,15 @@ Sign in with the number or number@studymatch.com. Newly registered students and 
 
 ### Demo credentials
 
-Demonstration stays enabled by default (`DEMO_DATA=true`). Passwords are read from `DEMO_ADMIN_PASSWORD`, `DEMO_TEACHER_PASSWORD` and `DEMO_STUDENT_PASSWORD`; there are no password literals or password fallbacks in production Java code. The public `backend/demo-local.properties.example` supplies example values for local demonstration only. Copy it once to `demo-local.properties` in the backend working directory (on Linux/macOS, use `cp`). The local copy is ignored by Git. Environment variables override the example values.
+Demonstration stays enabled by default (`DEMO_DATA=true`). Passwords are read from `DEMO_ADMIN_PASSWORD`, `DEMO_TEACHER_PASSWORD` and `DEMO_STUDENT_PASSWORD`; there are no password literals or password fallbacks in production Java code. The public `backend/demo-local.properties.example` supplies example values for local demonstration only. Copy it once to `backend/demo-local.properties` (on Linux/macOS, use `cp`). The backend finds this file when started from either the repository root or the `backend` directory. A `demo-local.properties` in the actual working directory takes precedence if both locations contain a file. The local copy is ignored by Git. Environment variables override the example values.
 
-In IntelliJ, set the backend run configuration's working directory to `$PROJECT_DIR$/backend`. Alternatively, put the local properties file in the actual working directory. Do not overwrite an existing local file during routine restarts. On a fresh database, missing demo passwords cause a clear startup error rather than creating accounts with empty passwords.
+In IntelliJ, open the repository, let Maven import `backend/pom.xml`, then select the shared **StudyMatch Backend** run configuration and press Run. It already sets the working directory to `$PROJECT_DIR$/backend`. Before the first run, create the local credentials file from the repository root:
+
+```powershell
+if (!(Test-Path backend/demo-local.properties)) { Copy-Item backend/demo-local.properties.example backend/demo-local.properties }
+```
+
+Existing automatically generated `StudyMatchApplication` configurations also work from the repository root. Do not overwrite an existing local file during routine restarts. On a fresh database, missing demo passwords cause a clear startup error rather than creating accounts with empty passwords.
 
 `DEMO_DATA=false` now disables creation of **both** the three initial accounts and the 23-student dataset. It preserves all existing accounts/passwords/data: disabling demo is not a deletion or password-rotation operation. The internal `studymatch.demo-data` property controls only the larger dataset, allowing tests to explicitly enable the three account fixtures while leaving that dataset off. No public deployment should retain demonstration accounts or the example passwords; provision real accounts separately.
 
