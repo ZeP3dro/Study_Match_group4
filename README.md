@@ -37,10 +37,34 @@ Sprint 2 integrated account access, student and teacher management, study-plan m
 - [Matching strategy](docs/matching-strategy.md)
 - [Coding conventions](docs/coding-conventions.md)
 - [Definition of Done](docs/definition-of-done.md)
+- [API and performance tests](docs/tests/README.md) (Postman collection and JMeter plan)
+- [Quality report](docs/quality-report.md), [performance report](docs/performance-report.md) and [security report](docs/security-report.md)
+- [Changelog](CHANGELOG.md) and [release notes of v1.0.0](docs/release-notes-v1.0.0.md)
+- Sprint 3 review plan: `docs/sprint3-review.md` (to be delivered in issue #87).
 
 ## Requirements
 
-Git, JDK 21 with a valid JAVA_HOME, Node.js with npm, Docker Desktop with Compose, and network access for the initial dependency downloads. The Maven wrapper is included. On Windows, use npm.cmd if PowerShell blocks npm.ps1.
+Git, JDK 21, Node.js 20 or newer with npm, Docker Desktop with Compose, and network access for the initial dependency downloads. The Maven wrapper is included, so Maven does not have to be installed. On Windows, use npm.cmd if PowerShell blocks npm.ps1.
+
+The Maven wrapper needs `JAVA_HOME` to point to the JDK 21 folder. Check it before the first build:
+
+```powershell
+java -version
+echo $env:JAVA_HOME
+```
+
+If `JAVA_HOME` is empty, set it for the current terminal (use the folder where your JDK 21 is installed):
+
+```powershell
+$env:JAVA_HOME = "C:\Program Files\Java\jdk-21"
+```
+
+To obtain the project:
+
+```powershell
+git clone https://github.com/ZeP3dro/Study_Match_group4.git
+cd Study_Match_group4
+```
 
 ## Start the application
 
@@ -85,8 +109,19 @@ Sign in with the number or number@studymatch.com. Newly registered students and 
 From backend:
 
 ```powershell
-.\mvnw.cmd clean test
-.\mvnw.cmd clean package
+.\mvnw.cmd clean test package
+```
+
+This single command compiles the backend, runs all the JUnit tests and builds `target/studymatch-backend-1.0.0.jar`. To also write the JaCoCo coverage report in `target/site/jacoco/index.html`:
+
+```powershell
+.\mvnw.cmd clean verify
+```
+
+The JAR can be started without Maven, with MySQL running:
+
+```powershell
+java -jar target\studymatch-backend-1.0.0.jar
 ```
 
 Spring integration tests activate the `test` profile and load `backend/src/test/resources/application-test.yml`, which uses an in-memory H2 database and does not require MySQL. The normal `spring-boot:run` command uses the default profile and MySQL settings from `backend/src/main/resources/application.yml`. A successful H2 test run does not substitute for checking the normal MySQL configuration.
@@ -99,11 +134,25 @@ npm.cmd run build
 
 The outputs are backend/target/ and frontend/dist/. On Linux/macOS use ./mvnw and npm; ensure backend/mvnw is executable if needed.
 
+### API tests (Postman) and performance tests (JMeter)
+
+Both need the application running with the demo dataset. The details are in [docs/tests/README.md](docs/tests/README.md).
+
+- **Postman:** import `docs/tests/StudyMatch.postman_collection.json` and run the whole collection in order, or run `npx newman run docs/tests/StudyMatch.postman_collection.json`.
+- **JMeter:** open `docs/tests/StudyMatch.jmx`, or run the baseline and the load test from the command line:
+
+```powershell
+jmeter -n -t docs/tests/StudyMatch.jmx -Jusers=1 -Jrampup=1 -Jloops=100 -l baseline.jtl
+jmeter -n -t docs/tests/StudyMatch.jmx -Jusers=50 -Jrampup=5 -Jloops=200 -l load.jtl
+```
+
 ### GitHub Actions
 
 Pull requests into `main` and pushes to `main` run the Maven tests, generate JaCoCo coverage, build the frontend and scan the repository with DrogonSec. Download the JUnit, build, coverage and SARIF artifacts from the workflow run. For pull requests from forks, the scan report is available as an artifact.
 
 The page of each "Build and tests" run shows a summary with the number of JUnit tests and the line and branch coverage. The built frontend (`frontend/dist`) is kept as an artifact.
+
+The job "API tests (Postman collection)" starts MySQL and the packaged backend and runs `docs/tests/StudyMatch.postman_collection.json` with Newman. A failed assertion fails the job.
 
 To enable the backend analysis in SonarQube Cloud, import the repository, select CI-based analysis, and add `SONAR_TOKEN` as a repository Actions secret. Add `SONAR_ORGANIZATION` and `SONAR_PROJECT_KEY` as repository Actions variables using the keys shown in SonarQube Cloud. The analysis uses the JaCoCo report from Maven and runs for same-repository pull requests, pushes to `main` and manual runs.
 
@@ -124,11 +173,14 @@ Set backend variables in its terminal before starting Maven. Frontend variables 
 
 ## Manual verification
 
-1. Sign in as administrator and register a student and a teacher. Search by their generated number and edit their data.
+1. Sign in as administrator and register a student and a teacher. Search by their generated number and edit their data. A student without entry grade, or with an entry grade outside 100–200, is refused.
 2. Enrol the active student in course units, record results and open the student profile. Change a grade and reload the profile to observe recalculation.
-3. Compare a student with results, one with only an entry grade and one without either source. These scenarios require preparing data manually.
+3. Compare the profiles of the demo students 40001 (area averages), 40013 (university average in "Sistemas de Informação e Engenharia de Software") and 40019 (entry grade only).
 4. Check the area detail, password change, account access state and ownership restrictions for photos.
-5. Restart the backend with the same MySQL volume and confirm persistence.
+5. In "Plano de estudos", check that "Engenharia de Software" has the default teacher and assign a teacher to another course unit.
+6. Sign in as teacher (23456): open "Formar grupos", create a context for "Engenharia de Software" and generate the groups. With the 23 demo students the result is 5 + 5 + 5 + 4 + 4. Check the averages and the explanation, generate again (a confirmation is asked) and publish.
+7. Sign in as the student 40001 (password `students`) and open "Os meus grupos": the group and the names of the members appear, without grades or averages.
+8. Restart the backend with the same MySQL volume and confirm that the groups are still there.
 
 The review must report the checks actually performed. These instructions do not claim that a clean-clone check, browser review or MySQL verification has already been completed by the team.
 
