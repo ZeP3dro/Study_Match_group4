@@ -1,6 +1,8 @@
 spring:
   config:
     import:
+      - optional:file:./backend/demo-local.properties.example[.properties]
+      - optional:file:./demo-local.properties.example[.properties]
       - optional:file:./backend/demo-local.properties
       - optional:file:./demo-local.properties
   application:

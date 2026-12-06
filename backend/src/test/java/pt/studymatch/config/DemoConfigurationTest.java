@@ -8,9 +8,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import pt.studymatch.repository.UserAccountRepository;
 import static org.assertj.core.api.Assertions.assertThat;
 
-/** Uses the production configuration and the public demo example, without the test profile. */
+/** Verifies a fresh checkout: default configuration, no local credentials file or test profile. */
 @SpringBootTest(properties = {
-        "spring.config.import=file:./demo-local.properties.example[.properties]",
         "spring.datasource.url=jdbc:h2:mem:democonfig;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1",
         "spring.datasource.driver-class-name=org.h2.Driver", "spring.datasource.username=sa",
         "spring.datasource.password=", "spring.jpa.hibernate.ddl-auto=create-drop"})

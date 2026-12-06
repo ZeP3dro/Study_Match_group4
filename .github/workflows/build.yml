@@ -177,8 +177,7 @@ jobs:
       - name: Start the backend
         working-directory: backend
         run: |
-          # Explicit local-demo credentials for the disposable API test database.
-          cp demo-local.properties.example demo-local.properties
+          # Verify the clone-and-run demo setup without creating a local credentials file.
           nohup java -jar target/studymatch-backend-*.jar > "$RUNNER_TEMP/backend.log" 2>&1 &
           # Waits up to 2 minutes for the API to answer.
           for attempt in $(seq 1 60); do
