@@ -1,5 +1,6 @@
 package pt.studymatch.service;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Comparator;
 import java.util.List;
@@ -47,6 +48,16 @@ public class GroupingContextService {
                 LocalDateTime.now());
         GroupingContext.checkEnoughStudents(eligibleStudents(context).size());
         return contexts.save(context);
+    }
+
+    /**
+     * UC22: the teacher defines the end of the activity and of the review period.
+     */
+    public GroupingContext scheduleReview(Teacher teacher, Long contextId, LocalDate activityEnd,
+            LocalDate reviewEnd) {
+        GroupingContext context = findOwned(teacher, contextId);
+        context.scheduleReview(activityEnd, reviewEnd);
+        return context;
     }
 
     @Transactional(readOnly = true)

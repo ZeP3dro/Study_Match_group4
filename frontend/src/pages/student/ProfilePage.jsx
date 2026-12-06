@@ -6,6 +6,7 @@ import Card from '../../components/Card';
 import GradeBar from '../../components/GradeBar';
 import Loading from '../../components/Loading';
 import PageHeader from '../../components/PageHeader';
+import PeerFeedback from '../../components/PeerFeedback';
 import StudentIdentityCard from '../../components/StudentIdentityCard';
 import { useAuth } from '../../auth/AuthContext';
 import useLoader from '../../hooks/useLoader';
@@ -91,6 +92,9 @@ export default function ProfilePage() {
 
         <div className="stack">
           <StudentIdentityCard student={student} showContactNote={!isAdministratorView} />
+          <Card title="Trabalho em equipa" subtitle="Avaliações dos colegas de grupo · escala de 1 a 5">
+            <PeerFeedback feedback={profile.peerFeedback} />
+          </Card>
         </div>
       </div>
     </div>

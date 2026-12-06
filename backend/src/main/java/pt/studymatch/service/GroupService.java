@@ -18,6 +18,8 @@ import pt.studymatch.domain.Student;
 import pt.studymatch.domain.StudentGroup;
 import pt.studymatch.domain.Teacher;
 import pt.studymatch.repository.CourseUnitEnrolmentRepository;
+import pt.studymatch.repository.GroupRatingRepository;
+import pt.studymatch.repository.PeerReviewRepository;
 import pt.studymatch.repository.StudentGroupRepository;
 
 /**
@@ -31,13 +33,18 @@ public class GroupService {
 
     private final StudentGroupRepository groups;
     private final CourseUnitEnrolmentRepository enrolments;
+    private final PeerReviewRepository reviews;
+    private final GroupRatingRepository ratings;
     private final GroupingContextService contexts;
     private final AcademicYearService years;
 
     public GroupService(StudentGroupRepository groups, CourseUnitEnrolmentRepository enrolments,
+            PeerReviewRepository reviews, GroupRatingRepository ratings,
             GroupingContextService contexts, AcademicYearService years) {
         this.groups = groups;
         this.enrolments = enrolments;
+        this.reviews = reviews;
+        this.ratings = ratings;
         this.contexts = contexts;
         this.years = years;
     }
@@ -128,7 +135,12 @@ public class GroupService {
     }
 
     private void deleteGroupsOf(GroupingContext context) {
-        groups.deleteAll(groups.findByContextOrderByNumberAsc(context));
+        List<StudentGroup> oldGroups = groups.findByContextOrderByNumberAsc(context);
+        // UC22: the reviews belong to the old groups, so they are removed with them.
+        reviews.deleteByGroupIn(oldGroups);
+        ratings.deleteByGroupIn(oldGroups);
+        reviews.flush();
+        groups.deleteAll(oldGroups);
         // The old groups must leave the database before the new ones use the same numbers.
         groups.flush();
     }

@@ -1,8 +1,10 @@
 package pt.studymatch.dto;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import pt.studymatch.enums.GroupingStatus;
+import pt.studymatch.enums.ReviewState;
 
 /**
  * A grouping context with its eligible students (UC17).
@@ -20,11 +22,15 @@ public class GroupingContextDTO {
     private final LocalDateTime createdAt;
     private final LocalDateTime generatedAt;
     private final GroupingStatus status;
+    private final LocalDate activityEndDate;
+    private final LocalDate reviewPeriodEnd;
+    private final ReviewState reviewState;
     private final List<EligibleStudentDTO> eligibleStudents;
 
     public GroupingContextDTO(Long id, Long courseUnitId, String courseUnitCode, String courseUnitName,
             String knowledgeAreaName, String academicYear, String activityName, String createdByName,
             LocalDateTime createdAt, LocalDateTime generatedAt, GroupingStatus status,
+            LocalDate activityEndDate, LocalDate reviewPeriodEnd, ReviewState reviewState,
             List<EligibleStudentDTO> eligibleStudents) {
         this.id = id;
         this.courseUnitId = courseUnitId;
@@ -37,6 +43,9 @@ public class GroupingContextDTO {
         this.createdAt = createdAt;
         this.generatedAt = generatedAt;
         this.status = status;
+        this.activityEndDate = activityEndDate;
+        this.reviewPeriodEnd = reviewPeriodEnd;
+        this.reviewState = reviewState;
         this.eligibleStudents = eligibleStudents;
     }
 
@@ -82,6 +91,18 @@ public class GroupingContextDTO {
 
     public GroupingStatus getStatus() {
         return status;
+    }
+
+    public LocalDate getActivityEndDate() {
+        return activityEndDate;
+    }
+
+    public LocalDate getReviewPeriodEnd() {
+        return reviewPeriodEnd;
+    }
+
+    public ReviewState getReviewState() {
+        return reviewState;
     }
 
     public List<EligibleStudentDTO> getEligibleStudents() {
