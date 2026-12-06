@@ -1,0 +1,182 @@
+{
+  "$schema": "https://schemastore.azurewebsites.net/schemas/json/sarif-2.1.0-rtm.5.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "DrogonSec Security Scanner",
+          "version": "0.0.0-20260928163919-ed36fe6e19e8",
+          "informationUri": "https://github.com/filipi86/drogonsec",
+          "rules": [
+            {
+              "id": "JAVA-009",
+              "name": "Insecurepasswordstorage(notusingBCrypt/Argon2)",
+              "shortDescription": {
+                "text": "Insecure password storage (not using BCrypt/Argon2)"
+              },
+              "fullDescription": {
+                "text": "Storing passwords without a proper password hashing algorithm (bcrypt, argon2, scrypt) makes them vulnerable to offline cracking attacks."
+              },
+              "properties": {
+                "cvss": 8.1,
+                "cwe": "CWE-916",
+                "owasp": "A07:2025 - Authentication Failures",
+                "severity": "HIGH"
+              }
+            },
+            {
+              "id": "JS-014",
+              "name": "Unhandledpromiserejection",
+              "shortDescription": {
+                "text": "Unhandled promise rejection"
+              },
+              "fullDescription": {
+                "text": "Promise chains without .catch() or async functions without try/catch can cause unexpected application behavior and hide security errors."
+              },
+              "properties": {
+                "cvss": 3.7,
+                "cwe": "CWE-390",
+                "owasp": "A10:2025 - Mishandling of Exceptional Conditions",
+                "severity": "LOW"
+              }
+            },
+            {
+              "id": "HTML-002",
+              "name": "MissingContentSecurityPolicy(CSP)",
+              "shortDescription": {
+                "text": "Missing Content Security Policy (CSP)"
+              },
+              "fullDescription": {
+                "text": "This HTML document defines no Content-Security-Policy, so it relies entirely on other XSS defenses."
+              },
+              "properties": {
+                "cvss": 3.1,
+                "cwe": "CWE-693",
+                "owasp": "A02:2025 - Security Misconfiguration",
+                "severity": "LOW"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "JAVA-009",
+          "level": "error",
+          "message": {
+            "text": "Insecure password storage (not using BCrypt/Argon2) - Use Spring Security BCryptPasswordEncoder or Argon2PasswordEncoder for password hashing."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "backend/src/main/java/pt/studymatch/service/AccountService.java"
+                },
+                "region": {
+                  "startLine": 40,
+                  "startColumn": 23
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "drogonsec/v1": "f133f440041ceaed"
+          }
+        },
+        {
+          "ruleId": "JS-014",
+          "level": "note",
+          "message": {
+            "text": "Unhandled promise rejection - Always add .catch() to promise chains. Use async/await with try/catch. Register process.on('unhandledRejection') as a safety net."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/auth/AuthContext.jsx"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 7
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "drogonsec/v1": "e8f4000611e7d820"
+          }
+        },
+        {
+          "ruleId": "JS-014",
+          "level": "note",
+          "message": {
+            "text": "Unhandled promise rejection - Always add .catch() to promise chains. Use async/await with try/catch. Register process.on('unhandledRejection') as a safety net."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/auth/AuthContext.jsx"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 44
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "drogonsec/v1": "a4a5261536f6cd10"
+          }
+        },
+        {
+          "ruleId": "JS-014",
+          "level": "note",
+          "message": {
+            "text": "Unhandled promise rejection - Always add .catch() to promise chains. Use async/await with try/catch. Register process.on('unhandledRejection') as a safety net."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/hooks/useLoader.js"
+                },
+                "region": {
+                  "startLine": 18,
+                  "startColumn": 7
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "drogonsec/v1": "082046e4743110b0"
+          }
+        },
+        {
+          "ruleId": "HTML-002",
+          "level": "note",
+          "message": {
+            "text": "Missing Content Security Policy (CSP) - Add a CSP via meta tag (\u003cmeta http-equiv=\"Content-Security-Policy\" ...\u003e) or an HTTP response header."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/index.html"
+                },
+                "region": {
+                  "startLine": 2,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "drogonsec/v1": "e1fe03fbe9bed9ca"
+          }
+        }
+      ]
+    }
+  ]
+}

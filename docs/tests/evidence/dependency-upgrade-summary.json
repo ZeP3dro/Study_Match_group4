@@ -1,0 +1,194 @@
+{
+  "date": "2026-12-06",
+  "baseRevision": "17d0a96064d95d98cd0fb3a4e7276337681cefa2",
+  "baselineRun": "https://github.com/ZeP3dro/Study_Match_group4/actions/runs/47680584094",
+  "scannerImage": "ghcr.io/filipi86/drogonsec@sha256:df5fa56147d08837994e7a11adb0396b0b887e74cbb3583ced3e76863fd9049d",
+  "aiEnabled": false,
+  "beforeFindings": 22,
+  "afterFindings": 5,
+  "removedDependencyFindings": 17,
+  "removedAdvisories": [
+    {
+      "rule": "CVE-2026-53666",
+      "message": "react-router 6.28.0 is affected by CVE-2026-53666 — upgrade to 7.18.0 or later"
+    },
+    {
+      "rule": "CVE-2026-22029",
+      "message": "@remix-run/router 1.21.0 is affected by CVE-2026-22029 — upgrade to 1.23.2 or later"
+    },
+    {
+      "rule": "GHSA-67mh-4wv8-2f99",
+      "message": "esbuild 0.21.5 is affected by GHSA-67mh-4wv8-2f99 — upgrade to 0.25.0 or later"
+    },
+    {
+      "rule": "CVE-2025-68470",
+      "message": "react-router 6.28.0 is affected by CVE-2025-68470 — upgrade to 6.30.2 or later"
+    },
+    {
+      "rule": "CVE-2026-40181",
+      "message": "@remix-run/router 1.21.0 is affected by CVE-2026-40181 — upgrade to 1.23.3 or later"
+    },
+    {
+      "rule": "CVE-2026-139997",
+      "message": "react-router 6.28.0 is affected by CVE-2026-139997 — upgrade to 7.18.3 or later"
+    },
+    {
+      "rule": "CVE-2026-139998",
+      "message": "react-router 6.28.0 is affected by CVE-2026-139998 — upgrade to 7.18.3 or later"
+    },
+    {
+      "rule": "CVE-2026-40181",
+      "message": "react-router 6.28.0 is affected by CVE-2026-40181 — upgrade to 6.30.4 or later"
+    },
+    {
+      "rule": "CVE-2026-53669",
+      "message": "react-router 6.28.0 is affected by CVE-2026-53669 — upgrade to 7.18.0 or later"
+    },
+    {
+      "rule": "CVE-2026-112942",
+      "message": "vite 5.4.21 is affected by CVE-2026-112942 — upgrade to 6.4.4 or later"
+    },
+    {
+      "rule": "CVE-2026-112943",
+      "message": "vite 5.4.21 is affected by CVE-2026-112943 — upgrade to 6.4.4 or later"
+    },
+    {
+      "rule": "CVE-2026-112944",
+      "message": "vite 5.4.21 is affected by CVE-2026-112944 — upgrade to 6.4.4 or later"
+    },
+    {
+      "rule": "CVE-2026-112945",
+      "message": "vite 5.4.21 is affected by CVE-2026-112945 — upgrade to 6.4.4 or later"
+    },
+    {
+      "rule": "CVE-2026-112946",
+      "message": "vite 5.4.21 is affected by CVE-2026-112946 — upgrade to 6.4.4 or later"
+    },
+    {
+      "rule": "CVE-2026-39365",
+      "message": "vite 5.4.21 is affected by CVE-2026-39365 — upgrade to 6.4.2 or later"
+    },
+    {
+      "rule": "CVE-2026-53571",
+      "message": "vite 5.4.21 is affected by CVE-2026-53571 — upgrade to 6.4.3 or later"
+    },
+    {
+      "rule": "CVE-2026-53632",
+      "message": "vite 5.4.21 is affected by CVE-2026-53632 — upgrade to 6.4.3 or later"
+    }
+  ],
+  "versions": {
+    "react-router-dom": {
+      "before": "6.28.0",
+      "after": "7.18.7"
+    },
+    "react-router": {
+      "before": "6.28.0",
+      "after": "7.18.7"
+    },
+    "vite": {
+      "before": "5.4.21",
+      "after": "8.4.1"
+    },
+    "@vitejs/plugin-react": {
+      "before": "4.7.0",
+      "after": "6.3.1"
+    },
+    "@remix-run/router": {
+      "before": "1.21.0",
+      "after": null
+    },
+    "esbuild": {
+      "before": "0.21.5",
+      "after": null
+    }
+  },
+  "remainingFindings": [
+    {
+      "rule": "JAVA-009",
+      "location": {
+        "artifactLocation": {
+          "uri": "backend/src/main/java/pt/studymatch/service/AccountService.java"
+        },
+        "region": {
+          "startLine": 40,
+          "startColumn": 23
+        }
+      }
+    },
+    {
+      "rule": "JS-014",
+      "location": {
+        "artifactLocation": {
+          "uri": "frontend/src/auth/AuthContext.jsx"
+        },
+        "region": {
+          "startLine": 14,
+          "startColumn": 7
+        }
+      }
+    },
+    {
+      "rule": "JS-014",
+      "location": {
+        "artifactLocation": {
+          "uri": "frontend/src/auth/AuthContext.jsx"
+        },
+        "region": {
+          "startLine": 44,
+          "startColumn": 44
+        }
+      }
+    },
+    {
+      "rule": "JS-014",
+      "location": {
+        "artifactLocation": {
+          "uri": "frontend/src/hooks/useLoader.js"
+        },
+        "region": {
+          "startLine": 18,
+          "startColumn": 7
+        }
+      }
+    },
+    {
+      "rule": "HTML-002",
+      "location": {
+        "artifactLocation": {
+          "uri": "frontend/index.html"
+        },
+        "region": {
+          "startLine": 2,
+          "startColumn": 1
+        }
+      }
+    }
+  ],
+  "validation": {
+    "node": "24.15.0",
+    "cleanInstall": "npm ci --ignore-scripts",
+    "build": "npm run build",
+    "npmAuditVulnerabilities": 0,
+    "isolatedBackend": "Unchanged backend classes; Java 21 and fresh H2 database in MySQL mode, localhost only",
+    "devBrowserChecks": [
+      "teacher/student/administrator sign-in and logout",
+      "context creation with 23 students",
+      "generation of groups sized 5+5+5+4+4",
+      "regeneration cancellation",
+      "group publication",
+      "student view of published group",
+      "student profile and area detail",
+      "new student registration and record navigation",
+      "enrolment, grade 16 persistence after reload",
+      "direct-route reload and browser back"
+    ],
+    "productionBrowserChecks": [
+      "direct student-record route with persisted grade",
+      "teacher sign-in",
+      "published group retrieval",
+      "confirmed regeneration back to proposed groups"
+    ],
+    "knownPreExistingWarning": "Duplicate React child key in StudentRecordPage; reproduced with original Vite 5.4.21/React Router 6.28.0 and updated versions. Source not changed."
+  }
+}

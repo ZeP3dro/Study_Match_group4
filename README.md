@@ -44,7 +44,7 @@ Sprint 2 integrated account access, student and teacher management, study-plan m
 
 ## Requirements
 
-Git, JDK 21, Node.js 20 or newer with npm, Docker Desktop with Compose, and network access for the initial dependency downloads. The Maven wrapper is included, so Maven does not have to be installed. On Windows, use npm.cmd if PowerShell blocks npm.ps1.
+Git, JDK 21, Node.js 22.12 or newer with npm, Docker Desktop with Compose, and network access for the initial dependency downloads. The frontend declares the Vite-compatible engine range in `frontend/package.json` (Node 20.19.x is also compatible). The Maven wrapper is included, so Maven does not have to be installed. On Windows, use npm.cmd if PowerShell blocks npm.ps1.
 
 The Maven wrapper needs `JAVA_HOME` to point to the JDK 21 folder. Check it before the first build:
 

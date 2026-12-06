@@ -1,0 +1,828 @@
+{
+  "$schema": "https://schemastore.azurewebsites.net/schemas/json/sarif-2.1.0-rtm.5.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "DrogonSec Security Scanner",
+          "version": "0.0.0-20260928163919-ed36fe6e19e8",
+          "informationUri": "https://github.com/filipi86/drogonsec",
+          "rules": [
+            {
+              "id": "JAVA-009",
+              "name": "Insecurepasswordstorage(notusingBCrypt/Argon2)",
+              "shortDescription": {
+                "text": "Insecure password storage (not using BCrypt/Argon2)"
+              },
+              "fullDescription": {
+                "text": "Storing passwords without a proper password hashing algorithm (bcrypt, argon2, scrypt) makes them vulnerable to offline cracking attacks."
+              },
+              "properties": {
+                "cvss": 8.1,
+                "cwe": "CWE-916",
+                "owasp": "A07:2025 - Authentication Failures",
+                "severity": "HIGH"
+              }
+            },
+            {
+              "id": "JS-014",
+              "name": "Unhandledpromiserejection",
+              "shortDescription": {
+                "text": "Unhandled promise rejection"
+              },
+              "fullDescription": {
+                "text": "Promise chains without .catch() or async functions without try/catch can cause unexpected application behavior and hide security errors."
+              },
+              "properties": {
+                "cvss": 3.7,
+                "cwe": "CWE-390",
+                "owasp": "A10:2025 - Mishandling of Exceptional Conditions",
+                "severity": "LOW"
+              }
+            },
+            {
+              "id": "HTML-002",
+              "name": "MissingContentSecurityPolicy(CSP)",
+              "shortDescription": {
+                "text": "Missing Content Security Policy (CSP)"
+              },
+              "fullDescription": {
+                "text": "This HTML document defines no Content-Security-Policy, so it relies entirely on other XSS defenses."
+              },
+              "properties": {
+                "cvss": 3.1,
+                "cwe": "CWE-693",
+                "owasp": "A02:2025 - Security Misconfiguration",
+                "severity": "LOW"
+              }
+            },
+            {
+              "id": "CVE-2026-53666",
+              "name": "CVE-2026-53666",
+              "shortDescription": {
+                "text": "CVE-2026-53666 in react-router"
+              },
+              "fullDescription": {
+                "text": "React Router: Arbitrary Constructor Injection via deserializeErrors() in React Router SSR Hydration"
+              },
+              "helpUri": "https://osv.dev/vulnerability/GHSA-337j-9hxr-rhxg",
+              "properties": {
+                "cvss": 9,
+                "ecosystem": "npm",
+                "owasp": "A03:2025 - Software Supply Chain Failures",
+                "severity": "CRITICAL"
+              }
+            },
+            {
+              "id": "CVE-2026-22029",
+              "name": "CVE-2026-22029",
+              "shortDescription": {
+                "text": "CVE-2026-22029 in @remix-run/router"
+              },
+              "fullDescription": {
+                "text": "React Router vulnerable to XSS via Open Redirects"
+              },
+              "helpUri": "https://osv.dev/vulnerability/GHSA-2w69-qvjg-hvjx",
+              "properties": {
+                "cvss": 7.5,
+                "ecosystem": "npm",
+                "owasp": "A03:2025 - Software Supply Chain Failures",
+                "severity": "HIGH"
+              }
+            },
+            {
+              "id": "GHSA-67mh-4wv8-2f99",
+              "name": "GHSA-67mh-4wv8-2f99",
+              "shortDescription": {
+                "text": "GHSA-67mh-4wv8-2f99 in esbuild"
+              },
+              "fullDescription": {
+                "text": "esbuild enables any website to send any requests to the development server and read the response"
+              },
+              "helpUri": "https://osv.dev/vulnerability/GHSA-67mh-4wv8-2f99",
+              "properties": {
+                "cvss": 7.5,
+                "ecosystem": "npm",
+                "owasp": "A03:2025 - Software Supply Chain Failures",
+                "severity": "HIGH"
+              }
+            },
+            {
+              "id": "CVE-2025-68470",
+              "name": "CVE-2025-68470",
+              "shortDescription": {
+                "text": "CVE-2025-68470 in react-router"
+              },
+              "fullDescription": {
+                "text": "React Router has unexpected external redirect via untrusted paths"
+              },
+              "helpUri": "https://osv.dev/vulnerability/GHSA-9jcx-v3wj-wh4m",
+              "properties": {
+                "cvss": 7.5,
+                "ecosystem": "npm",
+                "owasp": "A03:2025 - Software Supply Chain Failures",
+                "severity": "HIGH"
+              }
+            },
+            {
+              "id": "CVE-2026-40181",
+              "name": "CVE-2026-40181",
+              "shortDescription": {
+                "text": "CVE-2026-40181 in @remix-run/router"
+              },
+              "fullDescription": {
+                "text": "React Router's same-origin redirect with path starting // causes open redirect via protocol-relative URL reinterpretation"
+              },
+              "helpUri": "https://osv.dev/vulnerability/GHSA-2j2x-hqr9-3h42",
+              "properties": {
+                "cvss": 0,
+                "ecosystem": "npm",
+                "owasp": "A03:2025 - Software Supply Chain Failures",
+                "severity": "HIGH"
+              }
+            },
+            {
+              "id": "CVE-2026-139997",
+              "name": "CVE-2026-139997",
+              "shortDescription": {
+                "text": "CVE-2026-139997 in react-router"
+              },
+              "fullDescription": {
+                "text": "React Router: Open redirect via tab character in redirect() paths — bypass of the CVE-2026-53669 / CVE-2026-40181 normalization"
+              },
+              "helpUri": "https://osv.dev/vulnerability/GHSA-7m2v-44vx-v55w",
+              "properties": {
+                "cvss": 0,
+                "ecosystem": "npm",
+                "owasp": "A03:2025 - Software Supply Chain Failures",
+                "severity": "HIGH"
+              }
+            },
+            {
+              "id": "CVE-2026-139998",
+              "name": "CVE-2026-139998",
+              "shortDescription": {
+                "text": "CVE-2026-139998 in react-router"
+              },
+              "fullDescription": {
+                "text": "React Router: Polynomial-time ReDoS in matchPath and matchRoutes trailing-slash handling"
+              },
+              "helpUri": "https://osv.dev/vulnerability/GHSA-x8j4-g9rr-8j87",
+              "properties": {
+                "cvss": 0,
+                "ecosystem": "npm",
+                "owasp": "A03:2025 - Software Supply Chain Failures",
+                "severity": "HIGH"
+              }
+            },
+            {
+              "id": "CVE-2026-53669",
+              "name": "CVE-2026-53669",
+              "shortDescription": {
+                "text": "CVE-2026-53669 in react-router"
+              },
+              "fullDescription": {
+                "text": "React Router: Open redirect via backslash in \u003cLink\u003e and useNavigate (CVE-2025-68470 bypass)"
+              },
+              "helpUri": "https://osv.dev/vulnerability/GHSA-wrjc-x8rr-h8h6",
+              "properties": {
+                "cvss": 0,
+                "ecosystem": "npm",
+                "owasp": "A03:2025 - Software Supply Chain Failures",
+                "severity": "HIGH"
+              }
+            },
+            {
+              "id": "CVE-2026-112942",
+              "name": "CVE-2026-112942",
+              "shortDescription": {
+                "text": "CVE-2026-112942 in vite"
+              },
+              "fullDescription": {
+                "text": "launch-editor: `fs.existsSync()` existence check can be bypassed on Windows"
+              },
+              "helpUri": "https://osv.dev/vulnerability/GHSA-587h-7wmj-h5pm",
+              "properties": {
+                "cvss": 0,
+                "ecosystem": "npm",
+                "owasp": "A03:2025 - Software Supply Chain Failures",
+                "severity": "HIGH"
+              }
+            },
+            {
+              "id": "CVE-2026-112943",
+              "name": "CVE-2026-112943",
+              "shortDescription": {
+                "text": "CVE-2026-112943 in vite"
+              },
+              "fullDescription": {
+                "text": "launch-editor: escapeCmdArgs() omits % escaping on Windows"
+              },
+              "helpUri": "https://osv.dev/vulnerability/GHSA-698v-4r3x-3vcv",
+              "properties": {
+                "cvss": 0,
+                "ecosystem": "npm",
+                "owasp": "A03:2025 - Software Supply Chain Failures",
+                "severity": "HIGH"
+              }
+            },
+            {
+              "id": "CVE-2026-112944",
+              "name": "CVE-2026-112944",
+              "shortDescription": {
+                "text": "CVE-2026-112944 in vite"
+              },
+              "fullDescription": {
+                "text": "launch-editor: Editor CLI flag misinterpretation causing arbitrary command execution for some editors"
+              },
+              "helpUri": "https://osv.dev/vulnerability/GHSA-r825-w8mm-5pxw",
+              "properties": {
+                "cvss": 0,
+                "ecosystem": "npm",
+                "owasp": "A03:2025 - Software Supply Chain Failures",
+                "severity": "HIGH"
+              }
+            },
+            {
+              "id": "CVE-2026-112945",
+              "name": "CVE-2026-112945",
+              "shortDescription": {
+                "text": "CVE-2026-112945 in vite"
+              },
+              "fullDescription": {
+                "text": "Vite: Cross origin script execution through Vite custom middleware"
+              },
+              "helpUri": "https://osv.dev/vulnerability/GHSA-9jrq-w75r-8gcw",
+              "properties": {
+                "cvss": 0,
+                "ecosystem": "npm",
+                "owasp": "A03:2025 - Software Supply Chain Failures",
+                "severity": "HIGH"
+              }
+            },
+            {
+              "id": "CVE-2026-112946",
+              "name": "CVE-2026-112946",
+              "shortDescription": {
+                "text": "CVE-2026-112946 in vite"
+              },
+              "fullDescription": {
+                "text": "Vite: Files outside `server.fs.allow` could be served when project paths match system paths on non-Windows machine"
+              },
+              "helpUri": "https://osv.dev/vulnerability/GHSA-rq7h-c2jc-7f22",
+              "properties": {
+                "cvss": 0,
+                "ecosystem": "npm",
+                "owasp": "A03:2025 - Software Supply Chain Failures",
+                "severity": "HIGH"
+              }
+            },
+            {
+              "id": "CVE-2026-39365",
+              "name": "CVE-2026-39365",
+              "shortDescription": {
+                "text": "CVE-2026-39365 in vite"
+              },
+              "fullDescription": {
+                "text": "Vite Vulnerable to Path Traversal in Optimized Deps `.map` Handling"
+              },
+              "helpUri": "https://osv.dev/vulnerability/GHSA-4w7w-66w2-5vf9",
+              "properties": {
+                "cvss": 0,
+                "ecosystem": "npm",
+                "owasp": "A03:2025 - Software Supply Chain Failures",
+                "severity": "HIGH"
+              }
+            },
+            {
+              "id": "CVE-2026-53571",
+              "name": "CVE-2026-53571",
+              "shortDescription": {
+                "text": "CVE-2026-53571 in vite"
+              },
+              "fullDescription": {
+                "text": "vite: `server.fs.deny` bypass on Windows alternate paths"
+              },
+              "helpUri": "https://osv.dev/vulnerability/GHSA-fx2h-pf6j-xcff",
+              "properties": {
+                "cvss": 0,
+                "ecosystem": "npm",
+                "owasp": "A03:2025 - Software Supply Chain Failures",
+                "severity": "HIGH"
+              }
+            },
+            {
+              "id": "CVE-2026-53632",
+              "name": "CVE-2026-53632",
+              "shortDescription": {
+                "text": "CVE-2026-53632 in vite"
+              },
+              "fullDescription": {
+                "text": "launch-editor: NTLMv2 hash disclosure via UNC path handling on Windows"
+              },
+              "helpUri": "https://osv.dev/vulnerability/GHSA-v6wh-96g9-6wx3",
+              "properties": {
+                "cvss": 0,
+                "ecosystem": "npm",
+                "owasp": "A03:2025 - Software Supply Chain Failures",
+                "severity": "HIGH"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "JAVA-009",
+          "level": "error",
+          "message": {
+            "text": "Insecure password storage (not using BCrypt/Argon2) - Use Spring Security BCryptPasswordEncoder or Argon2PasswordEncoder for password hashing."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "backend/src/main/java/pt/studymatch/service/AccountService.java"
+                },
+                "region": {
+                  "startLine": 40,
+                  "startColumn": 23
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "drogonsec/v1": "f133f440041ceaed"
+          }
+        },
+        {
+          "ruleId": "JS-014",
+          "level": "note",
+          "message": {
+            "text": "Unhandled promise rejection - Always add .catch() to promise chains. Use async/await with try/catch. Register process.on('unhandledRejection') as a safety net."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/auth/AuthContext.jsx"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 7
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "drogonsec/v1": "e8f4000611e7d820"
+          }
+        },
+        {
+          "ruleId": "JS-014",
+          "level": "note",
+          "message": {
+            "text": "Unhandled promise rejection - Always add .catch() to promise chains. Use async/await with try/catch. Register process.on('unhandledRejection') as a safety net."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/auth/AuthContext.jsx"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 44
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "drogonsec/v1": "a4a5261536f6cd10"
+          }
+        },
+        {
+          "ruleId": "JS-014",
+          "level": "note",
+          "message": {
+            "text": "Unhandled promise rejection - Always add .catch() to promise chains. Use async/await with try/catch. Register process.on('unhandledRejection') as a safety net."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/hooks/useLoader.js"
+                },
+                "region": {
+                  "startLine": 18,
+                  "startColumn": 7
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "drogonsec/v1": "082046e4743110b0"
+          }
+        },
+        {
+          "ruleId": "HTML-002",
+          "level": "note",
+          "message": {
+            "text": "Missing Content Security Policy (CSP) - Add a CSP via meta tag (\u003cmeta http-equiv=\"Content-Security-Policy\" ...\u003e) or an HTTP response header."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/index.html"
+                },
+                "region": {
+                  "startLine": 2,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "drogonsec/v1": "e1fe03fbe9bed9ca"
+          }
+        },
+        {
+          "ruleId": "CVE-2026-53666",
+          "level": "error",
+          "message": {
+            "text": "react-router 6.28.0 is affected by CVE-2026-53666 — upgrade to 7.18.0 or later"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/package-lock.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "drogonsec/v1": "cdcb8ef2da7ac23e"
+          }
+        },
+        {
+          "ruleId": "CVE-2026-22029",
+          "level": "error",
+          "message": {
+            "text": "@remix-run/router 1.21.0 is affected by CVE-2026-22029 — upgrade to 1.23.2 or later"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/package-lock.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "drogonsec/v1": "9a2299440a6914e5"
+          }
+        },
+        {
+          "ruleId": "GHSA-67mh-4wv8-2f99",
+          "level": "error",
+          "message": {
+            "text": "esbuild 0.21.5 is affected by GHSA-67mh-4wv8-2f99 — upgrade to 0.25.0 or later"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/package-lock.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "drogonsec/v1": "440775183f4d4f3c"
+          }
+        },
+        {
+          "ruleId": "CVE-2025-68470",
+          "level": "error",
+          "message": {
+            "text": "react-router 6.28.0 is affected by CVE-2025-68470 — upgrade to 6.30.2 or later"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/package-lock.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "drogonsec/v1": "5d0294a848ea6742"
+          }
+        },
+        {
+          "ruleId": "CVE-2026-40181",
+          "level": "error",
+          "message": {
+            "text": "@remix-run/router 1.21.0 is affected by CVE-2026-40181 — upgrade to 1.23.3 or later"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/package-lock.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "drogonsec/v1": "6b47e14c7077c94e"
+          }
+        },
+        {
+          "ruleId": "CVE-2026-139997",
+          "level": "error",
+          "message": {
+            "text": "react-router 6.28.0 is affected by CVE-2026-139997 — upgrade to 7.18.3 or later"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/package-lock.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "drogonsec/v1": "40771521f512cc16"
+          }
+        },
+        {
+          "ruleId": "CVE-2026-139998",
+          "level": "error",
+          "message": {
+            "text": "react-router 6.28.0 is affected by CVE-2026-139998 — upgrade to 7.18.3 or later"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/package-lock.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "drogonsec/v1": "e60ac21867fc1551"
+          }
+        },
+        {
+          "ruleId": "CVE-2026-40181",
+          "level": "error",
+          "message": {
+            "text": "react-router 6.28.0 is affected by CVE-2026-40181 — upgrade to 6.30.4 or later"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/package-lock.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "drogonsec/v1": "23fe6e7ae58f2348"
+          }
+        },
+        {
+          "ruleId": "CVE-2026-53669",
+          "level": "error",
+          "message": {
+            "text": "react-router 6.28.0 is affected by CVE-2026-53669 — upgrade to 7.18.0 or later"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/package-lock.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "drogonsec/v1": "153f0f9e99befbde"
+          }
+        },
+        {
+          "ruleId": "CVE-2026-112942",
+          "level": "error",
+          "message": {
+            "text": "vite 5.4.21 is affected by CVE-2026-112942 — upgrade to 6.4.4 or later"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/package-lock.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "drogonsec/v1": "3b22573de41f637f"
+          }
+        },
+        {
+          "ruleId": "CVE-2026-112943",
+          "level": "error",
+          "message": {
+            "text": "vite 5.4.21 is affected by CVE-2026-112943 — upgrade to 6.4.4 or later"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/package-lock.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "drogonsec/v1": "d9c8f6362f62fb20"
+          }
+        },
+        {
+          "ruleId": "CVE-2026-112944",
+          "level": "error",
+          "message": {
+            "text": "vite 5.4.21 is affected by CVE-2026-112944 — upgrade to 6.4.4 or later"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/package-lock.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "drogonsec/v1": "cbace35b09c015e4"
+          }
+        },
+        {
+          "ruleId": "CVE-2026-112945",
+          "level": "error",
+          "message": {
+            "text": "vite 5.4.21 is affected by CVE-2026-112945 — upgrade to 6.4.4 or later"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/package-lock.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "drogonsec/v1": "aa5d6d1d0cacfc0e"
+          }
+        },
+        {
+          "ruleId": "CVE-2026-112946",
+          "level": "error",
+          "message": {
+            "text": "vite 5.4.21 is affected by CVE-2026-112946 — upgrade to 6.4.4 or later"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/package-lock.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "drogonsec/v1": "66070f079fc8abe1"
+          }
+        },
+        {
+          "ruleId": "CVE-2026-39365",
+          "level": "error",
+          "message": {
+            "text": "vite 5.4.21 is affected by CVE-2026-39365 — upgrade to 6.4.2 or later"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/package-lock.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "drogonsec/v1": "f02736fb6101f44e"
+          }
+        },
+        {
+          "ruleId": "CVE-2026-53571",
+          "level": "error",
+          "message": {
+            "text": "vite 5.4.21 is affected by CVE-2026-53571 — upgrade to 6.4.3 or later"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/package-lock.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "drogonsec/v1": "3dcd8e87d82764a0"
+          }
+        },
+        {
+          "ruleId": "CVE-2026-53632",
+          "level": "error",
+          "message": {
+            "text": "vite 5.4.21 is affected by CVE-2026-53632 — upgrade to 6.4.3 or later"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/package-lock.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "drogonsec/v1": "78c03529c9b43fa4"
+          }
+        }
+      ]
+    }
+  ]
+}
