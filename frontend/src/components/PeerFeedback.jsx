@@ -6,7 +6,12 @@ import { formatGrade, REVIEW_CRITERIA } from '../utils/format';
  */
 export default function PeerFeedback({ feedback }) {
   if (!feedback.enoughReviews) {
-    return <p className="small muted">Ainda não há avaliações suficientes.</p>;
+    return (
+      <p className="small muted">
+        {feedback.reviewsCount} de 3 avaliações recebidas. As notas aparecem com pelo menos 3
+        avaliações, depois de o período de avaliação fechar.
+      </p>
+    );
   }
   return (
     <>
