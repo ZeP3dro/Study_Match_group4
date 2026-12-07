@@ -10,8 +10,10 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import pt.studymatch.enums.GroupingStatus;
+import pt.studymatch.enums.ReviewState;
 
 /**
  * The activity of a course unit for which groups are formed, e.g. "Trabalho Prático 1" (UC17).
@@ -53,6 +55,13 @@ public class GroupingContext {
     @Enumerated(EnumType.STRING)
     @Column(name = "status", nullable = false, length = 20)
     private GroupingStatus status = GroupingStatus.NOT_GENERATED;
+
+    // UC22: reviews are accepted after the activity ends and until the review period ends.
+    @Column(name = "activity_end_date", nullable = true)
+    private LocalDate activityEndDate;
+
+    @Column(name = "review_period_end", nullable = true)
+    private LocalDate reviewPeriodEnd;
 
     protected GroupingContext() {
     }
@@ -122,6 +131,36 @@ public class GroupingContext {
         status = GroupingStatus.PUBLISHED;
     }
 
+    /**
+     * UC22: defines when the activity ends and until when the members can review each other.
+     */
+    public void scheduleReview(LocalDate activityEnd, LocalDate reviewEnd) {
+        if (activityEnd == null || reviewEnd == null) {
+            throw new IllegalArgumentException("Indica o fim da atividade e o fim do período de avaliação.");
+        }
+        if (!reviewEnd.isAfter(activityEnd)) {
+            throw new IllegalArgumentException("O período de avaliação tem de terminar depois do fim da atividade.");
+        }
+        this.activityEndDate = activityEnd;
+        this.reviewPeriodEnd = reviewEnd;
+    }
+
+    /**
+     * UC22: reviews open the day after the activity ends and close after the last day of the period.
+     */
+    public ReviewState reviewState(LocalDate today) {
+        if (activityEndDate == null || reviewPeriodEnd == null) {
+            return ReviewState.NOT_SCHEDULED;
+        }
+        if (!today.isAfter(activityEndDate)) {
+            return ReviewState.NOT_STARTED;
+        }
+        if (today.isAfter(reviewPeriodEnd)) {
+            return ReviewState.CLOSED;
+        }
+        return ReviewState.OPEN;
+    }
+
     public boolean isPublished() {
         return status == GroupingStatus.PUBLISHED;
     }
@@ -164,5 +203,13 @@ public class GroupingContext {
 
     public GroupingStatus getStatus() {
         return status;
+    }
+
+    public LocalDate getActivityEndDate() {
+        return activityEndDate;
+    }
+
+    public LocalDate getReviewPeriodEnd() {
+        return reviewPeriodEnd;
     }
 }

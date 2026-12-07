@@ -76,3 +76,19 @@ export const STATUS_LABELS = {
   GRADUATED: 'Diplomado',
   DROPPED_OUT: 'Abandonou'
 };
+
+/** Shows a date sent by the API (2026-12-06) as 06/12/2026. */
+export function formatDate(value) {
+  if (!value) {
+    return '—';
+  }
+  return new Date(value).toLocaleDateString('pt-PT');
+}
+
+// UC22: the four criteria of a peer review.
+export const REVIEW_CRITERIA = [
+  { key: 'commitment', label: 'Empenho' },
+  { key: 'knowledge', label: 'Conhecimento' },
+  { key: 'communication', label: 'Comunicação' },
+  { key: 'reliability', label: 'Cumprimento de prazos' }
+];

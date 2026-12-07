@@ -13,12 +13,14 @@ import {
   publishGroups
 } from '../../services/groupingService';
 import GroupExplanation from './GroupExplanation';
+import ReviewPeriodCard from './ReviewPeriodCard';
 import { formatDateTime, formatGrade, GROUPING_STATUS_LABELS } from '../../utils/format';
 
 /**
  * UC18: the teacher generates the groups of a context, sees them and can generate them again.
  * UC19: the teacher reviews the averages and publishes the groups.
  * UC21: the teacher sees why the students were grouped this way.
+ * UC22: after publishing, the teacher defines the peer-review period.
  */
 export default function ContextGroupsPage() {
   const { contextId } = useParams();
@@ -127,6 +129,10 @@ export default function ContextGroupsPage() {
           </button>
         </div>
       </Card>
+
+      {isPublished && (
+        <ReviewPeriodCard context={context} onChange={reload} onError={setActionError} />
+      )}
 
       {hasGroups && <GroupExplanation explanation={generated.explanation} />}
 

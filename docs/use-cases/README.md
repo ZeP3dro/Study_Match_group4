@@ -89,8 +89,21 @@ Sprint 3 implements UC07 and UC17–UC21. The matching strategy is described in 
 
 - UC16: the entry grade became mandatory and goes from 100 to 200, so the "No data" step of the cold start no longer happens for new students.
 - UC17: the teacher only gives the activity name; the group size is calculated by the system (groups of 4 or 5).
-- UC20: the student sees the group and the names of the members. The peer reviews of step 4 belong to UC22, which is not implemented.
-- UC09 is still done by the academic administrator. UC10 (credited course units) and UC22 (peer reviews) are not implemented.
+- UC20: the student sees the group and the names of the members. In v1.0.0 the peer reviews of step 4 were missing because UC22 was not implemented.
+- In v1.0.0, UC09 was still done by the academic administrator, and UC10 (credited course units) and UC22 (peer reviews) were not implemented.
+
+## After v1.0.0: UC09 and UC22
+- **UC09:** the teacher assigned to a course unit in the current academic year lists its enrolled students and records grades from 0 to 20 (`/teaching-assignments/mine/course-units/{id}/enrolments`). A lower grade does not replace the recorded one: the API answers with the kept grade and `higherGradeKept=true`, and only replaces it when the request is sent again with `correction=true`. The administrator endpoint of Sprint 2 was not changed.
+- **UC22:** the teacher defines `activityEndDate` and `reviewPeriodEnd` of a published context (`PUT /grouping-contexts/{id}/review-period`). Reviews are accepted from the day after the activity ends until the last day of the period. Each member rates the others from 1 to 5 in the four criteria, with an optional comment (500 characters), and rates the group; sending a review again edits it. A student cannot review themselves or a member of another group.
+- **UC20 step 4 and UC14 step 4-5:** after the period closes, the student sees the ratings per criterion and the comments received in the group, and the profile shows the same for all the closed activities. With fewer than 3 reviews only the number of reviews is shown.
+- **Anonymity:** the reviewer is stored (so the review can be edited) but is never part of a response. Comments are sent in alphabetical order. The teacher has no endpoint that returns reviews.
+
+Decisions taken where the use cases were silent, to be confirmed by the team:
+- The review period is defined by the teacher after the groups are published and can be changed later; it is not mandatory, and without it reviews are not accepted.
+- Generating the groups again (with confirmation) deletes the reviews of the replaced groups.
+- The overall rating of the group is shown to its members as an average, with the same rule of at least 3 ratings.
+- UC10 (credited course units) and the teacher view of the student profile (UC14 for teachers) are still not implemented, so the teacher does not see the peer-review results; the student and the administrator do.
+- A group of 3 or fewer members can never reach 3 reviews in one activity, so its members only see results in the profile, once several activities add up to 3 reviews.
 
 ## Sprint 2 implementation scope
 The use cases above describe the whole product. Sprint 2 implements UC01–UC06, UC08, UC09, UC11–UC16 (with the adjustments below); UC07, UC10 and UC17–UC22 remain future work. The decisions taken are explained in [design-decisions.md](../design-decisions.md).

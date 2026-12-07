@@ -1372,6 +1372,1348 @@
           }
         }
       ]
+    },
+    {
+      "name": "6 - Teacher grades (UC09)",
+      "item": [
+        {
+          "name": "Sign in as teacher",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Sign in succeeds', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{teacherNumber}}\",\n  \"password\": \"{{teacherPassword}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Teacher lists the students of the course unit",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "const mine = pm.response.json().find((e) => e.studentId === Number(pm.collectionVariables.get('studentId')));",
+                  "pm.test('The student of this run is enrolled', () => pm.expect(mine).to.be.an('object'));",
+                  "pm.collectionVariables.set('teacherEnrolmentId', mine.enrolmentId);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/teaching-assignments/mine/course-units/{{groupUnitId}}/enrolments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "teaching-assignments",
+                "mine",
+                "course-units",
+                "{{groupUnitId}}",
+                "enrolments"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Teacher records a grade",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('The grade is stored', () => pm.expect(pm.response.json().grade).to.eql(14));",
+                  "pm.test('No higher grade was kept', () => pm.expect(pm.response.json().higherGradeKept).to.eql(false));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/teaching-assignments/mine/course-units/{{groupUnitId}}/enrolments/{{teacherEnrolmentId}}/grade",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "teaching-assignments",
+                "mine",
+                "course-units",
+                "{{groupUnitId}}",
+                "enrolments",
+                "{{teacherEnrolmentId}}",
+                "grade"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"grade\": 14,\n  \"correction\": false\n}"
+            }
+          }
+        },
+        {
+          "name": "A lower grade keeps the best grade",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('The best grade is kept', () => pm.expect(pm.response.json().grade).to.eql(14));",
+                  "pm.test('The teacher is told to confirm', () => pm.expect(pm.response.json().higherGradeKept).to.eql(true));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/teaching-assignments/mine/course-units/{{groupUnitId}}/enrolments/{{teacherEnrolmentId}}/grade",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "teaching-assignments",
+                "mine",
+                "course-units",
+                "{{groupUnitId}}",
+                "enrolments",
+                "{{teacherEnrolmentId}}",
+                "grade"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"grade\": 11,\n  \"correction\": false\n}"
+            }
+          }
+        },
+        {
+          "name": "A confirmed correction lowers the grade",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('The grade was corrected', () => pm.expect(pm.response.json().grade).to.eql(11));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/teaching-assignments/mine/course-units/{{groupUnitId}}/enrolments/{{teacherEnrolmentId}}/grade",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "teaching-assignments",
+                "mine",
+                "course-units",
+                "{{groupUnitId}}",
+                "enrolments",
+                "{{teacherEnrolmentId}}",
+                "grade"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"grade\": 11,\n  \"correction\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "A grade above 20 is refused",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('The field with the error is named', () => pm.expect(pm.response.json().fieldErrors).to.have.property('grade'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/teaching-assignments/mine/course-units/{{groupUnitId}}/enrolments/{{teacherEnrolmentId}}/grade",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "teaching-assignments",
+                "mine",
+                "course-units",
+                "{{groupUnitId}}",
+                "enrolments",
+                "{{teacherEnrolmentId}}",
+                "grade"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"grade\": 20.5,\n  \"correction\": false\n}"
+            }
+          }
+        },
+        {
+          "name": "An enrolment of another course unit is not found",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/teaching-assignments/mine/course-units/{{groupUnitId}}/enrolments/999999999/grade",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "teaching-assignments",
+                "mine",
+                "course-units",
+                "{{groupUnitId}}",
+                "enrolments",
+                "999999999",
+                "grade"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"grade\": 12,\n  \"correction\": false\n}"
+            }
+          }
+        },
+        {
+          "name": "A course unit the teacher does not teach is refused",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 403', () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/teaching-assignments/mine/course-units/{{previousUnitId}}/enrolments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "teaching-assignments",
+                "mine",
+                "course-units",
+                "{{previousUnitId}}",
+                "enrolments"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Sign in as the student",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Sign in succeeds', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{studentNumber}}\",\n  \"password\": \"{{studentPassword}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "A student cannot record grades",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 403', () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/teaching-assignments/mine/course-units/{{groupUnitId}}/enrolments/{{teacherEnrolmentId}}/grade",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "teaching-assignments",
+                "mine",
+                "course-units",
+                "{{groupUnitId}}",
+                "enrolments",
+                "{{teacherEnrolmentId}}",
+                "grade"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"grade\": 20,\n  \"correction\": true\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "7 - Peer reviews (UC22)",
+      "item": [
+        {
+          "name": "Student reads the group and its colleagues",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "const group = pm.response.json();",
+                  "pm.test('No review period yet', () => pm.expect(group.reviewState).to.eql('NOT_SCHEDULED'));",
+                  "const colleague = group.members.find((member) => !member.me);",
+                  "pm.test('The group has a colleague to review', () => pm.expect(colleague).to.be.an('object'));",
+                  "pm.collectionVariables.set('colleagueId', colleague.studentId);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/my-groups/{{contextId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "my-groups",
+                "{{contextId}}"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "A review before the period is defined is refused",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 409', () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/my-groups/{{contextId}}/reviews/{{colleagueId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "my-groups",
+                "{{contextId}}",
+                "reviews",
+                "{{colleagueId}}"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"commitment\": 4,\n  \"knowledge\": 4,\n  \"communication\": 4,\n  \"reliability\": 4,\n  \"comment\": \"\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Sign in as teacher",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Sign in succeeds', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{teacherNumber}}\",\n  \"password\": \"{{teacherPassword}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "A review period that ends before the activity is refused",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Dates relative to today: the API decides the state of the review period from them.",
+                  "const day = (offset) => { const d = new Date(); d.setDate(d.getDate() + offset); return d.toISOString().slice(0, 10); };",
+                  "pm.collectionVariables.set('activityEndDate', day(0));",
+                  "pm.collectionVariables.set('reviewPeriodEnd', day(-1));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 409', () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/grouping-contexts/{{contextId}}/review-period",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "grouping-contexts",
+                "{{contextId}}",
+                "review-period"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"activityEndDate\": \"{{activityEndDate}}\",\n  \"reviewPeriodEnd\": \"{{reviewPeriodEnd}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Teacher opens the review period",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Dates relative to today: the API decides the state of the review period from them.",
+                  "const day = (offset) => { const d = new Date(); d.setDate(d.getDate() + offset); return d.toISOString().slice(0, 10); };",
+                  "pm.collectionVariables.set('activityEndDate', day(-1));",
+                  "pm.collectionVariables.set('reviewPeriodEnd', day(7));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Reviews are open', () => pm.expect(pm.response.json().reviewState).to.eql('OPEN'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/grouping-contexts/{{contextId}}/review-period",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "grouping-contexts",
+                "{{contextId}}",
+                "review-period"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"activityEndDate\": \"{{activityEndDate}}\",\n  \"reviewPeriodEnd\": \"{{reviewPeriodEnd}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "A teacher cannot read or write reviews",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 403', () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/my-groups/{{contextId}}/reviews",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "my-groups",
+                "{{contextId}}",
+                "reviews"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Sign in as the student",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Sign in succeeds', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{studentNumber}}\",\n  \"password\": \"{{studentPassword}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Student reviews a colleague",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('The review is stored', () => pm.expect(pm.response.json().commitment).to.eql(3));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/my-groups/{{contextId}}/reviews/{{colleagueId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "my-groups",
+                "{{contextId}}",
+                "reviews",
+                "{{colleagueId}}"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"commitment\": 3,\n  \"knowledge\": 4,\n  \"communication\": 5,\n  \"reliability\": 4,\n  \"comment\": \"Cumpre o que combina.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "A rating above 5 is refused",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('The field with the error is named', () => pm.expect(pm.response.json().fieldErrors).to.have.property('commitment'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/my-groups/{{contextId}}/reviews/{{colleagueId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "my-groups",
+                "{{contextId}}",
+                "reviews",
+                "{{colleagueId}}"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"commitment\": 6,\n  \"knowledge\": 4,\n  \"communication\": 4,\n  \"reliability\": 4,\n  \"comment\": \"\"\n}"
+            }
+          }
+        },
+        {
+          "name": "A student cannot review themselves",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 409', () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/my-groups/{{contextId}}/reviews/{{studentId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "my-groups",
+                "{{contextId}}",
+                "reviews",
+                "{{studentId}}"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"commitment\": 5,\n  \"knowledge\": 5,\n  \"communication\": 5,\n  \"reliability\": 5,\n  \"comment\": \"\"\n}"
+            }
+          }
+        },
+        {
+          "name": "A student outside the group cannot be reviewed",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/my-groups/{{contextId}}/reviews/999999999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "my-groups",
+                "{{contextId}}",
+                "reviews",
+                "999999999"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"commitment\": 4,\n  \"knowledge\": 4,\n  \"communication\": 4,\n  \"reliability\": 4,\n  \"comment\": \"\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Reviewing again edits the review",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('The review was changed', () => pm.expect(pm.response.json().commitment).to.eql(5));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/my-groups/{{contextId}}/reviews/{{colleagueId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "my-groups",
+                "{{contextId}}",
+                "reviews",
+                "{{colleagueId}}"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"commitment\": 5,\n  \"knowledge\": 4,\n  \"communication\": 5,\n  \"reliability\": 4,\n  \"comment\": \"Cumpre sempre o que combina.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Student rates the group",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('The rating is stored', () => pm.expect(pm.response.json().myGroupRating).to.eql(4));",
+                  "pm.test('There is still one review per colleague', () => pm.expect(pm.response.json().reviews).to.have.lengthOf(1));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/my-groups/{{contextId}}/group-rating",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "my-groups",
+                "{{contextId}}",
+                "group-rating"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rating\": 4\n}"
+            }
+          }
+        },
+        {
+          "name": "A group rating of 0 is refused",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/my-groups/{{contextId}}/group-rating",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "my-groups",
+                "{{contextId}}",
+                "group-rating"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rating\": 0\n}"
+            }
+          }
+        },
+        {
+          "name": "Results stay hidden while the period is open",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('No results yet', () => pm.expect(pm.response.json().feedback).to.eql(null));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/my-groups/{{contextId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "my-groups",
+                "{{contextId}}"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Sign in as teacher",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Sign in succeeds', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{teacherNumber}}\",\n  \"password\": \"{{teacherPassword}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Teacher closes the review period",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Dates relative to today: the API decides the state of the review period from them.",
+                  "const day = (offset) => { const d = new Date(); d.setDate(d.getDate() + offset); return d.toISOString().slice(0, 10); };",
+                  "pm.collectionVariables.set('activityEndDate', day(-8));",
+                  "pm.collectionVariables.set('reviewPeriodEnd', day(-1));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Reviews are closed', () => pm.expect(pm.response.json().reviewState).to.eql('CLOSED'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/grouping-contexts/{{contextId}}/review-period",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "grouping-contexts",
+                "{{contextId}}",
+                "review-period"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"activityEndDate\": \"{{activityEndDate}}\",\n  \"reviewPeriodEnd\": \"{{reviewPeriodEnd}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "The teacher view of the groups has no reviews",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Reviews are never sent to the teacher', () => {",
+                  "    const text = pm.response.text().toLowerCase();",
+                  "    pm.expect(text).to.not.include('reviewer');",
+                  "    pm.expect(text).to.not.include('cumpre sempre');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/grouping-contexts/{{contextId}}/groups",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "grouping-contexts",
+                "{{contextId}}",
+                "groups"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Sign in as the student",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Sign in succeeds', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{studentNumber}}\",\n  \"password\": \"{{studentPassword}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "A review after the period closed is refused",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 409', () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/my-groups/{{contextId}}/reviews/{{colleagueId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "my-groups",
+                "{{contextId}}",
+                "reviews",
+                "{{colleagueId}}"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"commitment\": 1,\n  \"knowledge\": 1,\n  \"communication\": 1,\n  \"reliability\": 1,\n  \"comment\": \"\"\n}"
+            }
+          }
+        },
+        {
+          "name": "With fewer than 3 reviews the results stay hidden",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "const feedback = pm.response.json().feedback;",
+                  "pm.test('Not enough reviews', () => pm.expect(feedback.enoughReviews).to.eql(false));",
+                  "pm.test('No ratings or comments are sent', () => {",
+                  "    pm.expect(feedback.commitment).to.eql(null);",
+                  "    pm.expect(feedback.comments).to.be.empty;",
+                  "});",
+                  "pm.test('The author of a review is never sent', () => pm.expect(pm.response.text().toLowerCase()).to.not.include('reviewer'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/my-groups/{{contextId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "my-groups",
+                "{{contextId}}"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "The profile includes the anonymous reviews",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('The profile has the review summary', () => pm.expect(pm.response.json().peerFeedback).to.have.property('reviewsCount'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/students/{{studentId}}/profile",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students",
+                "{{studentId}}",
+                "profile"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Sign out",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "logout"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Without a session reviews are closed",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 401', () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/my-groups/{{contextId}}/reviews",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "my-groups",
+                "{{contextId}}",
+                "reviews"
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
     }
   ]
 }

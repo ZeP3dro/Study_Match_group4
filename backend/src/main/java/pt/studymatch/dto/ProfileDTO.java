@@ -21,6 +21,9 @@ public class ProfileDTO {
 
     private List<AreaScoreDTO> areas;
 
+    // UC14: peer reviews received in group activities, always anonymous.
+    private PeerFeedbackDTO peerFeedback;
+
     public ProfileDTO() {
     }
 
@@ -105,6 +108,14 @@ public class ProfileDTO {
 
     public void setAreas(List<AreaScoreDTO> areas) {
         this.areas = areas;
+    }
+
+    public PeerFeedbackDTO getPeerFeedback() {
+        return peerFeedback;
+    }
+
+    public void setPeerFeedback(PeerFeedbackDTO peerFeedback) {
+        this.peerFeedback = peerFeedback;
     }
 
 }

@@ -12,11 +12,13 @@ import AccountPage from './pages/AccountPage';
 import ProfilePage from './pages/student/ProfilePage';
 import AcademicPathPage from './pages/student/AcademicPathPage';
 import MyGroupsPage from './pages/student/MyGroupsPage';
+import GroupReviewPage from './pages/student/GroupReviewPage';
 import StudentsPage from './pages/admin/StudentsPage';
 import RegisterStudentPage from './pages/admin/RegisterStudentPage';
 import StudentRecordPage from './pages/admin/StudentRecordPage';
 import TeachersPage from './pages/admin/TeachersPage';
 import MyCourseUnitsPage from './pages/teacher/MyCourseUnitsPage';
+import CourseUnitStudentsPage from './pages/teacher/CourseUnitStudentsPage';
 import ContextsPage from './pages/teacher/ContextsPage';
 import ContextGroupsPage from './pages/teacher/ContextGroupsPage';
 // Cada Route associa um endereço à página que deve aparecer.
@@ -36,6 +38,7 @@ export default function App() {
         <Route path="/knowledge-areas" element={<KnowledgeAreasPage />} />
         <Route path="/academic-path" element={<AcademicPathPage />} />
         <Route path="/my-groups" element={<MyGroupsPage />} />
+        <Route path="/my-groups/:contextId/review" element={<GroupReviewPage />} />
         <Route path="/student/account" element={<AccountPage />} />
       </Route>
       <Route
@@ -66,6 +69,7 @@ export default function App() {
         }
       >
         <Route path="/teacher/course-units" element={<MyCourseUnitsPage />} />
+        <Route path="/teacher/course-units/:courseUnitId" element={<CourseUnitStudentsPage />} />
         <Route path="/teacher/contexts" element={<ContextsPage />} />
         <Route path="/teacher/contexts/:contextId" element={<ContextGroupsPage />} />
         <Route path="/account" element={<AccountPage />} />
